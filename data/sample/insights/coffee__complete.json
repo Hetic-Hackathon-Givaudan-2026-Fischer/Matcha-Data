@@ -8,15 +8,14 @@
   "trend_score": 67,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Arôme Café stable, à maintenir dans le portefeuille.",
-  "evolution_explanation": "Statut calculé stable, mais données récentes indiquent une légère diminution de 11% sur 3 mois et une croissance de 16% par rapport à l'an dernier, sans signe de nouvelle tendance.",
-  "business_opportunity": "Hypothèse : La tendance actuelle de l'arôme Café pourrait potentiellement influencer la croissance de la marque dans les marchés émergents, où les produits à base de café sont populaires.",
-  "recommendation": "Maintenir l'arôme Café dans le portefeuille et explorer les opportunités de marketing qui pourraient être créées par sa présence dans les médias et les réseaux sociaux.",
+  "trend_summary": "Café, arôme torrefié, est stable, installé dans le portefeuille.",
+  "evolution_explanation": "La dynamique actuelle de café reflète une tendance stable, sans signe de nouvelle tendance ou de hausse significative.",
+  "business_opportunity": "Hypothèse : L'arôme café pourrait potentiellement bénéficier d'une attention accrue, même si la tendance n'est pas encore visible.",
+  "recommendation": "Maintenir l'arôme café dans le portefeuille, en continuant de suivre la dynamique des recherches et des tendances.",
   "key_drivers": [
-    "Marché : 847 produits en rayon, 370 marques, 75 pays",
-    "Types de produits où l'arôme est présent : Boissons (70%)",
-    "Médias sur 30 jours : 93 articles de presse, 457 posts sur les réseaux, 1 432 528 vues YouTube",
-    "Buzz score = attention des médias comparée aux 102 arômes : 100/100 (plus visible que 100% des arômes)"
+    "Recherche Google : -11% sur 3 mois, +16% par rapport à l'an dernier, irrégularité faible.",
+    "Buzz score : 100/100, plus visible que 100% des arômes.",
+    "Trend score : 67/100, recherches plus dynamiques que 67% des arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -52,7 +51,7 @@
   "generated_by": "llm",
   "model": "qwen2.5:1.5b",
   "llm_error": null,
-  "llm_seconds": 20.4,
+  "llm_seconds": 18.0,
   "llm_attempts": 1,
   "warnings": [],
   "data_generated_at": "2026-11-12T11:31:42.410437+00:00",

@@ -8,14 +8,15 @@
   "trend_score": 29,
   "perennity_score_v2": null,
   "confidence_level": "medium",
-  "trend_summary": "Lavande en baisse : 33 % dans le rayon, 22 % dans les produits laitiers, 22 % dans les céréales et produits du petit-déjeuner.",
-  "evolution_explanation": "Statut calculé : en baisse. Les données récentes montrent une diminution des recherches sur les 3 derniers mois, indiquant une perte d'intérêt pour l'arôme.",
-  "business_opportunity": "Hypothèse : L'intérêt pour l'arôme Lavande pourrait diminuer encore dans les 12 prochains mois.",
-  "recommendation": "Hypothèse : Lancer un nouveau projet pour l'arôme Lavande pourrait être une bonne opportunité si les signaux de reprise sont présents.",
+  "trend_summary": "Lavande en baisse : 13% sur 3 mois, +1% par rapport à l'an dernier",
+  "evolution_explanation": "Cette baisse est due à la recherche en baisse sur les 3 derniers mois, reflétant une diminution de l'intérêt pour ce produit.",
+  "business_opportunity": "Hypothèse : L'intérêt recule, il est recommandé de ne pas lancer de nouveau projet sans signal de reprise.",
+  "recommendation": "Ne pas lancer de nouveau projet sans signal de reprise.",
   "key_drivers": [
-    "Recherche en baisse sur les 3 derniers mois : -30% sur 3 mois, +1% par rapport à l'an dernier.",
-    "Médias : 3 articles de presse, 99 posts sur les réseaux, 0 vues YouTube, avec un buzz score de 36/100.",
-    "Trend score : 29/100, dynamique des recherches plus forte que 29% des arômes."
+    "Recherches en baisse : -30% sur 3 mois",
+    "Médias : 3 articles de presse, 99 posts sur les réseaux, 0 vues YouTube",
+    "Buzz score : 36/100 (plus visible que 36% des arômes)",
+    "Trend score : 29/100 (recherches plus dynamiques que 29% des arômes)"
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -51,7 +52,7 @@
   "generated_by": "llm",
   "model": "qwen2.5:1.5b",
   "llm_error": null,
-  "llm_seconds": 19.7,
+  "llm_seconds": 17.1,
   "llm_attempts": 1,
   "warnings": [],
   "data_generated_at": "2026-11-12T11:31:42.410437+00:00",

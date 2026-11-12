@@ -8,14 +8,15 @@
   "trend_score": 26,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Abricot en baisse : Statut calculé : en baisse",
-  "evolution_explanation": "La baisse de l'intérêt pour l'arôme Abricot est principalement due à la diminution des recherches sur les 3 derniers mois, reflétant une réduction des intérêts potentiels pour ce produit.",
-  "business_opportunity": "Hypothèse : L'arôme Abricot pourrait potentiellement perdre de l'intérêt, ce qui pourrait signifier une réduction des ventes et une diminution des profits pour Givaudan. Pour éviter une perte de marché, il serait recommandé de réfléchir à des stratégies pour retenir l'attention des consommateurs sur l'arôme Abricot.",
-  "recommendation": "Hypothèse : Lancer un nouveau projet pour l'arôme Abricot pourrait être une bonne stratégie pour retenir l'attention des consommateurs et réduire la baisse de l'intérêt actuelle.",
+  "trend_summary": "Abricot : en baisse -23% sur 3 mois et -3% par rapport à l'an dernier.",
+  "evolution_explanation": "Cette baisse s'explique par une réduction des recherches sur les 3 derniers mois, indiquant une diminution de l'intérêt pour ce produit.",
+  "business_opportunity": "Hypothèse : L'intérêt recule, il est recommandé de ne pas lancer de nouveau projet sans signal de reprise.",
+  "recommendation": "Hypothèse : Il est recommandé de ne pas lancer de nouveau projet sans signal de reprise.",
   "key_drivers": [
-    "Recherches Google : -23% sur 3 mois ; -3% par rapport à l'an dernier",
+    "Recherches Google : -23% sur 3 mois et -3% par rapport à l'an dernier",
     "Marché : 181 produits en rayon, 99 marques, 27 pays",
-    "Types de produits : Boissons (40%), Céréales et produits du petit-déjeuner (19%), Produits laitiers (14%), Biscuits et pâtisseries (14%)"
+    "Médias : 1 article de presse, 61 posts sur les réseaux, 3 145 vues YouTube",
+    "Buzz score : 40/100 (plus visible que 40% des arômes)"
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -51,7 +52,7 @@
   "generated_by": "llm",
   "model": "qwen2.5:1.5b",
   "llm_error": null,
-  "llm_seconds": 21.1,
+  "llm_seconds": 18.2,
   "llm_attempts": 1,
   "warnings": [],
   "data_generated_at": "2026-11-12T11:31:42.410437+00:00",

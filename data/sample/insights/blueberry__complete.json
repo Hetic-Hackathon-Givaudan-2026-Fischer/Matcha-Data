@@ -8,12 +8,12 @@
   "trend_score": 35,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Myrtille en baisse : 22% sur 3 mois, +1% par rapport à l'an dernier, irrégularité faible.",
-  "evolution_explanation": "La baisse de l'intérêt pour Myrtille est principalement due à la diminution des recherches sur les 3 derniers mois, reflétant une baisse de l'intérêt des consommateurs.",
-  "business_opportunity": "Hypothèse : La baisse de l'intérêt pour Myrtille pourrait signifier que les produits contenant ce type d'arôme ont perdu leur attractivité pour les consommateurs, nécessitant une réflexion sur la stratégie marketing et la recherche de nouveaux produits.",
-  "recommendation": "Hypothèse : Lancer un nouveau projet pourrait être potentiellement bénéfique si le statut calculé change pour une hausse.",
+  "trend_summary": "Myrtille : en baisse -22% sur 3 mois, +1% par rapport à l'an dernier, irrégularité de la courbe : faible",
+  "evolution_explanation": "La dynamique actuelle de Myrtille est liée à une baisse constante de 22% sur les 3 derniers mois, ce qui justifie la conclusion de l'intérêt reculant. Cette tendance est particulièrement visible dans les recherches sur les arômes, avec une baisse de 22% sur 3 mois et une croissance de 1% par rapport à l'an dernier. Les données de Google montrent une irrégularité faible, indiquant que la baisse est principalement due à une baisse générale des recherches sur les arômes.",
+  "business_opportunity": "Hypothèse : L'arôme Myrtille pourrait bénéficier d'une reprise des intérêts si une tendance de reprise se manifeste dans les recherches sur les arômes.",
+  "recommendation": "Hypothèse : Lancer un nouveau projet pourrait être potentiellement bénéfique si Myrtille atteint un signal de reprise dans les recherches sur les arômes.",
   "key_drivers": [
-    "Recherches Google : -22% sur 3 mois, +1% par rapport à l'an dernier, irrégularité faible"
+    "Recherches en baisse sur les 3 derniers mois"
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,7 +49,7 @@
   "generated_by": "llm",
   "model": "qwen2.5:1.5b",
   "llm_error": null,
-  "llm_seconds": 17.9,
+  "llm_seconds": 21.0,
   "llm_attempts": 1,
   "warnings": [],
   "data_generated_at": "2026-11-12T11:31:42.410437+00:00",

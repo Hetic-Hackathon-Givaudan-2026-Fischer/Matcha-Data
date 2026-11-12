@@ -62,6 +62,11 @@ def test_controles_qualite():
     assert any("français" in p for p in analyst.quality_problems(anglais, ind, facts))
     invente = {**ok, "key_drivers": ["45 % de hausse"]}
     assert any("45" in p for p in analyst.quality_problems(invente, ind, facts))
+    # fuite de prompt réelle (thym, 12/11) et étiquettes internes recopiées
+    for fuite in ("Thym en baisse : 1-2 phrases qui commencent par le nom de l'arôme et reprennent le statut.",
+                  "Abricot en baisse : Statut calculé : en baisse sur les trois derniers mois.",
+                  "Kimchi, famille : fermente, difficile à évaluer pour le moment."):
+        assert any("consignes" in p for p in analyst.quality_problems({**ok, "trend_summary": fuite}, ind, facts))
 
 
 def test_validation_reponse_llm():

@@ -8,13 +8,14 @@
   "trend_score": 67,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Chocolat est installé et stable, à maintenir dans le portefeuille.",
-  "evolution_explanation": "Statut calculé stable, conclusion Data stable, données récentes incohérentes.",
-  "business_opportunity": "Hypothèse : L'arôme Chocolat pourrait potentiellement être une tendance future, étant donné sa forte présence dans le marché et son dynamique de recherche.",
-  "recommendation": "Maintenir l'arôme Chocolat dans le portefeuille et poursuivre les actions de marketing et de communication autour de l'arôme.",
+  "trend_summary": "Chocolat est installé et stable dans le marché.",
+  "evolution_explanation": "Les données montrent une tendance stable, avec une légère irrégularité de la courbe. Les recherches ont observé une légère diminution de 2% sur les 3 derniers mois, mais une croissance de 3% par rapport à l'an dernier.",
+  "business_opportunity": "Hypothèse : L'arôme pourrait potentiellement bénéficier d'une nouvelle tendance si la croissance continue dans les médias et les recherches.",
+  "recommendation": "Maintenir l'arôme dans le portefeuille, en continuant de suivre les tendances et les recherches pour identifier toute nouvelle tendance.",
   "key_drivers": [
-    "Chocolat est présent dans 48% des produits en rayon et 20% des marques.",
-    "Buzz score de 99/100 et trend score de 67/100 indiquent une dynamique intéressante."
+    "Chocolats et produits chocolatés représentent 48% des produits où l'arôme est présent.",
+    "Biscuits et pâtisseries représentent 20% des produits où l'arôme est présent.",
+    "Les médias sur les 30 jours ont observé 69 articles de presse et 1 399 300 vues YouTube, indiquant une attention relative élevée pour l'arôme."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -50,7 +51,7 @@
   "generated_by": "llm",
   "model": "qwen2.5:1.5b",
   "llm_error": null,
-  "llm_seconds": 16.2,
+  "llm_seconds": 18.4,
   "llm_attempts": 1,
   "warnings": [],
   "data_generated_at": "2026-11-12T11:31:42.410437+00:00",

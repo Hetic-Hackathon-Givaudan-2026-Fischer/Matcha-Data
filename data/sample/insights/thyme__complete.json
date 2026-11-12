@@ -8,14 +8,15 @@
   "trend_score": 22,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Thym en baisse : 1-2 phrases qui commencent par le nom de l'arôme et reprennent le statut calculé.",
-  "evolution_explanation": "Dynamique actuelle : 2-3 phrases qui expliquent pourquoi la dynamique actuelle est observée dans les données.",
-  "business_opportunity": "Hypothèse : Thym pourrait être une opportunité de développement si la dynamique de recherche se stabilise ou reprend.",
-  "recommendation": "Hypothèse : Thym pourrait être une opportunité de développement si la dynamique de recherche se stabilise ou reprend.",
+  "trend_summary": "Thym en baisse : 10 % sur 3 mois ; -10 % par rapport à l'an dernier",
+  "evolution_explanation": "La baisse de l'intérêt pour Thym est principalement due à une réduction des recherches en cours sur les 3 derniers mois, reflétant une diminution de l'attention des consommateurs.",
+  "business_opportunity": "Hypothèse : Thym pourrait bénéficier d'une reprise de l'intérêt si une nouvelle tendance ou une innovation dans les produits associés à Thym est identifiée.",
+  "recommendation": "Lancer un nouveau projet Thym pour une reprise de l'intérêt.",
   "key_drivers": [
-    "Recherches en baisse sur les 3 derniers mois : -23% sur 3 mois ; -5% par rapport à l'an dernier.",
-    "Médias : 1 article de presse, 62 posts sur les réseaux, 5 022 vues YouTube.",
-    "Buzz score : 44/100 (plus visible que 44% des arômes)."
+    "Recherches en baisse : -23 % sur 3 mois ; -5 % par rapport à l'an dernier",
+    "Médias : 1 article de presse, 62 posts sur les réseaux, 5 022 vues YouTube",
+    "Buzz score : 44/100 (plus visible que 44 % des arômes)",
+    "Trend score : 22/100 (recherches plus dynamiques que 22 % des arômes)"
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -51,7 +52,7 @@
   "generated_by": "llm",
   "model": "qwen2.5:1.5b",
   "llm_error": null,
-  "llm_seconds": 17.7,
+  "llm_seconds": 18.7,
   "llm_attempts": 1,
   "warnings": [],
   "data_generated_at": "2026-11-12T11:31:42.410437+00:00",

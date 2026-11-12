@@ -349,6 +349,14 @@ CONTRADICTIONS = {
 }
 
 
+# Recopie du prompt ou des étiquettes internes des faits : interdit dans un texte destiné aux clients.
+PROMPT_LEAK = re.compile(
+    r"\d\s*-\s*\d\s*phrases|commencent? par le nom|reprenn?ent le statut|cite un chiffre|seule source autoris"
+    r"|remplis\s*:|r[ée]ponds en fran|statut calcul|conclusion data|à expliquer|ne pas contredire"
+    r"|famille\s*:|faits\s*:|trend_summary|evolution_explanation|key_drivers|business_opportunity",
+    re.I)
+
+
 def _language(text: str) -> str:
     try:
         from langdetect import DetectorFactory, detect
@@ -368,6 +376,10 @@ def quality_problems(text: dict, ind: dict, facts: str, aroma_name: str | None =
     """Contrôles d'une réponse LLM ; liste vide = réponse acceptée. Retire au passage les facteurs sans chiffre."""
     from .cleaning.text import normalize_key
     problems = []
+    leaks = sorted({m.group(0).lower() for m in PROMPT_LEAK.finditer(_all_text(text))})
+    if leaks:
+        problems.append("la réponse recopie des consignes ou des étiquettes internes (" + ", ".join(leaks)
+                        + ") : écris des phrases naturelles pour un client")
     if _language(_all_text(text)) != "fr":
         problems.append("la réponse n'est pas en français")
     names = [normalize_key(n) for n in (aroma_name, aroma_name_en) if n]

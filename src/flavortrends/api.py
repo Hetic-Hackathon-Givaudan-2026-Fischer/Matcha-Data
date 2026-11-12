@@ -51,7 +51,7 @@ Les données sont recalculées chaque nuit (3 h) ; `generated_at` (UTC) indique 
 app = FastAPI(
     title="FlavorTrends · API Data",
     description=DESCRIPTION,
-    version="1.1.0",
+    version="1.2.0",
     openapi_tags=[
         {"name": "Données", "description": "Arômes, scores et fiches (lecture seule)"},
         {"name": "Modèle", "description": "Validation du modèle V2 et simulation"},

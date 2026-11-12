@@ -8,12 +8,15 @@
   "trend_score": 10,
   "perennity_score_v2": null,
   "confidence_level": "medium",
-  "trend_summary": "Le statut calculé indique une baisse de l'intérêt pour le camomille.",
-  "evolution_explanation": "Cette baisse est justifiée par les réductions de recherche sur les 3 derniers mois.",
-  "business_opportunity": "Hypothèse : L'arôme pourrait bénéficier d'une reprise de l'intérêt si une nouvelle tendance ou une innovation est introduite.",
-  "recommendation": "Hypothèse : Lancer un nouveau produit ou une innovation pourrait renforcer l'intérêt pour le camomille.",
+  "trend_summary": "Camomille en baisse : 10/100 dynamique des recherches",
+  "evolution_explanation": "La baisse des recherches sur les 3 derniers mois justifie l'intérêt reculant de Camomille, reflétant une diminution de l'attention des médias et une faible dynamique des recherches.",
+  "business_opportunity": "Hypothèse : La baisse de l'intérêt pour Camomille pourrait signifier une opportunité pour Givaudan de réfléchir à des projets plus adaptés aux tendances actuelles.",
+  "recommendation": "Lancer un nouveau produit Camomille serait une action à envisager en raison de la baisse de l'intérêt actuelle.",
   "key_drivers": [
-    "Recherches en baisse de -33% sur 3 mois"
+    "Recherches en baisse de -33% sur 3 mois",
+    "Médias : 3 articles de presse, 68 posts sur les réseaux, 0 vues YouTube",
+    "Buzz score : 33/100 (plus visible que 33% des arômes)",
+    "Trend score : 10/100 (recherches plus dynamiques que 10% des arômes)"
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,7 +52,7 @@
   "generated_by": "llm",
   "model": "qwen2.5:1.5b",
   "llm_error": null,
-  "llm_seconds": 14.0,
+  "llm_seconds": 19.3,
   "llm_attempts": 1,
   "warnings": [],
   "data_generated_at": "2026-11-12T11:31:42.410437+00:00",

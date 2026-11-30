@@ -4,22 +4,23 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 12,
+  "buzz_score": 6,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Fleur de sureau : difficile à évaluer (trop peu de recherches)",
-  "evolution_explanation": "La dynamique actuelle de l'arôme Fleur de sureau est difficile à évaluer car il manque de données suffisantes pour déterminer une tendance claire. Les données disponibles ne permettent pas de conclure sur une hausse ou une baisse.",
-  "business_opportunity": "Hypothèse : La présence de l'arôme Fleur de sureau dans les boissons pourrait potentiellement augmenter la popularité de la marque, car les boissons sont un marché potentiellement large et attrayant pour l'arôme.",
-  "recommendation": "Hypothèse : L'augmentation de la présence de l'arôme Fleur de sureau dans les boissons pourrait potentiellement augmenter la popularité de la marque.",
+  "trend_summary": "Fleur de sureau est difficile à évaluer en termes de dynamique actuelle du marché, compte tenu du volume de recherche Google Trends trop faible pour mesurer une tendance fiable.",
+  "evolution_explanation": "Le volume de recherche Google Trends pour fleur de sureau est inconnu, ce qui rend difficile l'évaluation de sa dynamique actuelle. Les médias et les réseaux sociaux montrent une certaine attention, mais les vues YouTube et les articles de presse ne sont pas suffisamment nombreux pour confirmer une tendance claire.",
+  "business_opportunity": "Hypothèse : la présence de fleur de sureau dans 64 % des boissons suggère une opportunité pour Givaudan de renforcer sa présence dans ce secteur, en développant des solutions spécifiques pour les marques qui souhaitent utiliser cet arôme.",
+  "recommendation": "Compléter la veille sur fleur de sureau avant toute décision, en surveillant de près les recherches Google Trends et les publications médiatiques pour mieux comprendre sa dynamique actuelle.",
   "key_drivers": [
-    "Boissons : 58% des produits contiennent l'arôme",
-    "Médias : 1 article de presse, 2 posts sur les réseaux sociaux, 0 vues YouTube"
+    "112 produits en rayon dans 18 pays, ce qui indique une certaine présence sur le marché.",
+    "64 % des produits contiennent des boissons, ce qui suggère une forte utilisation de l'arôme dans ce secteur.",
+    "704 vues YouTube sur 30 jours, ce qui montre une certaine visibilité sur la plateforme.",
+    "Un buzz score de 6/100, ce qui signifie que l'arôme est moins visible que la plupart des autres arômes."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
-    "Peu de mentions médias et réseaux sur 30 jours : signal faible.",
     "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
   ],
   "indicator_definitions": {
@@ -50,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 17.0,
+  "llm_seconds": 93.3,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

@@ -8,7 +8,7 @@ import unicodedata
 from html.parser import HTMLParser
 
 URL_RE = re.compile(r"(https?://|www\.)\S+", re.IGNORECASE)
-CTRL_RE = re.compile(r"[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f​-‍⁠﻿]")
+CTRL_RE = re.compile(r"[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b-\u200d\u2060\ufeff]")
 EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\U00002600-\U000027BF\U0000FE0F\U0001F1E6-\U0001F1FF]")
 MENTION_RE = re.compile(r"(?<!\w)@[\w.\-]+")
 HASHTAG_RE = re.compile(r"(?<!\w)#(\w+)")

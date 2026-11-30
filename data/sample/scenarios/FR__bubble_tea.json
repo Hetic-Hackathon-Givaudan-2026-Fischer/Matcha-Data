@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "bubble_tea",
+ "aroma_name": "Bubble tea",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.615569,
+  "central": 0.018763,
+  "bas": -0.292135
+ },
+ "textes": {
+  "haut": "Le bubble tea progresserait de +62 % sur un an ; ce scénario suppose une reprise fulgurante des recherches. L'intérêt pour le bubble tea progresseraient dans les trois prochains mois.",
+  "central": "Le bubble tea progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches. L'intérêt pour le bubble tea progresseraient dans les trois prochains mois.",
+  "bas": "Le bubble tea reculerait de -29 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour le bubble tea reculerait dans les trois prochains mois.",
+  "a_surveiller": "Les recherches pour le bubble tea progresseraient dans les trois prochains mois, indiquant une possible reprise. Cela pencherait vers le scénario central. La durabilité de l'arôme est jugée positive, ce qui pourrait soutenir une progression."
+ },
+ "signaux": [],
+ "facts": "Arôme : Bubble tea (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +62 %, scénario bas -29 % (fourchette à 80 %).\nDans 3 mois : -13 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 45.3,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

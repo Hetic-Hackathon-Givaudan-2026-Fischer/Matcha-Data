@@ -4,18 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -7.7,
-  "buzz_score": 64,
-  "trend_score": 40,
+  "buzz_score": 71,
+  "trend_score": 41,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Grenade, arôme de fruits rouges, est stable, installé dans le portefeuille.",
-  "evolution_explanation": "La dynamique actuelle de Grenade est stable, reflétant une recherche stables sur les 3 derniers mois. Ce statut est justifié par les données de Google, qui indiquent une diminution de 8% sur 3 mois et de 9% par rapport à l'an dernier, avec une irrégularité de la courbe faible.",
-  "business_opportunity": "Hypothèse : Grenade pourrait potentiellement représenter une nouvelle tendance si sa dynamique de recherche persiste dans les prochains mois.",
-  "recommendation": "Maintenir Grenade dans le portefeuille en tenant compte de sa dynamique actuelle stable et de ses performances récentes.",
+  "trend_summary": "Grenade est un arôme stable, avec des recherches stables sur les 3 derniers mois.",
+  "evolution_explanation": "L'arôme de grenade est resté installé sans signe de hausse ou de baisse marquée. Les recherches Google montrant une légère baisse de -8 % sur 3 mois et -9 % par rapport à l'an dernier suggèrent une dynamique irrégulière, mais pas de tendance claire.",
+  "business_opportunity": "Hypothèse : Les boissons et les produits nutritionnels et sportifs pourraient offrir des opportunités de croissance pour l'arôme de grenade.",
+  "recommendation": "Il est recommandé de maintenir l'arôme de grenade dans le portefeuille et de surveiller attentivement les tendances de recherche et les médias pour identifier toute nouvelle dynamique.",
   "key_drivers": [
-    "Recherche stables sur les 3 derniers mois",
-    "Google : -8% sur 3 mois et -9% par rapport à l'an dernier",
-    "Buzz score : 64/100 (plus visible que 64% des arômes)"
+    "Les recherches Google montrent une baisse de -8 % sur 3 mois et -9 % par rapport à l'an dernier.",
+    "Le marché de l'arôme de grenade compte 128 produits en rayon, 86 marques et 29 pays, indiquant une présence bien établie.",
+    "Le type de produits où l'arôme est présent est dominé par les boissons (55 %) et les produits nutritionnels et sportifs (15 %).",
+    "Le buzz score de 71/100 et le trend score de 41/100 montrent que l'arôme est plus visible et plus recherché que la moyenne des autres arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 17.5,
+  "llm_seconds": 84.4,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

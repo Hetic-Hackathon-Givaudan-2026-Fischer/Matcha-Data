@@ -4,19 +4,18 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -23.4,
-  "buzz_score": 40,
-  "trend_score": 26,
+  "buzz_score": 29,
+  "trend_score": 25,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Abricot : en baisse -23% sur 3 mois et -3% par rapport à l'an dernier.",
-  "evolution_explanation": "Cette baisse s'explique par une réduction des recherches sur les 3 derniers mois, indiquant une diminution de l'intérêt pour ce produit.",
-  "business_opportunity": "Hypothèse : L'intérêt recule, il est recommandé de ne pas lancer de nouveau projet sans signal de reprise.",
-  "recommendation": "Hypothèse : Il est recommandé de ne pas lancer de nouveau projet sans signal de reprise.",
+  "trend_summary": "L'abricot est en baisse — les recherches sur cet arôme ont diminué de 23 % sur les trois derniers mois.",
+  "evolution_explanation": "Cette baisse est justifiée par une diminution des recherches de -23 % sur 3 mois, ce qui indique une perte d'intérêt pour cet arôme. La courbe des recherches est également marquée par une irrégularité, avec une baisse de 3 % par rapport à l'an dernier.",
+  "business_opportunity": "Hypothèse : La croissance future de l'abricot dépendra de l'évolution des recherches et de l'intérêt des consommateurs, qui semblent momentanément en baisse.",
+  "recommendation": "Ne pas lancer de nouveau projet impliquant l'abricot sans signal de reprise des recherches et de l'intérêt des consommateurs.",
   "key_drivers": [
-    "Recherches Google : -23% sur 3 mois et -3% par rapport à l'an dernier",
-    "Marché : 181 produits en rayon, 99 marques, 27 pays",
-    "Médias : 1 article de presse, 61 posts sur les réseaux, 3 145 vues YouTube",
-    "Buzz score : 40/100 (plus visible que 40% des arômes)"
+    "Les recherches Google mondiales pour l'abricot ont diminué de 23 % sur 3 mois.",
+    "Le trend score de l'abricot est de 25/100, ce qui signifie que les recherches sont plus dynamiques que 25 % des arômes.",
+    "Les vues Wikipédia pour l'abricot baissent globalement de -24 % en un an."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -50,11 +49,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 18.2,
+  "llm_seconds": 78.1,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

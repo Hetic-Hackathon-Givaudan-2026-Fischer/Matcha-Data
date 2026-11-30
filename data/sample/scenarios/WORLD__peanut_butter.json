@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "peanut_butter",
+ "aroma_name": "Beurre de cacahuète",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.113155,
+  "central": 0.015823,
+  "bas": -0.066879
+ },
+ "textes": {
+  "haut": "Les recherches sur le beurre de cacahuète progresseraient de +11 % sur un an ; ce scénario suppose une forte reprise des intérêts. L'intérêt progresseraient également en trois mois, indiquant une possible accélération. A surveiller de près pour confirmer le décollage.",
+  "central": "Les recherches sur le beurre de cacahuète progresseraient de +2 % sur un an ; ce scénario suppose une stabilisation des intérêts. L'intérêt progresseraient en trois mois, mais la direction reste non tranchée. A surveiller de près pour confirmer la tendance.",
+  "bas": "Les recherches sur le beurre de cacahuète reculerait de -7 % sur un an ; ce scénario suppose un intérêt qui retombe. L'intérêt progresseraient en trois mois, mais la confiance reste incertaine. A surveiller de près pour confirmer la reprise.",
+  "a_surveiller": "Les recherches progresseraient en trois mois, indiquant une possible reprise. Cela pencherait vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Beurre de cacahuète (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +11 %, scénario bas -7 % (fourchette à 80 %).\nDans 3 mois : +12 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 109.6,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

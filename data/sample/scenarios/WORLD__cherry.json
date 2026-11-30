@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "cherry",
+ "aroma_name": "Cerise",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.205701,
+  "central": 0.02327,
+  "bas": -0.132515
+ },
+ "textes": {
+  "haut": "Les recherches sur le cerise progresseraient de +21 % sur un an ; ce scénario suppose une forte reprise des intérêts. Les signaux actuels pourraient pencher vers un scénario central ou haut dans les mois à venir.",
+  "central": "Les recherches sur le cerise progresseraient de +2 % sur un an ; ce scénario suppose une stabilité des intérêts. Les signaux actuels pourraient confirmer ou progresser légèrement dans les mois à venir.",
+  "bas": "Les recherches sur le cerise reculerait de -13 % sur un an ; ce scénario suppose un intérêt qui retombe. Les signaux actuels pourraient pencher vers un scénario central ou bas dans les mois à venir.",
+  "a_surveiller": "Les recherches sur le cerise progresseraient de 1 % dans 3 mois ; ce scénario suppose une reprise progressive. Les signaux actuels pourraient pencher vers un scénario central ou haut."
+ },
+ "signaux": [],
+ "facts": "Arôme : Cerise (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +21 %, scénario bas -13 % (fourchette à 80 %).\nDans 3 mois : +1 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 91.8,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

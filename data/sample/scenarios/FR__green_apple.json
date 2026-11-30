@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "green_apple",
+ "aroma_name": "Pomme verte",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.279868,
+  "central": 0.060395,
+  "bas": -0.310736
+ },
+ "textes": {
+  "haut": "La pomme verte progresserait de +28 % sur un an ; ce scénario suppose une reprise des recherches après une baisse initiale.",
+  "central": "La pomme verte progresserait de +6 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+  "bas": "La pomme verte reculerait de -31 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+  "a_surveiller": "Les recherches pour la pomme verte progresseraient dans 3 mois, ce qui pencherait vers le scénario central. La durabilité de l'arôme serait jugée positive, ce qui pourrait favoriser une reprise des recherches. La France pourrait être un pays en avance sur cette tendance."
+ },
+ "signaux": [],
+ "facts": "Arôme : Pomme verte (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +6 %, scénario haut +28 %, scénario bas -31 % (fourchette à 80 %).\nDans 3 mois : -14 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 37.4,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

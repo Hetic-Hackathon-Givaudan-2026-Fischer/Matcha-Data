@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "raspberry",
+ "aroma_name": "Framboise",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.248839,
+  "central": 0.072069,
+  "bas": -0.076202
+ },
+ "textes": {
+  "haut": "La framboise progresserait de +25 % sur un an ; ce scénario suppose une reprise des recherches après une période de faiblesse.",
+  "central": "La framboise progresserait de +7 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse temporaire.",
+  "bas": "La framboise reculerait de -8 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+  "a_surveiller": "Les recherches en ligne pour la framboise progresseraient de -7 % dans 3 mois, indiquant une direction non tranchée mais une confiance incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Framboise (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +7 %, scénario haut +25 %, scénario bas -8 % (fourchette à 80 %).\nDans 3 mois : -7 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 34.7,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

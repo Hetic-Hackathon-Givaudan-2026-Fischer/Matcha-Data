@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "black_sesame",
+ "aroma_name": "Sésame noir",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.255743,
+  "central": -0.005884,
+  "bas": -0.216437
+ },
+ "textes": {
+  "haut": "Le sésame noir progresserait de +26 % sur un an ; ce scénario suppose une reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait dans 3 mois.",
+  "central": "Le sésame noir reculerait de -1 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches resteraient stables et la confiance hésiterait dans 3 mois.",
+  "bas": "Le sésame noir reculerait de -22 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. Les recherches continueront à reculer et la confiance resterait faible dans 3 mois.",
+  "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait dans 3 mois, penchent vers le scénario haut."
+ },
+ "signaux": [],
+ "facts": "Arôme : Sésame noir (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -1 %, scénario haut +26 %, scénario bas -22 % (fourchette à 80 %).\nDans 3 mois : -10 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 102.5,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

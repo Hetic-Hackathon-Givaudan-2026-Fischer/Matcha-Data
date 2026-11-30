@@ -6,13 +6,15 @@
   daily     : toutes les sources puis nettoyage (chaque nuit)
   press     : flux RSS + Google News puis nettoyage (toutes les 4 h)
   freshness : contrôle de fraîcheur (chaque matin) ; copie le résultat dans logs\freshness_latest.log
+  monthly   : actualisation mensuelle (données, modèles, prévisions, site)
+  ia        : rédaction IA reprenable (scénarios, explications, site) ; reprend après un arrêt du PC
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts\windows\run_job.ps1 -Job press
 #>
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('daily', 'press', 'freshness')]
+    [ValidateSet('daily', 'press', 'freshness', 'monthly', 'ia')]
     [string]$Job
 )
 
@@ -37,9 +39,12 @@ $Steps = switch ($Job) {
     'daily'     { @('run') }
     'press'     { @('collect rss', 'collect google_news', 'clean') }
     'freshness' { @('freshness') }
+    'monthly'   { @('actualiser') }
+    'ia'        { @('redaction-ia') }
 }
 
 $env:PYTHONIOENCODING = 'utf-8'
+$env:PYTHONUNBUFFERED = '1'   # sortie écrite au fil de l'eau : l'avancement se lit dans logs\.<job>.out.tmp
 $ExitCode = 0
 foreach ($Step in $Steps) {
     Write-Log "flavortrends $Step"

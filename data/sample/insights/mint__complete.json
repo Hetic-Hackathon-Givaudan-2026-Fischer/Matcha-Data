@@ -4,19 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -13.6,
-  "buzz_score": 83,
+  "buzz_score": 87,
   "trend_score": 46,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Menthe est stable, à maintenir dans le portefeuille.",
-  "evolution_explanation": "Les données montrent une tendance irrégulière, avec une légère baisse de 14% sur les 3 derniers mois et une croissance de 2% par rapport à l'an dernier. Cela indique une dynamique stable mais non significative.",
-  "business_opportunity": "Hypothèse : La tendance actuelle de Menthe pourrait s'inspirer d'une nouvelle tendance en matière de desserts inspirés de boissons, comme les desserts inspirés de protein.",
-  "recommendation": "Maintenir Menthe dans le portefeuille et explorer les opportunités de nouveaux produits inspirés de Menthe pour satisfaire les tendances actuelles.",
+  "trend_summary": "La menthe est en tendance stable, sans hausse ni baisse marquée sur les trois derniers mois.",
+  "evolution_explanation": "Cette stabilité est justifiée par des recherches stables sur les trois derniers mois, sans signe de nouvelle tendance. Les recherches Google montrent une légère baisse de -14 % sur trois mois, mais une légère hausse par rapport à l'an dernier, ce qui indique une irrégularité dans la dynamique des recherches.",
+  "business_opportunity": "Hypothèse : La présence de la menthe dans de nombreux types de produits et ses performances dans les médias suggèrent une opportunité de maintenir et d'élargir la gamme de produits contenant l'arôme de menthe.",
+  "recommendation": "Givaudan devrait maintenir la menthe dans son portefeuille et explorer de nouvelles applications dans les produits existants et potentiels.",
   "key_drivers": [
-    "Recherches Google : -14% sur 3 mois, +2% par rapport à l'an dernier",
-    "Marché : 385 produits en rayon, 227 marques, 38 pays",
-    "Médias : 16 articles de presse, 186 posts sur les réseaux, 7 200 vues YouTube",
-    "Buzz score : 83/100 (plus visible que 83% des arômes)"
+    "La présence de la menthe dans 26 % des boissons, 24 % des confiseries, 12 % des chocolats et produits traiteur, et 12 % des plats préparés et produits traiteur.",
+    "Un buzz score de 87/100, ce qui signifie que la menthe est plus visible que 87 % des autres arômes.",
+    "Un trend score de 46/100, indiquant que les recherches sur la menthe sont plus dynamiques que 46 % des autres arômes.",
+    "640 produits en rayon, 351 marques et 50 pays couverts, ce qui suggère une présence élargie de l'arôme."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -50,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 19.4,
+  "llm_seconds": 103.3,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

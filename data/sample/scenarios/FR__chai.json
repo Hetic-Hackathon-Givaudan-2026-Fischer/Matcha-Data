@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "chai",
+ "aroma_name": "Chaï",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.312683,
+  "central": 0.021136,
+  "bas": -0.253847
+ },
+ "textes": {
+  "haut": "Le chaï progresserait de +31 % sur un an ; ce scénario suppose une forte reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "central": "Le chaï progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "bas": "Le chaï reculerait de -25 % sur un an ; ce scénario suppose une baisse des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait."
+ },
+ "signaux": [],
+ "facts": "Arôme : Chaï (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +31 %, scénario bas -25 % (fourchette à 80 %).\nDans 3 mois : +4 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 84.8,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "basil",
+ "aroma_name": "Basilic",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.128239,
+  "central": -0.00137,
+  "bas": -0.116876
+ },
+ "textes": {
+  "haut": "Le basilic progresserait de +13 % sur un an ; ce scénario suppose une reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "central": "Le basilic resterait stable sur un an, avec +0 % ; ce scénario suppose une stagnation des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "bas": "Le basilic reculerait de -12 % sur un an ; ce scénario suppose un recul des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "a_surveiller": "Dans 3 mois, les recherches progresseraient et la confiance s'améliorerait."
+ },
+ "signaux": [],
+ "facts": "Arôme : Basilic (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +0 %, scénario haut +13 %, scénario bas -12 % (fourchette à 80 %).\nDans 3 mois : +2 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 75.0,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -4,17 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -3.5,
-  "buzz_score": 12,
+  "buzz_score": 37,
   "trend_score": 86,
   "perennity_score_v2": null,
   "confidence_level": "medium",
-  "trend_summary": "Confiture de lait (gourmand) est stable.",
-  "evolution_explanation": "La dynamique actuelle de l'arôme est stable, reflétant une recherche stable sur les 3 derniers mois. Cette stabilité s'explique par une faible irrégularité de la courbe des recherches, indiquant une tendance stable mais sans signe de nouvelle tendance.",
-  "business_opportunity": "Hypothèse : La stabilité de l'arôme pourrait signifier une tendance à la niche, nécessitant une stratégie de promotion pour attirer un plus grand public.",
-  "recommendation": "Hypothèse : La stabilité de l'arôme pourrait signifier une tendance à la niche, nécessitant une stratégie de promotion pour attirer un plus grand public.",
+  "trend_summary": "Confiture de lait, arôme gourmand, est stable — recherches stables sur les 3 derniers mois.",
+  "evolution_explanation": "L'arôme de confiture de lait n'a pas connu de changements marqués au cours des trois derniers mois. Il est présent dans 36 produits en rayon, principalement dans les confiseries et les céréales. Les recherches sont stables, avec une légère baisse de -4 % sur 3 mois par rapport au monde entier.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait profiter de la dynamique des recherches pour développer des produits innovants en confiture de lait, en particulier dans les confiseries et les céréales.",
+  "recommendation": "Givaudan devrait surveiller de près les tendances sur YouTube et les réseaux sociaux pour identifier des opportunités de développement de nouveaux produits.",
   "key_drivers": [
-    "Marché : 22 produits en rayon, 17 marques, 14 pays",
-    "Types de produits : Confiseries (47 %), Glaces et desserts glacés (27 %)"
+    "Pas de hausse ni de baisse marquée des recherches (-4 % sur 3 mois).",
+    "36 produits en rayon, répartis dans différents types de produits.",
+    "64 posts sur les réseaux sociaux et 1 446 210 vues YouTube sur 30 jours.",
+    "Trend score de 86/100, ce qui signifie que les recherches sont plus dynamiques que 86 % des arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -48,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 17.8,
-  "llm_attempts": 1,
+  "llm_seconds": 162.3,
+  "llm_attempts": 2,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

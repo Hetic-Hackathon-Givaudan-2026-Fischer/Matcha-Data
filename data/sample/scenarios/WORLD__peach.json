@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "peach",
+ "aroma_name": "Pêche",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.171878,
+  "central": 0.038065,
+  "bas": -0.106541
+ },
+ "textes": {
+  "haut": "Le pêche progresserait de +17 % sur un an ; ce scénario suppose une reprise des recherches après une période de faiblesse.",
+  "central": "Le pêche progresserait de +4 % sur un an ; ce scénario suppose une stabilisation des recherches après un léger recul initial.",
+  "bas": "Le pêche reculerait de -11 % sur un an ; ce scénario suppose une poursuite du déclin des recherches.",
+  "a_surveiller": "Les recherches pour le pêche progresseraient de -1 % dans 3 mois, indiquant une direction non tranchée mais une confiance incertaine. Ce scénario pencherait vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Pêche (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +4 %, scénario haut +17 %, scénario bas -11 % (fourchette à 80 %).\nDans 3 mois : -1 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 34.1,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

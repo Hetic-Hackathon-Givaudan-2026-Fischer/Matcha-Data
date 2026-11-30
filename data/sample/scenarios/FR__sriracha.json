@@ -1,0 +1,28 @@
+{
+ "geo": "FR",
+ "flavor_id": "sriracha",
+ "aroma_name": "Sriracha",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.371058,
+  "central": 0.044535,
+  "bas": -0.192023
+ },
+ "textes": {
+  "haut": "Le sriracha progresserait de +37 % sur un an ; ce scénario suppose une croissance continue des recherches. L'intérêt pour le sriracha progresserait en trois mois, avec une direction non tranchée mais une confiance accrue.",
+  "central": "Le sriracha progresserait de +4 % sur un an ; ce scénario suppose une stabilisation des recherches. L'intérêt pour le sriracha progresserait en trois mois, avec une direction non tranchée et une confiance incertaine.",
+  "bas": "Le sriracha reculerait de -19 % sur un an ; ce scénario suppose une baisse des recherches. L'intérêt pour le sriracha reculerait en trois mois, avec une direction non tranchée et une confiance incertaine.",
+  "a_surveiller": "Les recherches pour le sriracha progresseraient de +3 % en trois mois, avec une direction non tranchée et une confiance incertaine. Le verdict de durabilité actuel est 'buzz', avec une probabilité durable de 29 %."
+ },
+ "signaux": [
+  "verdict buzz"
+ ],
+ "facts": "Arôme : Sriracha (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +4 %, scénario haut +37 %, scénario bas -19 % (fourchette à 80 %).\nDans 3 mois : +3 % ; direction non tranchée, confiance incertaine.\nHausse en cours depuis 2026-03 : verdict de durabilité « buzz » (probabilité durable 29 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 175.4,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

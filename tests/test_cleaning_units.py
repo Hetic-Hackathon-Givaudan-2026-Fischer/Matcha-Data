@@ -10,7 +10,7 @@ def test_strip_html_and_entities():
 
 
 def test_clean_text_normalizes_spaces_and_controls():
-    assert clean_text("  Boisson​  au\n\nyuzu\u0000 ") == "Boisson au yuzu"
+    assert clean_text("  Boisson\u200b  au\n\nyuzu\u0000 ") == "Boisson au yuzu"
     assert clean_text(None) == ""
 
 

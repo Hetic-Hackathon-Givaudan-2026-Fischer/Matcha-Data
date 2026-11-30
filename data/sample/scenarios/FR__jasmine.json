@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "jasmine",
+ "aroma_name": "Jasmin",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.205994,
+  "central": 0.008865,
+  "bas": -0.152347
+ },
+ "textes": {
+  "haut": "Le jasmin progresserait de +21 % sur un an ; ce scénario suppose une forte reprise des recherches. L'intérêt pour le jasmin progresserait en trois mois, reflétant une augmentation de l'attention. L'intérêt pour la durabilité du jasmin a été favorable, orientant vers ce scénario. A surveiller en France.",
+  "central": "Le jasmin progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. L'intérêt pour le jasmin progresserait en trois mois, indiquant une direction non tranchée. A surveiller en France.",
+  "bas": "Le jasmin reculerait de -15 % sur un an ; ce scénario suppose une régression des recherches. L'intérêt pour le jasmin reculerait en trois mois, marquant une baisse de l'attention. L'intérêt pour la durabilité du jasmin a été mitigé, orientant vers ce scénario. A surveiller en France.",
+  "a_surveiller": "Les recherches pour le jasmin progresseraient en trois mois, avec une direction non tranchée et une confiance incertaine. Le verdict de durabilité du jasmin serait favorable, orientant vers le scénario central. A surveiller en France."
+ },
+ "signaux": [],
+ "facts": "Arôme : Jasmin (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +21 %, scénario bas -15 % (fourchette à 80 %).\nDans 3 mois : +8 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 207.3,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

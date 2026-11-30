@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlavorTrends · Observatoire</title>
+<meta name="description" content="Prévision des recherches de 100 arômes dans 16 pays à 3, 6 et 12 mois, avec la fiabilité mesurée de chaque affirmation.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div>
+      <h1>FlavorTrends <span class="muted">· Observatoire des arômes</span></h1>
+      <p class="sub">Où vont les recherches d'arômes dans 16 pays, mois par mois, et à quel point on peut s'y fier.</p>
+    </div>
+    <div class="controls">
+      <label for="geo">Pays</label>
+      <select id="geo"></select>
+      <label for="segment">Marché</label>
+      <select id="segment"><option value="">tous les marchés</option></select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="tm-title" class="block tm" id="tm" hidden>
+    <p class="eyebrow">Le système avait-il raison ?</p>
+    <h2 id="tm-title" class="tm-title">Machine à remonter le temps</h2>
+    <p class="tm-lead">Choisissez une date entre 2019 et 2025. Le système ne voit que les recherches connues ce
+      jour-là, avec des réglages figés sur 2012-2018. Regardez ce qu'il annonçait, puis révélez ce qui s'est vraiment
+      passé.</p>
+    <div class="tm-waves" id="tm-waves" role="group" aria-label="Grandes vagues du test"></div>
+    <div class="tm-stage">
+      <div class="tm-bar">
+        <label>Date <select id="tm-o"></select></label>
+        <label>Arôme <select id="tm-f"></select></label>
+        <label>Pays <select id="tm-g"></select></label>
+        <span class="tm-actions">
+          <button id="tm-reveal" class="btn" type="button">Révéler la suite</button>
+          <button id="tm-play" class="btn ghost" type="button">▶ Rejouer 2019 → 2025</button>
+        </span>
+      </div>
+      <p id="tm-clock" class="tm-clock" aria-live="polite"></p>
+      <div id="tm-chart" class="chart-box"></div>
+      <div class="chart-legend" id="tm-legend"></div>
+      <div id="tm-verdicts" class="horizons"></div>
+      <p id="tm-note" class="note"></p>
+      <h3 class="tm-h3">Ce jour-là, dans chaque pays <span class="muted small">direction annoncée à 3 mois</span></h3>
+      <div id="tm-grid" class="tm-grid"></div>
+      <div id="tm-score" class="tm-score" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ask-title" class="block tm" id="ask" hidden>
+    <p class="eyebrow">Posez votre question</p>
+    <h2 id="ask-title" class="tm-title">Demandez à FlavorTrends</h2>
+    <p class="tm-lead">Une question en français. Une IA open source, exécutée en local, répond avec les seuls
+      résultats du projet et cite ses sources. Chaque réponse est contrôlée : aucun chiffre absent des faits, aucune
+      cause inventée, aucune hausse ou baisse affirmée sans prévision sûre.</p>
+    <form id="ask-form" class="ask-form">
+      <input id="ask-q" type="text" maxlength="300" autocomplete="off" aria-label="Votre question"
+        placeholder="Ex. : quels arômes lancer en boisson en Europe ?">
+      <button id="ask-go" class="btn" type="submit">Demander</button>
+    </form>
+    <div class="tm-waves" id="ask-examples" role="group" aria-label="Questions d'exemple"></div>
+    <p id="ask-status" class="muted small"></p>
+    <div id="ask-answer" class="ask-answer" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="fiab-title" class="block">
+    <h2 id="fiab-title">Fiabilité mesurée <span class="muted small">vérifiée en conditions réelles depuis 2026 ; test unique sur 2019-2025, jamais vu pendant la mise au point</span></h2>
+    <div id="verif" class="verif" hidden></div>
+    <div id="kpis" class="kpis"></div>
+  </section>
+
+  <section aria-labelledby="month-title" class="block">
+    <h2 id="month-title">Que faire ce mois-ci ? <span id="month-geo" class="muted small"></span></h2>
+    <div id="month" class="month"></div>
+  </section>
+
+  <section class="explorer block">
+    <aside class="list-panel" aria-label="Arômes">
+      <div class="list-tools">
+        <input id="search" type="search" placeholder="Chercher un arôme" aria-label="Chercher un arôme">
+        <label class="check"><input id="sure-only" type="checkbox"> masquer « rien à signaler »</label>
+        <button id="csv" class="linkbtn" type="button">Télécharger la liste (CSV, Excel)</button>
+      </div>
+      <p id="list-count" class="muted small"></p>
+      <ol id="list" class="list"></ol>
+    </aside>
+
+    <article id="detail" class="detail" aria-live="polite"></article>
+  </section>
+
+  <section aria-labelledby="cy-title" class="block cy" id="cy" hidden>
+    <p class="eyebrow">Où en est chaque arôme ?</p>
+    <h2 id="cy-title" class="tm-title">Cycle de vie, pays par pays</h2>
+    <p class="tm-lead" id="cy-lead"></p>
+    <div class="cy-bar">
+      <label>Arôme <select id="cy-f"></select></label>
+      <div class="cy-legend" id="cy-legend"></div>
+    </div>
+    <div class="cy-top">
+      <div>
+        <h3>Aujourd'hui <span class="muted small" id="cy-now"></span></h3>
+        <div class="cy-map" id="cy-map"></div>
+      </div>
+      <div class="cy-risk" id="cy-risk"></div>
+    </div>
+    <h3>Depuis 2008 <span class="muted small">une ligne par pays, une couleur par étape</span></h3>
+    <div id="cy-frise" class="cy-frise"></div>
+    <h3 class="tm-h3">Tous les arômes <span class="muted small">étape actuelle ; cliquez une ligne pour voir sa frise</span></h3>
+    <div class="table-scroll"><table id="cy-matrix" class="table cy-matrix"></table></div>
+    <button id="cy-more" class="linkbtn" type="button"></button>
+  </section>
+
+  <section aria-labelledby="ca-title" class="block cy" id="ca" hidden>
+    <p class="eyebrow">Quand lancer ?</p>
+    <h2 id="ca-title" class="tm-title">Calendrier des arômes</h2>
+    <p class="tm-lead" id="ca-lead"></p>
+    <div class="cy-bar">
+      <label>Pays <select id="ca-geo"></select></label>
+      <label class="check"><input id="ca-only" type="checkbox" checked> seulement les arômes saisonniers</label>
+      <span class="ca-scale" id="ca-scale"></span>
+    </div>
+    <div class="cy-top">
+      <div>
+        <h3 id="ca-zoom-title"></h3>
+        <div id="ca-zoom" class="chart-box"></div>
+        <p id="ca-zoom-text" class="small"></p>
+      </div>
+      <div class="cy-risk" id="ca-proof"></div>
+    </div>
+    <h3>Mois par mois <span class="muted small">100 = mois moyen de l'année ; cliquez un arôme pour son profil</span></h3>
+    <div class="table-scroll"><table id="ca-table" class="table ca-table"></table></div>
+  </section>
+
+  <section aria-labelledby="case-title" class="block" id="case" hidden>
+    <h2 id="case-title">Étude de cas : le système avait-il raison ?</h2>
+    <div id="case-body"></div>
+  </section>
+
+  <section aria-labelledby="radar-title" class="block">
+    <h2 id="radar-title">Radar de diffusion</h2>
+    <p class="muted">Arômes qui viennent de décoller dans un pays souvent en avance (Japon, Corée…) mais pas encore
+      dans les pays qui le suivent d'habitude. Signal faible, à croiser avec la prévision : sur 2019-2025, la
+      colonne « suivi mesuré » donne la part des décollages réellement suivis dans les 12 mois.</p>
+    <p id="radar-note" class="muted small"></p>
+    <div class="table-scroll"><table id="radar" class="table"></table></div>
+  </section>
+
+  <section aria-labelledby="method-title" class="block method">
+    <h2 id="method-title">Méthode, en bref</h2>
+    <ul>
+      <li><b>Données :</b> recherches Google Trends mensuelles depuis 2004 dans 16 zones, complétées par Wikipédia,
+        Open Food Facts, USDA, UN Comtrade, presse, YouTube, Bluesky et Reddit (comptages seulement).</li>
+      <li><b>Prévision :</b> combinaison pondérée de quatre méthodes (lissage exponentiel, Theta, Chronos-Bolt open
+        source, « comme l'an dernier »). Poids et fourchettes choisis sur 2012-2018, puis <b>un seul test</b> sur
+        2019-2025.</li>
+      <li><b>Lecture :</b> chaque évolution compare les mois prévus aux <b>mêmes mois un an avant</b>, pour retirer
+        la saison. La courbe est un indice : 100 = moyenne des 12 derniers mois réels de cet arôme dans ce pays.</li>
+      <li><b>Confiance :</b> « sûre » apparaît quand la fourchette du modèle Chronos est entièrement du même côté de
+        zéro, « très sûre » quand elle l'est avec une marge de 15 points. La fourchette affichée, elle, est recentrée
+        sur la prévision combinée : elle peut donc toucher zéro même quand la direction est « sûre ». Le taux de
+        réussite mesuré de chaque niveau est affiché à côté. À 12 mois, aucune direction n'est tranchée : sur le
+        passé, aucun seuil ne dépassait 62 % de directions justes.</li>
+      <li><b>Fourchette à 80 % :</b> sa largeur dépend de l'évolution prévue (plus large pour une forte baisse
+        annoncée, où la chute va souvent plus loin, plus serrée ailleurs). Réglée sur 2012-2018 pour contenir la
+        réalité 8 fois sur 10 dans chaque cas de figure, puis vérifiée sur 2019-2025.</li>
+      <li><b>Scénarios :</b> chiffrés par la fourchette à 80 %. Le texte est rédigé par un modèle de langage open
+        source exécuté en local (Ollama), puis contrôlé : aucun chiffre ni explication absents des données.</li>
+      <li><b>Que faire :</b> chaque arôme est rangé dans un seul niveau, construit avec les seuls signaux validés.
+        <i>Agir maintenant</i> = hausse en cours jugée durable (environ 9 fois sur 10 juste à +6 mois, contre 3 sur 4
+        au hasard) ; <i>Surveiller</i> = hausse sûre à 3 mois sans verdict de durée, ou décollage dans un pays souvent
+        en avance ; <i>Prudence</i> = hausse probablement passagère ; <i>En recul</i> = baisse sûre à 3 mois.
+        « Durable » se mesure par rapport au niveau d'avant la hausse : l'arôme peut donc être « à agir » tout en
+        étant prévu sous l'an dernier, quand l'an dernier était déjà en pleine hausse.
+        Deux idées ont été testées puis écartées : une hausse sûre à 3 mois ne dit presque rien de la situation un
+        an après, et les hausses durables ne sont presque pas suivies de plus de produits dans Open Food Facts. Le
+        nombre de produits lancés est donc affiché comme simple contexte.</li>
+      <li><b>Marchés et régions :</b> les 14 types de produits sont regroupés en 5 marchés (boissons, produits
+        laitiers et glaces, sucré, salé, nutrition) ; un arôme appartient aux marchés de ses produits. Les pays sont
+        groupés en Europe, Amériques et Asie-Pacifique : un arôme à « agir » dans plusieurs pays d'une région est une
+        opportunité plus large.</li>
+      <li><b>Vérification en conditions réelles :</b> depuis 2026, les prévisions faites fin janvier et fin juillet avec
+        la règle publiée sont comparées à la réalité dès que les mois prévus sont connus. Rien n'est réglé sur ces mois ;
+        le résultat se met à jour chaque mois, avec son intervalle de confiance quand les cas sont peu nombreux.</li>
+      <li><b>Machine à remonter le temps :</b> chacune des 14 dates du test (janvier et juillet, 2019-2025) est
+        rejouée avec la règle publiée aujourd'hui et les seules données connues ce jour-là. Les « grandes vagues »
+        proposées sont choisies sur la réalité seule (nombre de pays où les recherches ont bondi ou chuté de plus de
+        30 % à 3 mois), que le système les ait vues ou non : les ratés restent affichés.</li>
+      <li><b>Cycle de vie :</b> chaque mois, l'étape est calculée avec le seul passé connu, sur la moyenne des 12
+        derniers mois et des règles fixées à l'avance (seuils ronds, jamais réglés sur le test). Mesuré sur 2019-2025 :
+        l'étape dit peu de la direction de l'année suivante, mais elle mesure le risque de forte chute. Les séries
+        Google étant normalisées par lots de mots-clés, la date à laquelle un arôme devient mesurable n'est pas
+        comparable entre pays.</li>
+      <li><b>Calendrier :</b> chaque mois est divisé par la moyenne mobile centrée sur 12 mois (la tendance de fond est
+        retirée), puis on prend la médiane sur les années. Classes fixées à l'avance ; profil appris sur 2010-2018 puis
+        vérifié sur chaque année 2019-2025. Une première version divisait par la moyenne de l'année : sur un arôme en
+        forte croissance, la tendance se déguisait en saison. Elle a été corrigée et le test refait.</li>
+      <li><b>Demandez à FlavorTrends :</b> la question est lue sans IA (arômes, pays, régions et marchés repérés par
+        mots-clés), les faits sont tirés des résultats du projet, puis un modèle open source exécuté en local (Ollama)
+        rédige en citant ses faits. La réponse est refusée si elle contient un chiffre absent des faits, une cause
+        inventée ou une hausse ou baisse qu'aucune prévision sûre n'annonce. Après deux refus, une réponse calculée
+        sans IA la remplace.</li>
+      <li><b>Au-delà de 12 mois :</b> aucun chiffre publié, car rien n'a pu être validé sur le passé.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot muted small">
+  <p>Projet étudiant HETIC × Givaudan · Code et méthode ouverts · Données de recherche : Google Trends ·
+    Données mises à jour jusqu'à <span id="data-date">…</span>.</p>
+</footer>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

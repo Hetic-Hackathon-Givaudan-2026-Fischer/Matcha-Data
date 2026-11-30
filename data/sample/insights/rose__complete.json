@@ -4,22 +4,22 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 51,
+  "buzz_score": 47,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "L'arôme de rose est actuellement difficile à évaluer.",
-  "evolution_explanation": "La dynamique actuelle de l'arôme de rose est difficile à déterminer en raison de la faible recherche disponible.",
-  "business_opportunity": "Hypothèse : L'augmentation de l'attention médiatique pour l'arôme de rose pourrait potentiellement augmenter la visibilité et la popularité de la marque.",
-  "recommendation": "Hypothèse : L'augmentation de l'attention médiatique pour l'arôme de rose pourrait potentiellement augmenter la visibilité et la popularité de la marque.",
+  "trend_summary": "Rose, une arôme floral, est difficile à évaluer en termes de dynamique actuelle du marché, compte tenu du volume de recherche Google Trends trop faible pour mesurer une tendance fiable.",
+  "evolution_explanation": "L'arôme de rose est présent principalement dans les boissons (57 % des produits), ce qui pourrait indiquer une préférence pour ce type d'arôme dans ce secteur. Cependant, sans données plus solides, il est difficile d'en déduire une évolution claire.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait explorer davantage l'utilisation de l'arôme de rose dans les boissons, en profitant de sa visibilité et de sa présence dans ce type de produits.",
+  "recommendation": "Givaudan devrait compléter sa veille sur l'arôme de rose avant de prendre toute décision stratégique, en recherchant plus de données sur les recherches Google Trends et les vues Wikipédia.",
   "key_drivers": [
-    "Boissons : 54%",
-    "Médias : 10 articles de presse, 68 posts sur les réseaux, 342 vues YouTube",
-    "Buzz score : 51/100"
+    "57 % des produits contiennent l'arôme de rose, principalement dans les boissons.",
+    "248 posts sur les réseaux sociaux et 24 articles de presse ont été observés sur 30 jours, ce qui suggère une certaine visibilité de l'arôme.",
+    "66 051 vues sur YouTube ont été enregistrées, ce qui montre une certaine attraction du public pour les contenus liés à l'arôme de rose.",
+    "Le buzz score de 47/100 indique que l'arôme de rose est plus visible que 47 % des autres arômes, ce qui pourrait être un indicateur positif."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
-    "Historique de recherche court (moins d'un an).",
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
     "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
   ],
@@ -51,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 15.9,
+  "llm_seconds": 88.3,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

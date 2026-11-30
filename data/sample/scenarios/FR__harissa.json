@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "harissa",
+ "aroma_name": "Harissa",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.293557,
+  "central": 0.034386,
+  "bas": -0.16859
+ },
+ "textes": {
+  "haut": "L'intérêt pour l'arôme harissa progresserait de +29 % sur un an ; ce scénario suppose une reprise rapide des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "central": "L'intérêt pour l'arôme harissa progresserait de +3 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "bas": "L'intérêt pour l'arôme harissa reculerait de -17 % sur un an ; ce scénario suppose une continuité de la baisse des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "a_surveiller": "Les recherches pour l'arôme harissa progresseraient et la confiance s'améliorerait dans les trois prochains mois, penchent vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Harissa (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +3 %, scénario haut +29 %, scénario bas -17 % (fourchette à 80 %).\nDans 3 mois : -14 % ; direction baisse, confiance sûre.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 112.4,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

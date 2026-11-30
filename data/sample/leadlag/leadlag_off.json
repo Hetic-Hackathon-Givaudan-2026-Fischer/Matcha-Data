@@ -1,0 +1,201 @@
+{
+ "paires": 609,
+ "pays": [
+  "AU",
+  "BR",
+  "CA",
+  "CH",
+  "DE",
+  "ES",
+  "FR",
+  "GB",
+  "IN",
+  "IT",
+  "JP",
+  "KR",
+  "MX",
+  "TH",
+  "US"
+ ],
+ "meilleur_decalage_mois": 12,
+ "r_au_meilleur_decalage": 0.045,
+ "r_hasard_au_meilleur_decalage": 0.022,
+ "r_simultane": -0.002,
+ "courbe": [
+  {
+   "lag_months": -12,
+   "r": -0.0022,
+   "n_pairs": 609,
+   "r_hasard": -0.0089,
+   "ecart": 0.0066
+  },
+  {
+   "lag_months": -11,
+   "r": -0.0024,
+   "n_pairs": 609,
+   "r_hasard": -0.0105,
+   "ecart": 0.0081
+  },
+  {
+   "lag_months": -10,
+   "r": -0.0025,
+   "n_pairs": 609,
+   "r_hasard": -0.0112,
+   "ecart": 0.0086
+  },
+  {
+   "lag_months": -9,
+   "r": -0.0027,
+   "n_pairs": 609,
+   "r_hasard": -0.0108,
+   "ecart": 0.0082
+  },
+  {
+   "lag_months": -8,
+   "r": -0.0037,
+   "n_pairs": 609,
+   "r_hasard": -0.0101,
+   "ecart": 0.0064
+  },
+  {
+   "lag_months": -7,
+   "r": -0.005,
+   "n_pairs": 609,
+   "r_hasard": -0.0093,
+   "ecart": 0.0042
+  },
+  {
+   "lag_months": -6,
+   "r": -0.0062,
+   "n_pairs": 609,
+   "r_hasard": -0.0083,
+   "ecart": 0.0021
+  },
+  {
+   "lag_months": -5,
+   "r": -0.0069,
+   "n_pairs": 609,
+   "r_hasard": -0.0072,
+   "ecart": 0.0003
+  },
+  {
+   "lag_months": -4,
+   "r": -0.008,
+   "n_pairs": 609,
+   "r_hasard": -0.0063,
+   "ecart": -0.0018
+  },
+  {
+   "lag_months": -3,
+   "r": -0.0084,
+   "n_pairs": 609,
+   "r_hasard": -0.0054,
+   "ecart": -0.003
+  },
+  {
+   "lag_months": -2,
+   "r": -0.0077,
+   "n_pairs": 609,
+   "r_hasard": -0.0046,
+   "ecart": -0.0032
+  },
+  {
+   "lag_months": -1,
+   "r": -0.0053,
+   "n_pairs": 609,
+   "r_hasard": -0.0034,
+   "ecart": -0.0019
+  },
+  {
+   "lag_months": 0,
+   "r": -0.0022,
+   "n_pairs": 609,
+   "r_hasard": -0.0018,
+   "ecart": -0.0004
+  },
+  {
+   "lag_months": 1,
+   "r": 0.0022,
+   "n_pairs": 609,
+   "r_hasard": 0.0008,
+   "ecart": 0.0013
+  },
+  {
+   "lag_months": 2,
+   "r": 0.006,
+   "n_pairs": 609,
+   "r_hasard": 0.0033,
+   "ecart": 0.0026
+  },
+  {
+   "lag_months": 3,
+   "r": 0.0098,
+   "n_pairs": 609,
+   "r_hasard": 0.0064,
+   "ecart": 0.0034
+  },
+  {
+   "lag_months": 4,
+   "r": 0.0136,
+   "n_pairs": 609,
+   "r_hasard": 0.0096,
+   "ecart": 0.004
+  },
+  {
+   "lag_months": 5,
+   "r": 0.0183,
+   "n_pairs": 609,
+   "r_hasard": 0.0124,
+   "ecart": 0.0059
+  },
+  {
+   "lag_months": 6,
+   "r": 0.0234,
+   "n_pairs": 609,
+   "r_hasard": 0.0145,
+   "ecart": 0.009
+  },
+  {
+   "lag_months": 7,
+   "r": 0.0286,
+   "n_pairs": 609,
+   "r_hasard": 0.0153,
+   "ecart": 0.0133
+  },
+  {
+   "lag_months": 8,
+   "r": 0.0337,
+   "n_pairs": 609,
+   "r_hasard": 0.0162,
+   "ecart": 0.0175
+  },
+  {
+   "lag_months": 9,
+   "r": 0.0378,
+   "n_pairs": 609,
+   "r_hasard": 0.017,
+   "ecart": 0.0208
+  },
+  {
+   "lag_months": 10,
+   "r": 0.0412,
+   "n_pairs": 609,
+   "r_hasard": 0.0184,
+   "ecart": 0.0228
+  },
+  {
+   "lag_months": 11,
+   "r": 0.0433,
+   "n_pairs": 609,
+   "r_hasard": 0.0199,
+   "ecart": 0.0234
+  },
+  {
+   "lag_months": 12,
+   "r": 0.0455,
+   "n_pairs": 609,
+   "r_hasard": 0.022,
+   "ecart": 0.0235
+  }
+ ]
+}

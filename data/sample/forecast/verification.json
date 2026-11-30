@@ -1,0 +1,189 @@
+{
+ "regle": "prévisions faites après le test (fin janvier et fin juillet), avec la règle publiée et les seules données connues à chaque date ; une fenêtre n'est comptée qu'une fois entièrement observée",
+ "donnees_jusqu_a": "2026-10",
+ "origines": [
+  "2026-01",
+  "2026-07"
+ ],
+ "mois_verifies": [
+  "2026-02",
+  "2026-10"
+ ],
+ "apres_test": {
+  "3 mois": {
+   "previsions": 2202,
+   "annoncees": 565,
+   "justes": 547,
+   "taux": 0.968,
+   "ic95": [
+    0.95,
+    0.98
+   ],
+   "par_confiance": {
+    "sûre": {
+     "annoncees": 481,
+     "justes": 464,
+     "taux": 0.965
+    },
+    "très sûre": {
+     "annoncees": 84,
+     "justes": 83,
+     "taux": 0.988
+    }
+   },
+   "dans_fourchette_80": 0.797,
+   "erreur_points": 12.7,
+   "erreur_comme_l_an_dernier_points": 20.0,
+   "erreur_en_moins": 0.365
+  },
+  "6 mois": {
+   "previsions": 1097,
+   "annoncees": 116,
+   "justes": 104,
+   "taux": 0.897,
+   "ic95": [
+    0.828,
+    0.94
+   ],
+   "par_confiance": {
+    "sûre": {
+     "annoncees": 116,
+     "justes": 104,
+     "taux": 0.897
+    }
+   },
+   "dans_fourchette_80": 0.845,
+   "erreur_points": 13.4,
+   "erreur_comme_l_an_dernier_points": 15.6,
+   "erreur_en_moins": 0.138
+  }
+ },
+ "par_origine": {
+  "2026-01": {
+   "3 mois": {
+    "previsions": 1097,
+    "annoncees": 264,
+    "justes": 259,
+    "taux": 0.981,
+    "ic95": [
+     0.956,
+     0.992
+    ],
+    "par_confiance": {
+     "sûre": {
+      "annoncees": 221,
+      "justes": 217,
+      "taux": 0.982
+     },
+     "très sûre": {
+      "annoncees": 43,
+      "justes": 42,
+      "taux": 0.977
+     }
+    },
+    "dans_fourchette_80": 0.77,
+    "erreur_points": 13.2,
+    "erreur_comme_l_an_dernier_points": 21.7,
+    "erreur_en_moins": 0.394
+   },
+   "6 mois": {
+    "previsions": 1097,
+    "annoncees": 116,
+    "justes": 104,
+    "taux": 0.897,
+    "ic95": [
+     0.828,
+     0.94
+    ],
+    "par_confiance": {
+     "sûre": {
+      "annoncees": 116,
+      "justes": 104,
+      "taux": 0.897
+     }
+    },
+    "dans_fourchette_80": 0.845,
+    "erreur_points": 13.4,
+    "erreur_comme_l_an_dernier_points": 15.6,
+    "erreur_en_moins": 0.138
+   }
+  },
+  "2026-07": {
+   "3 mois": {
+    "previsions": 1105,
+    "annoncees": 301,
+    "justes": 288,
+    "taux": 0.957,
+    "ic95": [
+     0.928,
+     0.975
+    ],
+    "par_confiance": {
+     "sûre": {
+      "annoncees": 260,
+      "justes": 247,
+      "taux": 0.95
+     },
+     "très sûre": {
+      "annoncees": 41,
+      "justes": 41,
+      "taux": 1.0
+     }
+    },
+    "dans_fourchette_80": 0.824,
+    "erreur_points": 12.2,
+    "erreur_comme_l_an_dernier_points": 18.3,
+    "erreur_en_moins": 0.33
+   }
+  }
+ },
+ "test_2019_2025": {
+  "3 mois": {
+   "previsions": 14447,
+   "annoncees": 3873,
+   "justes": 3688,
+   "taux": 0.952,
+   "ic95": [
+    0.945,
+    0.959
+   ],
+   "par_confiance": {
+    "sûre": {
+     "annoncees": 2896,
+     "justes": 2726,
+     "taux": 0.941
+    },
+    "très sûre": {
+     "annoncees": 977,
+     "justes": 962,
+     "taux": 0.985
+    }
+   },
+   "dans_fourchette_80": 0.822,
+   "erreur_points": 12.2,
+   "erreur_comme_l_an_dernier_points": 21.8,
+   "erreur_en_moins": 0.439
+  },
+  "6 mois": {
+   "previsions": 14423,
+   "annoncees": 1983,
+   "justes": 1732,
+   "taux": 0.873,
+   "ic95": [
+    0.858,
+    0.887
+   ],
+   "par_confiance": {
+    "sûre": {
+     "annoncees": 1983,
+     "justes": 1732,
+     "taux": 0.873
+    }
+   },
+   "dans_fourchette_80": 0.817,
+   "erreur_points": 17.5,
+   "erreur_comme_l_an_dernier_points": 22.5,
+   "erreur_en_moins": 0.224
+  }
+ }
+}

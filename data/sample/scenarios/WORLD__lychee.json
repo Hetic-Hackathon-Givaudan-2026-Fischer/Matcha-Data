@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "lychee",
+ "aroma_name": "Litchi",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.16634,
+  "central": 0.017017,
+  "bas": -0.111075
+ },
+ "textes": {
+  "haut": "Litchi progresserait de +17 % sur un an ; ce scénario suppose une forte reprise des recherches.",
+  "central": "Litchi progresserait de +2 % sur un an ; ce scénario suppose une stabilité des recherches.",
+  "bas": "Litchi reculerait de -11 % sur un an ; ce scénario suppose une baisse des recherches.",
+  "a_surveiller": "Dans 3 mois, les recherches progresseraient de 15 %, direction non tranchée, confiance incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Litchi (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +17 %, scénario bas -11 % (fourchette à 80 %).\nDans 3 mois : +15 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 91.0,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

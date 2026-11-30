@@ -1,0 +1,6671 @@
+{
+ "regle": "niveaux construits avec les seules briques validées (choix sur 2012-2018, test unique 2019-2025) ; les idées testées sans succès sont gardées ici, pas utilisées",
+ "niveaux": {
+  "agir": {
+   "libelle": "Agir maintenant",
+   "definition": "Hausse en cours jugée durable par le modèle V4 : intérêt installé, à proposer."
+  },
+  "surveiller": {
+   "libelle": "Surveiller",
+   "definition": "Signal court terme ou venu d'un pays en avance : à suivre, pas encore installé."
+  },
+  "prudence": {
+   "libelle": "Prudence : buzz probable",
+   "definition": "Hausse en cours probablement passagère : ne pas investir sur la durée."
+  },
+  "recul": {
+   "libelle": "En recul",
+   "definition": "Baisse sûre des recherches dans les 3 prochains mois."
+  },
+  "neutre": {
+   "libelle": "Rien à signaler",
+   "definition": "Aucune direction ni aucun verdict tranché."
+  }
+ },
+ "preuves": {
+  "hausse_3_mois_vers_12_mois": {
+   "cas": 14360,
+   "plus_haut_a_12_mois_au_hasard": 0.615,
+   "apres_hausse_sûre_3_mois": {
+    "cas": 2187,
+    "plus_haut_a_12_mois": 0.585
+   },
+   "apres_hausse_très_sûre_3_mois": {
+    "cas": 597,
+    "plus_haut_a_12_mois": 0.501
+   }
+  },
+  "hausses_durables_vers_lancements": {
+   "off": {
+    "hausses_durables": {
+     "cas": 1142,
+     "plus_de_lancements": 0.511
+    },
+    "hausses_buzz": {
+     "cas": 334,
+     "plus_de_lancements": 0.47
+    },
+    "temoin_hasard": {
+     "cas": 1508,
+     "plus_de_lancements": 0.493
+    }
+   },
+   "usda": {
+    "hausses_durables": {
+     "cas": 80,
+     "plus_de_lancements": 0.625
+    },
+    "hausses_buzz": {
+     "cas": 17,
+     "plus_de_lancements": 0.588
+    },
+    "temoin_hasard": {
+     "cas": 77,
+     "plus_de_lancements": 0.494
+    }
+   }
+  }
+ },
+ "produits_lances": {
+  "source": "Open Food Facts : date d'ajout du produit à la base (pas sa date de lancement) ; part des nouveaux produits dont le nom cite l'arôme",
+  "usage": "contexte descriptif uniquement, jamais une prédiction",
+  "periode": "2025-11 à 2026-10",
+  "par_pays_arome": {
+   "WORLD|acai": {
+    "nouveaux_produits_12_mois": 273,
+    "part_12_mois": 0.00035,
+    "part_12_mois_avant": 0.00039
+   },
+   "WORLD|almond": {
+    "nouveaux_produits_12_mois": 2169,
+    "part_12_mois": 0.00278,
+    "part_12_mois_avant": 0.00282
+   },
+   "WORLD|apricot": {
+    "nouveaux_produits_12_mois": 713,
+    "part_12_mois": 0.00091,
+    "part_12_mois_avant": 0.00052
+   },
+   "WORLD|banana": {
+    "nouveaux_produits_12_mois": 2462,
+    "part_12_mois": 0.00315,
+    "part_12_mois_avant": 0.00349
+   },
+   "WORLD|barbecue": {
+    "nouveaux_produits_12_mois": 3778,
+    "part_12_mois": 0.00483,
+    "part_12_mois_avant": 0.00566
+   },
+   "WORLD|basil": {
+    "nouveaux_produits_12_mois": 1156,
+    "part_12_mois": 0.00148,
+    "part_12_mois_avant": 0.00127
+   },
+   "WORLD|bergamot": {
+    "nouveaux_produits_12_mois": 71,
+    "part_12_mois": 9e-05,
+    "part_12_mois_avant": 3e-05
+   },
+   "WORLD|black_garlic": {
+    "nouveaux_produits_12_mois": 199,
+    "part_12_mois": 0.00025,
+    "part_12_mois_avant": 0.00021
+   },
+   "WORLD|black_pepper": {
+    "nouveaux_produits_12_mois": 784,
+    "part_12_mois": 0.001,
+    "part_12_mois_avant": 0.0008
+   },
+   "WORLD|black_sesame": {
+    "nouveaux_produits_12_mois": 200,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00017
+   },
+   "WORLD|blackcurrant": {
+    "nouveaux_produits_12_mois": 417,
+    "part_12_mois": 0.00053,
+    "part_12_mois_avant": 0.00036
+   },
+   "WORLD|blood_orange": {
+    "nouveaux_produits_12_mois": 178,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.00021
+   },
+   "WORLD|blueberry": {
+    "nouveaux_produits_12_mois": 1949,
+    "part_12_mois": 0.00249,
+    "part_12_mois_avant": 0.00255
+   },
+   "WORLD|bubble_tea": {
+    "nouveaux_produits_12_mois": 179,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.00025
+   },
+   "WORLD|calamansi": {
+    "nouveaux_produits_12_mois": 35,
+    "part_12_mois": 4e-05,
+    "part_12_mois_avant": 3e-05
+   },
+   "WORLD|cardamom": {
+    "nouveaux_produits_12_mois": 102,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00013
+   },
+   "WORLD|chai": {
+    "nouveaux_produits_12_mois": 434,
+    "part_12_mois": 0.00056,
+    "part_12_mois_avant": 0.00063
+   },
+   "WORLD|chamomile": {
+    "nouveaux_produits_12_mois": 69,
+    "part_12_mois": 9e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "WORLD|cheesecake": {
+    "nouveaux_produits_12_mois": 931,
+    "part_12_mois": 0.00119,
+    "part_12_mois_avant": 0.00133
+   },
+   "WORLD|cherry": {
+    "nouveaux_produits_12_mois": 2163,
+    "part_12_mois": 0.00277,
+    "part_12_mois_avant": 0.00308
+   },
+   "WORLD|chili": {
+    "nouveaux_produits_12_mois": 4833,
+    "part_12_mois": 0.00618,
+    "part_12_mois_avant": 0.00701
+   },
+   "WORLD|chocolate": {
+    "nouveaux_produits_12_mois": 22057,
+    "part_12_mois": 0.02822,
+    "part_12_mois_avant": 0.02681
+   },
+   "WORLD|cinnamon": {
+    "nouveaux_produits_12_mois": 1970,
+    "part_12_mois": 0.00252,
+    "part_12_mois_avant": 0.00265
+   },
+   "WORLD|coconut": {
+    "nouveaux_produits_12_mois": 4400,
+    "part_12_mois": 0.00563,
+    "part_12_mois_avant": 0.00528
+   },
+   "WORLD|coffee": {
+    "nouveaux_produits_12_mois": 4265,
+    "part_12_mois": 0.00546,
+    "part_12_mois_avant": 0.00545
+   },
+   "WORLD|coriander": {
+    "nouveaux_produits_12_mois": 384,
+    "part_12_mois": 0.00049,
+    "part_12_mois_avant": 0.0005
+   },
+   "WORLD|cotton_candy": {
+    "nouveaux_produits_12_mois": 201,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00018
+   },
+   "WORLD|cranberry": {
+    "nouveaux_produits_12_mois": 1018,
+    "part_12_mois": 0.0013,
+    "part_12_mois_avant": 0.00138
+   },
+   "WORLD|cucumber": {
+    "nouveaux_produits_12_mois": 295,
+    "part_12_mois": 0.00038,
+    "part_12_mois_avant": 0.0003
+   },
+   "WORLD|curry": {
+    "nouveaux_produits_12_mois": 2327,
+    "part_12_mois": 0.00298,
+    "part_12_mois_avant": 0.00286
+   },
+   "WORLD|dill": {
+    "nouveaux_produits_12_mois": 702,
+    "part_12_mois": 0.0009,
+    "part_12_mois_avant": 0.00085
+   },
+   "WORLD|dragon_fruit": {
+    "nouveaux_produits_12_mois": 136,
+    "part_12_mois": 0.00017,
+    "part_12_mois_avant": 0.0001
+   },
+   "WORLD|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 216,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.00026
+   },
+   "WORLD|elderflower": {
+    "nouveaux_produits_12_mois": 186,
+    "part_12_mois": 0.00024,
+    "part_12_mois_avant": 0.00014
+   },
+   "WORLD|fig": {
+    "nouveaux_produits_12_mois": 346,
+    "part_12_mois": 0.00044,
+    "part_12_mois_avant": 0.00033
+   },
+   "WORLD|ginger": {
+    "nouveaux_produits_12_mois": 2097,
+    "part_12_mois": 0.00268,
+    "part_12_mois_avant": 0.00226
+   },
+   "WORLD|gochujang": {
+    "nouveaux_produits_12_mois": 145,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.00017
+   },
+   "WORLD|grapefruit": {
+    "nouveaux_produits_12_mois": 548,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.00065
+   },
+   "WORLD|green_apple": {
+    "nouveaux_produits_12_mois": 4629,
+    "part_12_mois": 0.00592,
+    "part_12_mois_avant": 0.00531
+   },
+   "WORLD|guava": {
+    "nouveaux_produits_12_mois": 395,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00039
+   },
+   "WORLD|harissa": {
+    "nouveaux_produits_12_mois": 176,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.00019
+   },
+   "WORLD|hazelnut": {
+    "nouveaux_produits_12_mois": 1804,
+    "part_12_mois": 0.00231,
+    "part_12_mois_avant": 0.00204
+   },
+   "WORLD|hibiscus": {
+    "nouveaux_produits_12_mois": 287,
+    "part_12_mois": 0.00037,
+    "part_12_mois_avant": 0.00023
+   },
+   "WORLD|hojicha": {
+    "nouveaux_produits_12_mois": 43,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 3e-05
+   },
+   "WORLD|honey": {
+    "nouveaux_produits_12_mois": 6528,
+    "part_12_mois": 0.00835,
+    "part_12_mois_avant": 0.00644
+   },
+   "WORLD|hot_honey": {
+    "nouveaux_produits_12_mois": 518,
+    "part_12_mois": 0.00066,
+    "part_12_mois_avant": 0.00053
+   },
+   "WORLD|jalapeno": {
+    "nouveaux_produits_12_mois": 1258,
+    "part_12_mois": 0.00161,
+    "part_12_mois_avant": 0.00199
+   },
+   "WORLD|jasmine": {
+    "nouveaux_produits_12_mois": 554,
+    "part_12_mois": 0.00071,
+    "part_12_mois_avant": 0.00063
+   },
+   "WORLD|kimchi": {
+    "nouveaux_produits_12_mois": 589,
+    "part_12_mois": 0.00075,
+    "part_12_mois_avant": 0.00063
+   },
+   "WORLD|kiwi": {
+    "nouveaux_produits_12_mois": 625,
+    "part_12_mois": 0.0008,
+    "part_12_mois_avant": 0.00067
+   },
+   "WORLD|lavender": {
+    "nouveaux_produits_12_mois": 282,
+    "part_12_mois": 0.00036,
+    "part_12_mois_avant": 0.00021
+   },
+   "WORLD|lemon": {
+    "nouveaux_produits_12_mois": 5259,
+    "part_12_mois": 0.00673,
+    "part_12_mois_avant": 0.00551
+   },
+   "WORLD|lemongrass": {
+    "nouveaux_produits_12_mois": 125,
+    "part_12_mois": 0.00016,
+    "part_12_mois_avant": 0.00016
+   },
+   "WORLD|lime": {
+    "nouveaux_produits_12_mois": 2115,
+    "part_12_mois": 0.00271,
+    "part_12_mois_avant": 0.00283
+   },
+   "WORLD|lychee": {
+    "nouveaux_produits_12_mois": 418,
+    "part_12_mois": 0.00053,
+    "part_12_mois_avant": 0.00035
+   },
+   "WORLD|mango": {
+    "nouveaux_produits_12_mois": 5127,
+    "part_12_mois": 0.00656,
+    "part_12_mois_avant": 0.00585
+   },
+   "WORLD|maple": {
+    "nouveaux_produits_12_mois": 1435,
+    "part_12_mois": 0.00184,
+    "part_12_mois_avant": 0.00173
+   },
+   "WORLD|marshmallow": {
+    "nouveaux_produits_12_mois": 543,
+    "part_12_mois": 0.00069,
+    "part_12_mois_avant": 0.00052
+   },
+   "WORLD|matcha": {
+    "nouveaux_produits_12_mois": 1531,
+    "part_12_mois": 0.00196,
+    "part_12_mois_avant": 0.00095
+   },
+   "WORLD|melon": {
+    "nouveaux_produits_12_mois": 358,
+    "part_12_mois": 0.00046,
+    "part_12_mois_avant": 0.00035
+   },
+   "WORLD|mint": {
+    "nouveaux_produits_12_mois": 1924,
+    "part_12_mois": 0.00246,
+    "part_12_mois_avant": 0.00242
+   },
+   "WORLD|miso": {
+    "nouveaux_produits_12_mois": 386,
+    "part_12_mois": 0.00049,
+    "part_12_mois_avant": 0.00045
+   },
+   "WORLD|mojito": {
+    "nouveaux_produits_12_mois": 257,
+    "part_12_mois": 0.00033,
+    "part_12_mois_avant": 0.00023
+   },
+   "WORLD|nori": {
+    "nouveaux_produits_12_mois": 722,
+    "part_12_mois": 0.00092,
+    "part_12_mois_avant": 0.00076
+   },
+   "WORLD|orange_blossom": {
+    "nouveaux_produits_12_mois": 78,
+    "part_12_mois": 0.0001,
+    "part_12_mois_avant": 6e-05
+   },
+   "WORLD|pandan": {
+    "nouveaux_produits_12_mois": 100,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0001
+   },
+   "WORLD|passion_fruit": {
+    "nouveaux_produits_12_mois": 1036,
+    "part_12_mois": 0.00133,
+    "part_12_mois_avant": 0.0011
+   },
+   "WORLD|peach": {
+    "nouveaux_produits_12_mois": 2363,
+    "part_12_mois": 0.00302,
+    "part_12_mois_avant": 0.00271
+   },
+   "WORLD|peanut_butter": {
+    "nouveaux_produits_12_mois": 2801,
+    "part_12_mois": 0.00358,
+    "part_12_mois_avant": 0.00393
+   },
+   "WORLD|pear": {
+    "nouveaux_produits_12_mois": 673,
+    "part_12_mois": 0.00086,
+    "part_12_mois_avant": 0.00063
+   },
+   "WORLD|pickle": {
+    "nouveaux_produits_12_mois": 679,
+    "part_12_mois": 0.00087,
+    "part_12_mois_avant": 0.00081
+   },
+   "WORLD|pineapple": {
+    "nouveaux_produits_12_mois": 2266,
+    "part_12_mois": 0.0029,
+    "part_12_mois_avant": 0.00273
+   },
+   "WORLD|pistachio": {
+    "nouveaux_produits_12_mois": 1944,
+    "part_12_mois": 0.00249,
+    "part_12_mois_avant": 0.00156
+   },
+   "WORLD|pomegranate": {
+    "nouveaux_produits_12_mois": 464,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.00067
+   },
+   "WORLD|praline": {
+    "nouveaux_produits_12_mois": 533,
+    "part_12_mois": 0.00068,
+    "part_12_mois_avant": 0.00041
+   },
+   "WORLD|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 323,
+    "part_12_mois": 0.00041,
+    "part_12_mois_avant": 0.00044
+   },
+   "WORLD|raspberry": {
+    "nouveaux_produits_12_mois": 2909,
+    "part_12_mois": 0.00372,
+    "part_12_mois_avant": 0.00352
+   },
+   "WORLD|rose": {
+    "nouveaux_produits_12_mois": 1405,
+    "part_12_mois": 0.0018,
+    "part_12_mois_avant": 0.00082
+   },
+   "WORLD|rosemary": {
+    "nouveaux_produits_12_mois": 529,
+    "part_12_mois": 0.00068,
+    "part_12_mois_avant": 0.00063
+   },
+   "WORLD|saffron": {
+    "nouveaux_produits_12_mois": 122,
+    "part_12_mois": 0.00016,
+    "part_12_mois_avant": 0.00013
+   },
+   "WORLD|salt_vinegar": {
+    "nouveaux_produits_12_mois": 81,
+    "part_12_mois": 0.0001,
+    "part_12_mois_avant": 0.00014
+   },
+   "WORLD|salted_caramel": {
+    "nouveaux_produits_12_mois": 1348,
+    "part_12_mois": 0.00172,
+    "part_12_mois_avant": 0.00185
+   },
+   "WORLD|sea_buckthorn": {
+    "nouveaux_produits_12_mois": 28,
+    "part_12_mois": 4e-05,
+    "part_12_mois_avant": 1e-05
+   },
+   "WORLD|shiso": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 2e-05,
+    "part_12_mois_avant": 1e-05
+   },
+   "WORLD|sichuan_pepper": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 2e-05,
+    "part_12_mois_avant": 3e-05
+   },
+   "WORLD|speculoos": {
+    "nouveaux_produits_12_mois": 595,
+    "part_12_mois": 0.00076,
+    "part_12_mois_avant": 0.00038
+   },
+   "WORLD|sriracha": {
+    "nouveaux_produits_12_mois": 383,
+    "part_12_mois": 0.00049,
+    "part_12_mois_avant": 0.00055
+   },
+   "WORLD|strawberry": {
+    "nouveaux_produits_12_mois": 5703,
+    "part_12_mois": 0.0073,
+    "part_12_mois_avant": 0.0075
+   },
+   "WORLD|sumac": {
+    "nouveaux_produits_12_mois": 24,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 2e-05
+   },
+   "WORLD|tamarind": {
+    "nouveaux_produits_12_mois": 110,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.0002
+   },
+   "WORLD|thyme": {
+    "nouveaux_produits_12_mois": 346,
+    "part_12_mois": 0.00044,
+    "part_12_mois_avant": 0.00023
+   },
+   "WORLD|tiramisu": {
+    "nouveaux_produits_12_mois": 471,
+    "part_12_mois": 0.0006,
+    "part_12_mois_avant": 0.00044
+   },
+   "WORLD|tonka": {
+    "nouveaux_produits_12_mois": 33,
+    "part_12_mois": 4e-05,
+    "part_12_mois_avant": 3e-05
+   },
+   "WORLD|truffle": {
+    "nouveaux_produits_12_mois": 1037,
+    "part_12_mois": 0.00133,
+    "part_12_mois_avant": 0.00103
+   },
+   "WORLD|turmeric": {
+    "nouveaux_produits_12_mois": 376,
+    "part_12_mois": 0.00048,
+    "part_12_mois_avant": 0.00037
+   },
+   "WORLD|ube": {
+    "nouveaux_produits_12_mois": 205,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00013
+   },
+   "WORLD|vanilla": {
+    "nouveaux_produits_12_mois": 6007,
+    "part_12_mois": 0.00769,
+    "part_12_mois_avant": 0.00758
+   },
+   "WORLD|violet": {
+    "nouveaux_produits_12_mois": 137,
+    "part_12_mois": 0.00018,
+    "part_12_mois_avant": 6e-05
+   },
+   "WORLD|wasabi": {
+    "nouveaux_produits_12_mois": 319,
+    "part_12_mois": 0.00041,
+    "part_12_mois_avant": 0.0003
+   },
+   "WORLD|watermelon": {
+    "nouveaux_produits_12_mois": 914,
+    "part_12_mois": 0.00117,
+    "part_12_mois_avant": 0.00111
+   },
+   "WORLD|yuzu": {
+    "nouveaux_produits_12_mois": 383,
+    "part_12_mois": 0.00049,
+    "part_12_mois_avant": 0.0003
+   },
+   "WORLD|zaatar": {
+    "nouveaux_produits_12_mois": 70,
+    "part_12_mois": 9e-05,
+    "part_12_mois_avant": 9e-05
+   },
+   "FR|acai": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 9e-05,
+    "part_12_mois_avant": 2e-05
+   },
+   "FR|almond": {
+    "nouveaux_produits_12_mois": 470,
+    "part_12_mois": 0.00393,
+    "part_12_mois_avant": 0.00115
+   },
+   "FR|apricot": {
+    "nouveaux_produits_12_mois": 412,
+    "part_12_mois": 0.00345,
+    "part_12_mois_avant": 0.00091
+   },
+   "FR|banana": {
+    "nouveaux_produits_12_mois": 353,
+    "part_12_mois": 0.00295,
+    "part_12_mois_avant": 0.00092
+   },
+   "FR|barbecue": {
+    "nouveaux_produits_12_mois": 293,
+    "part_12_mois": 0.00245,
+    "part_12_mois_avant": 0.00067
+   },
+   "FR|basil": {
+    "nouveaux_produits_12_mois": 372,
+    "part_12_mois": 0.00311,
+    "part_12_mois_avant": 0.00094
+   },
+   "FR|bergamot": {
+    "nouveaux_produits_12_mois": 35,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 5e-05
+   },
+   "FR|black_garlic": {
+    "nouveaux_produits_12_mois": 61,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00015
+   },
+   "FR|black_pepper": {
+    "nouveaux_produits_12_mois": 359,
+    "part_12_mois": 0.003,
+    "part_12_mois_avant": 0.00115
+   },
+   "FR|black_sesame": {
+    "nouveaux_produits_12_mois": 24,
+    "part_12_mois": 0.0002,
+    "part_12_mois_avant": 0.0
+   },
+   "FR|blackcurrant": {
+    "nouveaux_produits_12_mois": 187,
+    "part_12_mois": 0.00156,
+    "part_12_mois_avant": 0.00048
+   },
+   "FR|blood_orange": {
+    "nouveaux_produits_12_mois": 29,
+    "part_12_mois": 0.00024,
+    "part_12_mois_avant": 6e-05
+   },
+   "FR|blueberry": {
+    "nouveaux_produits_12_mois": 382,
+    "part_12_mois": 0.0032,
+    "part_12_mois_avant": 0.00062
+   },
+   "FR|bubble_tea": {
+    "nouveaux_produits_12_mois": 46,
+    "part_12_mois": 0.00038,
+    "part_12_mois_avant": 0.00015
+   },
+   "FR|calamansi": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 1e-05
+   },
+   "FR|cardamom": {
+    "nouveaux_produits_12_mois": 13,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 6e-05
+   },
+   "FR|chai": {
+    "nouveaux_produits_12_mois": 87,
+    "part_12_mois": 0.00073,
+    "part_12_mois_avant": 9e-05
+   },
+   "FR|chamomile": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00018,
+    "part_12_mois_avant": 9e-05
+   },
+   "FR|cheesecake": {
+    "nouveaux_produits_12_mois": 50,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.00012
+   },
+   "FR|cherry": {
+    "nouveaux_produits_12_mois": 247,
+    "part_12_mois": 0.00207,
+    "part_12_mois_avant": 0.00062
+   },
+   "FR|chili": {
+    "nouveaux_produits_12_mois": 644,
+    "part_12_mois": 0.00539,
+    "part_12_mois_avant": 0.00149
+   },
+   "FR|chocolate": {
+    "nouveaux_produits_12_mois": 4914,
+    "part_12_mois": 0.04112,
+    "part_12_mois_avant": 0.01198
+   },
+   "FR|cinnamon": {
+    "nouveaux_produits_12_mois": 151,
+    "part_12_mois": 0.00126,
+    "part_12_mois_avant": 0.00041
+   },
+   "FR|coconut": {
+    "nouveaux_produits_12_mois": 872,
+    "part_12_mois": 0.0073,
+    "part_12_mois_avant": 0.00232
+   },
+   "FR|coffee": {
+    "nouveaux_produits_12_mois": 896,
+    "part_12_mois": 0.0075,
+    "part_12_mois_avant": 0.0023
+   },
+   "FR|coriander": {
+    "nouveaux_produits_12_mois": 37,
+    "part_12_mois": 0.00031,
+    "part_12_mois_avant": 0.00017
+   },
+   "FR|cotton_candy": {
+    "nouveaux_produits_12_mois": 36,
+    "part_12_mois": 0.0003,
+    "part_12_mois_avant": 1e-05
+   },
+   "FR|cranberry": {
+    "nouveaux_produits_12_mois": 99,
+    "part_12_mois": 0.00083,
+    "part_12_mois_avant": 0.00025
+   },
+   "FR|cucumber": {
+    "nouveaux_produits_12_mois": 69,
+    "part_12_mois": 0.00058,
+    "part_12_mois_avant": 0.00022
+   },
+   "FR|curry": {
+    "nouveaux_produits_12_mois": 448,
+    "part_12_mois": 0.00375,
+    "part_12_mois_avant": 0.00122
+   },
+   "FR|dill": {
+    "nouveaux_produits_12_mois": 54,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.00023
+   },
+   "FR|dragon_fruit": {
+    "nouveaux_produits_12_mois": 33,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 4e-05
+   },
+   "FR|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 25,
+    "part_12_mois": 0.00021,
+    "part_12_mois_avant": 6e-05
+   },
+   "FR|elderflower": {
+    "nouveaux_produits_12_mois": 77,
+    "part_12_mois": 0.00064,
+    "part_12_mois_avant": 0.0002
+   },
+   "FR|fig": {
+    "nouveaux_produits_12_mois": 155,
+    "part_12_mois": 0.0013,
+    "part_12_mois_avant": 0.00037
+   },
+   "FR|ginger": {
+    "nouveaux_produits_12_mois": 597,
+    "part_12_mois": 0.005,
+    "part_12_mois_avant": 0.001
+   },
+   "FR|gochujang": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "FR|grapefruit": {
+    "nouveaux_produits_12_mois": 86,
+    "part_12_mois": 0.00072,
+    "part_12_mois_avant": 0.00032
+   },
+   "FR|green_apple": {
+    "nouveaux_produits_12_mois": 1396,
+    "part_12_mois": 0.01168,
+    "part_12_mois_avant": 0.00298
+   },
+   "FR|guava": {
+    "nouveaux_produits_12_mois": 63,
+    "part_12_mois": 0.00053,
+    "part_12_mois_avant": 0.00013
+   },
+   "FR|harissa": {
+    "nouveaux_produits_12_mois": 33,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 8e-05
+   },
+   "FR|hazelnut": {
+    "nouveaux_produits_12_mois": 661,
+    "part_12_mois": 0.00553,
+    "part_12_mois_avant": 0.00174
+   },
+   "FR|hibiscus": {
+    "nouveaux_produits_12_mois": 130,
+    "part_12_mois": 0.00109,
+    "part_12_mois_avant": 0.00028
+   },
+   "FR|hojicha": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 4e-05,
+    "part_12_mois_avant": 1e-05
+   },
+   "FR|honey": {
+    "nouveaux_produits_12_mois": 2072,
+    "part_12_mois": 0.01734,
+    "part_12_mois_avant": 0.0026
+   },
+   "FR|hot_honey": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 1e-05,
+    "part_12_mois_avant": 2e-05
+   },
+   "FR|jalapeno": {
+    "nouveaux_produits_12_mois": 34,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 9e-05
+   },
+   "FR|jasmine": {
+    "nouveaux_produits_12_mois": 60,
+    "part_12_mois": 0.0005,
+    "part_12_mois_avant": 0.0002
+   },
+   "FR|kimchi": {
+    "nouveaux_produits_12_mois": 48,
+    "part_12_mois": 0.0004,
+    "part_12_mois_avant": 0.00019
+   },
+   "FR|kiwi": {
+    "nouveaux_produits_12_mois": 115,
+    "part_12_mois": 0.00096,
+    "part_12_mois_avant": 0.00021
+   },
+   "FR|lavender": {
+    "nouveaux_produits_12_mois": 122,
+    "part_12_mois": 0.00102,
+    "part_12_mois_avant": 0.00027
+   },
+   "FR|lemon": {
+    "nouveaux_produits_12_mois": 1471,
+    "part_12_mois": 0.01231,
+    "part_12_mois_avant": 0.0034
+   },
+   "FR|lemongrass": {
+    "nouveaux_produits_12_mois": 16,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 9e-05
+   },
+   "FR|lime": {
+    "nouveaux_produits_12_mois": 246,
+    "part_12_mois": 0.00206,
+    "part_12_mois_avant": 0.00065
+   },
+   "FR|lychee": {
+    "nouveaux_produits_12_mois": 101,
+    "part_12_mois": 0.00085,
+    "part_12_mois_avant": 0.00024
+   },
+   "FR|mango": {
+    "nouveaux_produits_12_mois": 636,
+    "part_12_mois": 0.00532,
+    "part_12_mois_avant": 0.00147
+   },
+   "FR|maple": {
+    "nouveaux_produits_12_mois": 136,
+    "part_12_mois": 0.00114,
+    "part_12_mois_avant": 0.00019
+   },
+   "FR|marshmallow": {
+    "nouveaux_produits_12_mois": 212,
+    "part_12_mois": 0.00177,
+    "part_12_mois_avant": 0.00017
+   },
+   "FR|matcha": {
+    "nouveaux_produits_12_mois": 309,
+    "part_12_mois": 0.00259,
+    "part_12_mois_avant": 0.00028
+   },
+   "FR|melon": {
+    "nouveaux_produits_12_mois": 69,
+    "part_12_mois": 0.00058,
+    "part_12_mois_avant": 6e-05
+   },
+   "FR|mint": {
+    "nouveaux_produits_12_mois": 446,
+    "part_12_mois": 0.00373,
+    "part_12_mois_avant": 0.00118
+   },
+   "FR|miso": {
+    "nouveaux_produits_12_mois": 51,
+    "part_12_mois": 0.00043,
+    "part_12_mois_avant": 0.0001
+   },
+   "FR|mojito": {
+    "nouveaux_produits_12_mois": 62,
+    "part_12_mois": 0.00052,
+    "part_12_mois_avant": 0.00015
+   },
+   "FR|nori": {
+    "nouveaux_produits_12_mois": 39,
+    "part_12_mois": 0.00033,
+    "part_12_mois_avant": 9e-05
+   },
+   "FR|orange_blossom": {
+    "nouveaux_produits_12_mois": 48,
+    "part_12_mois": 0.0004,
+    "part_12_mois_avant": 8e-05
+   },
+   "FR|pandan": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 4e-05,
+    "part_12_mois_avant": 2e-05
+   },
+   "FR|passion_fruit": {
+    "nouveaux_produits_12_mois": 121,
+    "part_12_mois": 0.00101,
+    "part_12_mois_avant": 0.00032
+   },
+   "FR|peach": {
+    "nouveaux_produits_12_mois": 594,
+    "part_12_mois": 0.00497,
+    "part_12_mois_avant": 0.00123
+   },
+   "FR|peanut_butter": {
+    "nouveaux_produits_12_mois": 163,
+    "part_12_mois": 0.00136,
+    "part_12_mois_avant": 0.00056
+   },
+   "FR|pear": {
+    "nouveaux_produits_12_mois": 324,
+    "part_12_mois": 0.00271,
+    "part_12_mois_avant": 0.00065
+   },
+   "FR|pickle": {
+    "nouveaux_produits_12_mois": 34,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 9e-05
+   },
+   "FR|pineapple": {
+    "nouveaux_produits_12_mois": 404,
+    "part_12_mois": 0.00338,
+    "part_12_mois_avant": 0.00091
+   },
+   "FR|pistachio": {
+    "nouveaux_produits_12_mois": 513,
+    "part_12_mois": 0.00429,
+    "part_12_mois_avant": 0.00092
+   },
+   "FR|pomegranate": {
+    "nouveaux_produits_12_mois": 115,
+    "part_12_mois": 0.00096,
+    "part_12_mois_avant": 0.00025
+   },
+   "FR|praline": {
+    "nouveaux_produits_12_mois": 292,
+    "part_12_mois": 0.00244,
+    "part_12_mois_avant": 0.00057
+   },
+   "FR|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.0
+   },
+   "FR|raspberry": {
+    "nouveaux_produits_12_mois": 826,
+    "part_12_mois": 0.00691,
+    "part_12_mois_avant": 0.00192
+   },
+   "FR|rose": {
+    "nouveaux_produits_12_mois": 385,
+    "part_12_mois": 0.00322,
+    "part_12_mois_avant": 0.00084
+   },
+   "FR|rosemary": {
+    "nouveaux_produits_12_mois": 120,
+    "part_12_mois": 0.001,
+    "part_12_mois_avant": 0.00028
+   },
+   "FR|saffron": {
+    "nouveaux_produits_12_mois": 43,
+    "part_12_mois": 0.00036,
+    "part_12_mois_avant": 0.00012
+   },
+   "FR|salt_vinegar": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 2e-05
+   },
+   "FR|salted_caramel": {
+    "nouveaux_produits_12_mois": 222,
+    "part_12_mois": 0.00186,
+    "part_12_mois_avant": 0.00053
+   },
+   "FR|sea_buckthorn": {
+    "nouveaux_produits_12_mois": 13,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 1e-05
+   },
+   "FR|shiso": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 1e-05,
+    "part_12_mois_avant": 1e-05
+   },
+   "FR|sichuan_pepper": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 2e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "FR|speculoos": {
+    "nouveaux_produits_12_mois": 141,
+    "part_12_mois": 0.00118,
+    "part_12_mois_avant": 0.00028
+   },
+   "FR|sriracha": {
+    "nouveaux_produits_12_mois": 39,
+    "part_12_mois": 0.00033,
+    "part_12_mois_avant": 0.00011
+   },
+   "FR|strawberry": {
+    "nouveaux_produits_12_mois": 912,
+    "part_12_mois": 0.00763,
+    "part_12_mois_avant": 0.00245
+   },
+   "FR|sumac": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 4e-05,
+    "part_12_mois_avant": 3e-05
+   },
+   "FR|tamarind": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 6e-05
+   },
+   "FR|thyme": {
+    "nouveaux_produits_12_mois": 221,
+    "part_12_mois": 0.00185,
+    "part_12_mois_avant": 0.00039
+   },
+   "FR|tiramisu": {
+    "nouveaux_produits_12_mois": 115,
+    "part_12_mois": 0.00096,
+    "part_12_mois_avant": 0.00031
+   },
+   "FR|tonka": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00015,
+    "part_12_mois_avant": 8e-05
+   },
+   "FR|truffle": {
+    "nouveaux_produits_12_mois": 343,
+    "part_12_mois": 0.00287,
+    "part_12_mois_avant": 0.00048
+   },
+   "FR|turmeric": {
+    "nouveaux_produits_12_mois": 98,
+    "part_12_mois": 0.00082,
+    "part_12_mois_avant": 0.00025
+   },
+   "FR|ube": {
+    "nouveaux_produits_12_mois": 56,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.0
+   },
+   "FR|vanilla": {
+    "nouveaux_produits_12_mois": 1196,
+    "part_12_mois": 0.01001,
+    "part_12_mois_avant": 0.00289
+   },
+   "FR|violet": {
+    "nouveaux_produits_12_mois": 83,
+    "part_12_mois": 0.00069,
+    "part_12_mois_avant": 0.0001
+   },
+   "FR|wasabi": {
+    "nouveaux_produits_12_mois": 91,
+    "part_12_mois": 0.00076,
+    "part_12_mois_avant": 0.0001
+   },
+   "FR|watermelon": {
+    "nouveaux_produits_12_mois": 87,
+    "part_12_mois": 0.00073,
+    "part_12_mois_avant": 0.00025
+   },
+   "FR|yuzu": {
+    "nouveaux_produits_12_mois": 81,
+    "part_12_mois": 0.00068,
+    "part_12_mois_avant": 0.00021
+   },
+   "FR|zaatar": {
+    "nouveaux_produits_12_mois": 13,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 4e-05
+   },
+   "US|acai": {
+    "nouveaux_produits_12_mois": 117,
+    "part_12_mois": 0.00067,
+    "part_12_mois_avant": 0.00068
+   },
+   "US|almond": {
+    "nouveaux_produits_12_mois": 799,
+    "part_12_mois": 0.00454,
+    "part_12_mois_avant": 0.00462
+   },
+   "US|apricot": {
+    "nouveaux_produits_12_mois": 113,
+    "part_12_mois": 0.00064,
+    "part_12_mois_avant": 0.00044
+   },
+   "US|banana": {
+    "nouveaux_produits_12_mois": 895,
+    "part_12_mois": 0.00509,
+    "part_12_mois_avant": 0.00651
+   },
+   "US|barbecue": {
+    "nouveaux_produits_12_mois": 1423,
+    "part_12_mois": 0.00809,
+    "part_12_mois_avant": 0.01065
+   },
+   "US|basil": {
+    "nouveaux_produits_12_mois": 418,
+    "part_12_mois": 0.00238,
+    "part_12_mois_avant": 0.00255
+   },
+   "US|bergamot": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 2e-05,
+    "part_12_mois_avant": 5e-05
+   },
+   "US|black_garlic": {
+    "nouveaux_produits_12_mois": 83,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.00038
+   },
+   "US|black_pepper": {
+    "nouveaux_produits_12_mois": 180,
+    "part_12_mois": 0.00102,
+    "part_12_mois_avant": 0.00092
+   },
+   "US|black_sesame": {
+    "nouveaux_produits_12_mois": 74,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.00028
+   },
+   "US|blackcurrant": {
+    "nouveaux_produits_12_mois": 36,
+    "part_12_mois": 0.0002,
+    "part_12_mois_avant": 9e-05
+   },
+   "US|blood_orange": {
+    "nouveaux_produits_12_mois": 82,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.00042
+   },
+   "US|blueberry": {
+    "nouveaux_produits_12_mois": 887,
+    "part_12_mois": 0.00504,
+    "part_12_mois_avant": 0.00588
+   },
+   "US|bubble_tea": {
+    "nouveaux_produits_12_mois": 54,
+    "part_12_mois": 0.00031,
+    "part_12_mois_avant": 0.0004
+   },
+   "US|calamansi": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 8e-05,
+    "part_12_mois_avant": 4e-05
+   },
+   "US|cardamom": {
+    "nouveaux_produits_12_mois": 29,
+    "part_12_mois": 0.00016,
+    "part_12_mois_avant": 0.00016
+   },
+   "US|chai": {
+    "nouveaux_produits_12_mois": 141,
+    "part_12_mois": 0.0008,
+    "part_12_mois_avant": 0.00157
+   },
+   "US|chamomile": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 9e-05,
+    "part_12_mois_avant": 0.0001
+   },
+   "US|cheesecake": {
+    "nouveaux_produits_12_mois": 364,
+    "part_12_mois": 0.00207,
+    "part_12_mois_avant": 0.00239
+   },
+   "US|cherry": {
+    "nouveaux_produits_12_mois": 959,
+    "part_12_mois": 0.00545,
+    "part_12_mois_avant": 0.00743
+   },
+   "US|chili": {
+    "nouveaux_produits_12_mois": 1271,
+    "part_12_mois": 0.00723,
+    "part_12_mois_avant": 0.00985
+   },
+   "US|chocolate": {
+    "nouveaux_produits_12_mois": 7485,
+    "part_12_mois": 0.04255,
+    "part_12_mois_avant": 0.04476
+   },
+   "US|cinnamon": {
+    "nouveaux_produits_12_mois": 1142,
+    "part_12_mois": 0.00649,
+    "part_12_mois_avant": 0.00687
+   },
+   "US|coconut": {
+    "nouveaux_produits_12_mois": 1368,
+    "part_12_mois": 0.00778,
+    "part_12_mois_avant": 0.00739
+   },
+   "US|coffee": {
+    "nouveaux_produits_12_mois": 1436,
+    "part_12_mois": 0.00816,
+    "part_12_mois_avant": 0.01008
+   },
+   "US|coriander": {
+    "nouveaux_produits_12_mois": 212,
+    "part_12_mois": 0.00121,
+    "part_12_mois_avant": 0.00121
+   },
+   "US|cotton_candy": {
+    "nouveaux_produits_12_mois": 103,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.00041
+   },
+   "US|cranberry": {
+    "nouveaux_produits_12_mois": 431,
+    "part_12_mois": 0.00245,
+    "part_12_mois_avant": 0.00291
+   },
+   "US|cucumber": {
+    "nouveaux_produits_12_mois": 101,
+    "part_12_mois": 0.00057,
+    "part_12_mois_avant": 0.00058
+   },
+   "US|curry": {
+    "nouveaux_produits_12_mois": 375,
+    "part_12_mois": 0.00213,
+    "part_12_mois_avant": 0.00176
+   },
+   "US|dill": {
+    "nouveaux_produits_12_mois": 417,
+    "part_12_mois": 0.00237,
+    "part_12_mois_avant": 0.00195
+   },
+   "US|dragon_fruit": {
+    "nouveaux_produits_12_mois": 57,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00023
+   },
+   "US|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 61,
+    "part_12_mois": 0.00035,
+    "part_12_mois_avant": 0.00037
+   },
+   "US|elderflower": {
+    "nouveaux_produits_12_mois": 34,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.00013
+   },
+   "US|fig": {
+    "nouveaux_produits_12_mois": 108,
+    "part_12_mois": 0.00061,
+    "part_12_mois_avant": 0.00059
+   },
+   "US|ginger": {
+    "nouveaux_produits_12_mois": 606,
+    "part_12_mois": 0.00345,
+    "part_12_mois_avant": 0.0034
+   },
+   "US|gochujang": {
+    "nouveaux_produits_12_mois": 60,
+    "part_12_mois": 0.00034,
+    "part_12_mois_avant": 0.00023
+   },
+   "US|grapefruit": {
+    "nouveaux_produits_12_mois": 147,
+    "part_12_mois": 0.00084,
+    "part_12_mois_avant": 0.0009
+   },
+   "US|green_apple": {
+    "nouveaux_produits_12_mois": 1588,
+    "part_12_mois": 0.00903,
+    "part_12_mois_avant": 0.01008
+   },
+   "US|guava": {
+    "nouveaux_produits_12_mois": 180,
+    "part_12_mois": 0.00102,
+    "part_12_mois_avant": 0.00082
+   },
+   "US|harissa": {
+    "nouveaux_produits_12_mois": 56,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00019
+   },
+   "US|hazelnut": {
+    "nouveaux_produits_12_mois": 370,
+    "part_12_mois": 0.0021,
+    "part_12_mois_avant": 0.00209
+   },
+   "US|hibiscus": {
+    "nouveaux_produits_12_mois": 71,
+    "part_12_mois": 0.0004,
+    "part_12_mois_avant": 0.00044
+   },
+   "US|hojicha": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 7e-05,
+    "part_12_mois_avant": 7e-05
+   },
+   "US|honey": {
+    "nouveaux_produits_12_mois": 2371,
+    "part_12_mois": 0.01348,
+    "part_12_mois_avant": 0.01266
+   },
+   "US|hot_honey": {
+    "nouveaux_produits_12_mois": 304,
+    "part_12_mois": 0.00173,
+    "part_12_mois_avant": 0.00118
+   },
+   "US|jalapeno": {
+    "nouveaux_produits_12_mois": 719,
+    "part_12_mois": 0.00409,
+    "part_12_mois_avant": 0.00533
+   },
+   "US|jasmine": {
+    "nouveaux_produits_12_mois": 209,
+    "part_12_mois": 0.00119,
+    "part_12_mois_avant": 0.001
+   },
+   "US|kimchi": {
+    "nouveaux_produits_12_mois": 239,
+    "part_12_mois": 0.00136,
+    "part_12_mois_avant": 0.00088
+   },
+   "US|kiwi": {
+    "nouveaux_produits_12_mois": 195,
+    "part_12_mois": 0.00111,
+    "part_12_mois_avant": 0.00085
+   },
+   "US|lavender": {
+    "nouveaux_produits_12_mois": 73,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.00037
+   },
+   "US|lemon": {
+    "nouveaux_produits_12_mois": 1657,
+    "part_12_mois": 0.00942,
+    "part_12_mois_avant": 0.0091
+   },
+   "US|lemongrass": {
+    "nouveaux_produits_12_mois": 41,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.00016
+   },
+   "US|lime": {
+    "nouveaux_produits_12_mois": 951,
+    "part_12_mois": 0.00541,
+    "part_12_mois_avant": 0.0062
+   },
+   "US|lychee": {
+    "nouveaux_produits_12_mois": 101,
+    "part_12_mois": 0.00057,
+    "part_12_mois_avant": 0.00033
+   },
+   "US|mango": {
+    "nouveaux_produits_12_mois": 1520,
+    "part_12_mois": 0.00864,
+    "part_12_mois_avant": 0.00778
+   },
+   "US|maple": {
+    "nouveaux_produits_12_mois": 818,
+    "part_12_mois": 0.00465,
+    "part_12_mois_avant": 0.00425
+   },
+   "US|marshmallow": {
+    "nouveaux_produits_12_mois": 170,
+    "part_12_mois": 0.00097,
+    "part_12_mois_avant": 0.00121
+   },
+   "US|matcha": {
+    "nouveaux_produits_12_mois": 458,
+    "part_12_mois": 0.0026,
+    "part_12_mois_avant": 0.00135
+   },
+   "US|melon": {
+    "nouveaux_produits_12_mois": 101,
+    "part_12_mois": 0.00057,
+    "part_12_mois_avant": 0.00044
+   },
+   "US|mint": {
+    "nouveaux_produits_12_mois": 646,
+    "part_12_mois": 0.00367,
+    "part_12_mois_avant": 0.00506
+   },
+   "US|miso": {
+    "nouveaux_produits_12_mois": 142,
+    "part_12_mois": 0.00081,
+    "part_12_mois_avant": 0.00066
+   },
+   "US|mojito": {
+    "nouveaux_produits_12_mois": 45,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00037
+   },
+   "US|nori": {
+    "nouveaux_produits_12_mois": 300,
+    "part_12_mois": 0.00171,
+    "part_12_mois_avant": 0.00121
+   },
+   "US|orange_blossom": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 8e-05,
+    "part_12_mois_avant": 9e-05
+   },
+   "US|pandan": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 8e-05
+   },
+   "US|passion_fruit": {
+    "nouveaux_produits_12_mois": 345,
+    "part_12_mois": 0.00196,
+    "part_12_mois_avant": 0.00125
+   },
+   "US|peach": {
+    "nouveaux_produits_12_mois": 777,
+    "part_12_mois": 0.00442,
+    "part_12_mois_avant": 0.00557
+   },
+   "US|peanut_butter": {
+    "nouveaux_produits_12_mois": 1554,
+    "part_12_mois": 0.00883,
+    "part_12_mois_avant": 0.00898
+   },
+   "US|pear": {
+    "nouveaux_produits_12_mois": 148,
+    "part_12_mois": 0.00084,
+    "part_12_mois_avant": 0.00087
+   },
+   "US|pickle": {
+    "nouveaux_produits_12_mois": 341,
+    "part_12_mois": 0.00194,
+    "part_12_mois_avant": 0.00176
+   },
+   "US|pineapple": {
+    "nouveaux_produits_12_mois": 814,
+    "part_12_mois": 0.00463,
+    "part_12_mois_avant": 0.00456
+   },
+   "US|pistachio": {
+    "nouveaux_produits_12_mois": 499,
+    "part_12_mois": 0.00284,
+    "part_12_mois_avant": 0.00163
+   },
+   "US|pomegranate": {
+    "nouveaux_produits_12_mois": 158,
+    "part_12_mois": 0.0009,
+    "part_12_mois_avant": 0.00155
+   },
+   "US|praline": {
+    "nouveaux_produits_12_mois": 61,
+    "part_12_mois": 0.00035,
+    "part_12_mois_avant": 0.00025
+   },
+   "US|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 208,
+    "part_12_mois": 0.00118,
+    "part_12_mois_avant": 0.00133
+   },
+   "US|raspberry": {
+    "nouveaux_produits_12_mois": 956,
+    "part_12_mois": 0.00544,
+    "part_12_mois_avant": 0.00675
+   },
+   "US|rose": {
+    "nouveaux_produits_12_mois": 170,
+    "part_12_mois": 0.00097,
+    "part_12_mois_avant": 0.00067
+   },
+   "US|rosemary": {
+    "nouveaux_produits_12_mois": 217,
+    "part_12_mois": 0.00123,
+    "part_12_mois_avant": 0.0013
+   },
+   "US|saffron": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.0001,
+    "part_12_mois_avant": 0.0001
+   },
+   "US|salt_vinegar": {
+    "nouveaux_produits_12_mois": 27,
+    "part_12_mois": 0.00015,
+    "part_12_mois_avant": 0.00014
+   },
+   "US|salted_caramel": {
+    "nouveaux_produits_12_mois": 395,
+    "part_12_mois": 0.00225,
+    "part_12_mois_avant": 0.00226
+   },
+   "US|sea_buckthorn": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 4e-05,
+    "part_12_mois_avant": 1e-05
+   },
+   "US|shiso": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 1e-05,
+    "part_12_mois_avant": 1e-05
+   },
+   "US|sichuan_pepper": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 2e-05,
+    "part_12_mois_avant": 3e-05
+   },
+   "US|speculoos": {
+    "nouveaux_produits_12_mois": 69,
+    "part_12_mois": 0.00039,
+    "part_12_mois_avant": 0.00013
+   },
+   "US|sriracha": {
+    "nouveaux_produits_12_mois": 135,
+    "part_12_mois": 0.00077,
+    "part_12_mois_avant": 0.00099
+   },
+   "US|strawberry": {
+    "nouveaux_produits_12_mois": 2473,
+    "part_12_mois": 0.01406,
+    "part_12_mois_avant": 0.01578
+   },
+   "US|sumac": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 2e-05,
+    "part_12_mois_avant": 2e-05
+   },
+   "US|tamarind": {
+    "nouveaux_produits_12_mois": 37,
+    "part_12_mois": 0.00021,
+    "part_12_mois_avant": 0.00033
+   },
+   "US|thyme": {
+    "nouveaux_produits_12_mois": 40,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.00018
+   },
+   "US|tiramisu": {
+    "nouveaux_produits_12_mois": 83,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.00034
+   },
+   "US|tonka": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 1e-05,
+    "part_12_mois_avant": 1e-05
+   },
+   "US|truffle": {
+    "nouveaux_produits_12_mois": 307,
+    "part_12_mois": 0.00175,
+    "part_12_mois_avant": 0.00164
+   },
+   "US|turmeric": {
+    "nouveaux_produits_12_mois": 125,
+    "part_12_mois": 0.00071,
+    "part_12_mois_avant": 0.00063
+   },
+   "US|ube": {
+    "nouveaux_produits_12_mois": 80,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.00032
+   },
+   "US|vanilla": {
+    "nouveaux_produits_12_mois": 2059,
+    "part_12_mois": 0.01171,
+    "part_12_mois_avant": 0.01306
+   },
+   "US|violet": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 8e-05,
+    "part_12_mois_avant": 4e-05
+   },
+   "US|wasabi": {
+    "nouveaux_produits_12_mois": 65,
+    "part_12_mois": 0.00037,
+    "part_12_mois_avant": 0.00044
+   },
+   "US|watermelon": {
+    "nouveaux_produits_12_mois": 472,
+    "part_12_mois": 0.00268,
+    "part_12_mois_avant": 0.00251
+   },
+   "US|yuzu": {
+    "nouveaux_produits_12_mois": 120,
+    "part_12_mois": 0.00068,
+    "part_12_mois_avant": 0.00035
+   },
+   "US|zaatar": {
+    "nouveaux_produits_12_mois": 22,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00014
+   },
+   "DE|acai": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.00017
+   },
+   "DE|almond": {
+    "nouveaux_produits_12_mois": 65,
+    "part_12_mois": 0.00101,
+    "part_12_mois_avant": 0.0008
+   },
+   "DE|apricot": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00016,
+    "part_12_mois_avant": 0.00023
+   },
+   "DE|banana": {
+    "nouveaux_produits_12_mois": 220,
+    "part_12_mois": 0.00342,
+    "part_12_mois_avant": 0.00301
+   },
+   "DE|barbecue": {
+    "nouveaux_produits_12_mois": 258,
+    "part_12_mois": 0.00401,
+    "part_12_mois_avant": 0.00391
+   },
+   "DE|basil": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.00025
+   },
+   "DE|bergamot": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 3e-05
+   },
+   "DE|black_garlic": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.00013
+   },
+   "DE|black_pepper": {
+    "nouveaux_produits_12_mois": 16,
+    "part_12_mois": 0.00025,
+    "part_12_mois_avant": 0.00022
+   },
+   "DE|black_sesame": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 9e-05,
+    "part_12_mois_avant": 9e-05
+   },
+   "DE|blackcurrant": {
+    "nouveaux_produits_12_mois": 33,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00044
+   },
+   "DE|blood_orange": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.0001
+   },
+   "DE|blueberry": {
+    "nouveaux_produits_12_mois": 67,
+    "part_12_mois": 0.00104,
+    "part_12_mois_avant": 0.00081
+   },
+   "DE|bubble_tea": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.00026
+   },
+   "DE|calamansi": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "DE|cardamom": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 9e-05,
+    "part_12_mois_avant": 9e-05
+   },
+   "DE|chai": {
+    "nouveaux_produits_12_mois": 45,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.00084
+   },
+   "DE|chamomile": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "DE|cheesecake": {
+    "nouveaux_produits_12_mois": 54,
+    "part_12_mois": 0.00084,
+    "part_12_mois_avant": 0.00094
+   },
+   "DE|cherry": {
+    "nouveaux_produits_12_mois": 124,
+    "part_12_mois": 0.00193,
+    "part_12_mois_avant": 0.00171
+   },
+   "DE|chili": {
+    "nouveaux_produits_12_mois": 526,
+    "part_12_mois": 0.00817,
+    "part_12_mois_avant": 0.00767
+   },
+   "DE|chocolate": {
+    "nouveaux_produits_12_mois": 537,
+    "part_12_mois": 0.00834,
+    "part_12_mois_avant": 0.00711
+   },
+   "DE|cinnamon": {
+    "nouveaux_produits_12_mois": 102,
+    "part_12_mois": 0.00158,
+    "part_12_mois_avant": 0.00122
+   },
+   "DE|coconut": {
+    "nouveaux_produits_12_mois": 152,
+    "part_12_mois": 0.00236,
+    "part_12_mois_avant": 0.00211
+   },
+   "DE|coffee": {
+    "nouveaux_produits_12_mois": 225,
+    "part_12_mois": 0.0035,
+    "part_12_mois_avant": 0.00281
+   },
+   "DE|coriander": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00016,
+    "part_12_mois_avant": 0.0001
+   },
+   "DE|cotton_candy": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 4e-05
+   },
+   "DE|cranberry": {
+    "nouveaux_produits_12_mois": 59,
+    "part_12_mois": 0.00092,
+    "part_12_mois_avant": 0.00083
+   },
+   "DE|cucumber": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "DE|curry": {
+    "nouveaux_produits_12_mois": 326,
+    "part_12_mois": 0.00506,
+    "part_12_mois_avant": 0.00542
+   },
+   "DE|dill": {
+    "nouveaux_produits_12_mois": 54,
+    "part_12_mois": 0.00084,
+    "part_12_mois_avant": 0.00077
+   },
+   "DE|dragon_fruit": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "DE|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 2e-05,
+    "part_12_mois_avant": 4e-05
+   },
+   "DE|elderflower": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 9e-05
+   },
+   "DE|fig": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 3e-05
+   },
+   "DE|ginger": {
+    "nouveaux_produits_12_mois": 63,
+    "part_12_mois": 0.00098,
+    "part_12_mois_avant": 0.00083
+   },
+   "DE|gochujang": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 9e-05,
+    "part_12_mois_avant": 0.0001
+   },
+   "DE|grapefruit": {
+    "nouveaux_produits_12_mois": 96,
+    "part_12_mois": 0.00149,
+    "part_12_mois_avant": 0.00108
+   },
+   "DE|green_apple": {
+    "nouveaux_produits_12_mois": 141,
+    "part_12_mois": 0.00219,
+    "part_12_mois_avant": 0.00169
+   },
+   "DE|guava": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 0.0001
+   },
+   "DE|harissa": {
+    "nouveaux_produits_12_mois": 16,
+    "part_12_mois": 0.00025,
+    "part_12_mois_avant": 0.00023
+   },
+   "DE|hazelnut": {
+    "nouveaux_produits_12_mois": 90,
+    "part_12_mois": 0.0014,
+    "part_12_mois_avant": 0.00132
+   },
+   "DE|hibiscus": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 3e-05
+   },
+   "DE|hojicha": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "DE|honey": {
+    "nouveaux_produits_12_mois": 101,
+    "part_12_mois": 0.00157,
+    "part_12_mois_avant": 0.00144
+   },
+   "DE|hot_honey": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 1e-05
+   },
+   "DE|jalapeno": {
+    "nouveaux_produits_12_mois": 49,
+    "part_12_mois": 0.00076,
+    "part_12_mois_avant": 0.00077
+   },
+   "DE|jasmine": {
+    "nouveaux_produits_12_mois": 33,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00058
+   },
+   "DE|kimchi": {
+    "nouveaux_produits_12_mois": 38,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.00052
+   },
+   "DE|kiwi": {
+    "nouveaux_produits_12_mois": 44,
+    "part_12_mois": 0.00068,
+    "part_12_mois_avant": 0.00058
+   },
+   "DE|lavender": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 3e-05
+   },
+   "DE|lemon": {
+    "nouveaux_produits_12_mois": 181,
+    "part_12_mois": 0.00281,
+    "part_12_mois_avant": 0.00256
+   },
+   "DE|lemongrass": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.00013
+   },
+   "DE|lime": {
+    "nouveaux_produits_12_mois": 67,
+    "part_12_mois": 0.00104,
+    "part_12_mois_avant": 0.00065
+   },
+   "DE|lychee": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.00022
+   },
+   "DE|mango": {
+    "nouveaux_produits_12_mois": 442,
+    "part_12_mois": 0.00687,
+    "part_12_mois_avant": 0.00592
+   },
+   "DE|maple": {
+    "nouveaux_produits_12_mois": 23,
+    "part_12_mois": 0.00036,
+    "part_12_mois_avant": 0.00035
+   },
+   "DE|marshmallow": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 9e-05
+   },
+   "DE|matcha": {
+    "nouveaux_produits_12_mois": 185,
+    "part_12_mois": 0.00287,
+    "part_12_mois_avant": 0.00096
+   },
+   "DE|melon": {
+    "nouveaux_produits_12_mois": 23,
+    "part_12_mois": 0.00036,
+    "part_12_mois_avant": 0.00022
+   },
+   "DE|mint": {
+    "nouveaux_produits_12_mois": 55,
+    "part_12_mois": 0.00085,
+    "part_12_mois_avant": 0.00064
+   },
+   "DE|miso": {
+    "nouveaux_produits_12_mois": 26,
+    "part_12_mois": 0.0004,
+    "part_12_mois_avant": 0.00035
+   },
+   "DE|mojito": {
+    "nouveaux_produits_12_mois": 28,
+    "part_12_mois": 0.00043,
+    "part_12_mois_avant": 0.00032
+   },
+   "DE|nori": {
+    "nouveaux_produits_12_mois": 30,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.00049
+   },
+   "DE|orange_blossom": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 2e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "DE|pandan": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 1e-05
+   },
+   "DE|passion_fruit": {
+    "nouveaux_produits_12_mois": 123,
+    "part_12_mois": 0.00191,
+    "part_12_mois_avant": 0.00173
+   },
+   "DE|peach": {
+    "nouveaux_produits_12_mois": 106,
+    "part_12_mois": 0.00165,
+    "part_12_mois_avant": 0.00166
+   },
+   "DE|peanut_butter": {
+    "nouveaux_produits_12_mois": 63,
+    "part_12_mois": 0.00098,
+    "part_12_mois_avant": 0.00073
+   },
+   "DE|pear": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00031,
+    "part_12_mois_avant": 0.00013
+   },
+   "DE|pickle": {
+    "nouveaux_produits_12_mois": 13,
+    "part_12_mois": 0.0002,
+    "part_12_mois_avant": 0.00015
+   },
+   "DE|pineapple": {
+    "nouveaux_produits_12_mois": 136,
+    "part_12_mois": 0.00211,
+    "part_12_mois_avant": 0.00228
+   },
+   "DE|pistachio": {
+    "nouveaux_produits_12_mois": 83,
+    "part_12_mois": 0.00129,
+    "part_12_mois_avant": 0.00118
+   },
+   "DE|pomegranate": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 0.00022,
+    "part_12_mois_avant": 0.00019
+   },
+   "DE|praline": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00033,
+    "part_12_mois_avant": 0.00055
+   },
+   "DE|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 35,
+    "part_12_mois": 0.00054,
+    "part_12_mois_avant": 0.00032
+   },
+   "DE|raspberry": {
+    "nouveaux_produits_12_mois": 90,
+    "part_12_mois": 0.0014,
+    "part_12_mois_avant": 0.00121
+   },
+   "DE|rose": {
+    "nouveaux_produits_12_mois": 127,
+    "part_12_mois": 0.00197,
+    "part_12_mois_avant": 0.00209
+   },
+   "DE|rosemary": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 0.00022,
+    "part_12_mois_avant": 0.0001
+   },
+   "DE|saffron": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00036
+   },
+   "DE|salt_vinegar": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 1e-05
+   },
+   "DE|salted_caramel": {
+    "nouveaux_produits_12_mois": 69,
+    "part_12_mois": 0.00107,
+    "part_12_mois_avant": 0.001
+   },
+   "DE|sea_buckthorn": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "DE|shiso": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "DE|sichuan_pepper": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 2e-05,
+    "part_12_mois_avant": 4e-05
+   },
+   "DE|speculoos": {
+    "nouveaux_produits_12_mois": 40,
+    "part_12_mois": 0.00062,
+    "part_12_mois_avant": 0.00033
+   },
+   "DE|sriracha": {
+    "nouveaux_produits_12_mois": 26,
+    "part_12_mois": 0.0004,
+    "part_12_mois_avant": 0.00035
+   },
+   "DE|strawberry": {
+    "nouveaux_produits_12_mois": 187,
+    "part_12_mois": 0.0029,
+    "part_12_mois_avant": 0.00193
+   },
+   "DE|sumac": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 3e-05
+   },
+   "DE|tamarind": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "DE|thyme": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.0001
+   },
+   "DE|tiramisu": {
+    "nouveaux_produits_12_mois": 34,
+    "part_12_mois": 0.00053,
+    "part_12_mois_avant": 0.00067
+   },
+   "DE|tonka": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.00013
+   },
+   "DE|truffle": {
+    "nouveaux_produits_12_mois": 16,
+    "part_12_mois": 0.00025,
+    "part_12_mois_avant": 0.00041
+   },
+   "DE|turmeric": {
+    "nouveaux_produits_12_mois": 16,
+    "part_12_mois": 0.00025,
+    "part_12_mois_avant": 0.00023
+   },
+   "DE|ube": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.00017,
+    "part_12_mois_avant": 3e-05
+   },
+   "DE|vanilla": {
+    "nouveaux_produits_12_mois": 473,
+    "part_12_mois": 0.00735,
+    "part_12_mois_avant": 0.00734
+   },
+   "DE|violet": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 7e-05
+   },
+   "DE|wasabi": {
+    "nouveaux_produits_12_mois": 26,
+    "part_12_mois": 0.0004,
+    "part_12_mois_avant": 0.00032
+   },
+   "DE|watermelon": {
+    "nouveaux_produits_12_mois": 29,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.00036
+   },
+   "DE|yuzu": {
+    "nouveaux_produits_12_mois": 23,
+    "part_12_mois": 0.00036,
+    "part_12_mois_avant": 0.0002
+   },
+   "DE|zaatar": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 8e-05,
+    "part_12_mois_avant": 4e-05
+   },
+   "ES|acai": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00034,
+    "part_12_mois_avant": 0.00023
+   },
+   "ES|almond": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.0004,
+    "part_12_mois_avant": 0.00053
+   },
+   "ES|apricot": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|banana": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00109,
+    "part_12_mois_avant": 0.00111
+   },
+   "ES|barbecue": {
+    "nouveaux_produits_12_mois": 44,
+    "part_12_mois": 0.00251,
+    "part_12_mois_avant": 0.00199
+   },
+   "ES|basil": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 0.00029
+   },
+   "ES|bergamot": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|black_garlic": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|black_pepper": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 0.00012
+   },
+   "ES|black_sesame": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|blackcurrant": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00018
+   },
+   "ES|blood_orange": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "ES|blueberry": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.00041
+   },
+   "ES|bubble_tea": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00023
+   },
+   "ES|calamansi": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|cardamom": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|chai": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 6e-05
+   },
+   "ES|chamomile": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|cheesecake": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00057,
+    "part_12_mois_avant": 0.00076
+   },
+   "ES|cherry": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00109,
+    "part_12_mois_avant": 0.00123
+   },
+   "ES|chili": {
+    "nouveaux_produits_12_mois": 31,
+    "part_12_mois": 0.00177,
+    "part_12_mois_avant": 0.00146
+   },
+   "ES|chocolate": {
+    "nouveaux_produits_12_mois": 441,
+    "part_12_mois": 0.0252,
+    "part_12_mois_avant": 0.02825
+   },
+   "ES|cinnamon": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.0004,
+    "part_12_mois_avant": 0.00029
+   },
+   "ES|coconut": {
+    "nouveaux_produits_12_mois": 112,
+    "part_12_mois": 0.0064,
+    "part_12_mois_avant": 0.00649
+   },
+   "ES|coffee": {
+    "nouveaux_produits_12_mois": 90,
+    "part_12_mois": 0.00514,
+    "part_12_mois_avant": 0.00854
+   },
+   "ES|coriander": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00034,
+    "part_12_mois_avant": 0.00035
+   },
+   "ES|cotton_candy": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|cranberry": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 6e-05
+   },
+   "ES|cucumber": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|curry": {
+    "nouveaux_produits_12_mois": 40,
+    "part_12_mois": 0.00229,
+    "part_12_mois_avant": 0.00187
+   },
+   "ES|dill": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "ES|dragon_fruit": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "ES|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 29,
+    "part_12_mois": 0.00166,
+    "part_12_mois_avant": 0.00129
+   },
+   "ES|elderflower": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|fig": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|ginger": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.0007
+   },
+   "ES|gochujang": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|grapefruit": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.00063,
+    "part_12_mois_avant": 0.00076
+   },
+   "ES|green_apple": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.00086,
+    "part_12_mois_avant": 0.00094
+   },
+   "ES|guava": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00018
+   },
+   "ES|harissa": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|hazelnut": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.00094
+   },
+   "ES|hibiscus": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|hojicha": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|honey": {
+    "nouveaux_produits_12_mois": 58,
+    "part_12_mois": 0.00331,
+    "part_12_mois_avant": 0.00491
+   },
+   "ES|hot_honey": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|jalapeno": {
+    "nouveaux_produits_12_mois": 24,
+    "part_12_mois": 0.00137,
+    "part_12_mois_avant": 0.00152
+   },
+   "ES|jasmine": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 0.00018
+   },
+   "ES|kimchi": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00046,
+    "part_12_mois_avant": 0.00023
+   },
+   "ES|kiwi": {
+    "nouveaux_produits_12_mois": 13,
+    "part_12_mois": 0.00074,
+    "part_12_mois_avant": 0.00041
+   },
+   "ES|lavender": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|lemon": {
+    "nouveaux_produits_12_mois": 25,
+    "part_12_mois": 0.00143,
+    "part_12_mois_avant": 0.00164
+   },
+   "ES|lemongrass": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "ES|lime": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00053
+   },
+   "ES|lychee": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "ES|mango": {
+    "nouveaux_produits_12_mois": 71,
+    "part_12_mois": 0.00406,
+    "part_12_mois_avant": 0.00602
+   },
+   "ES|maple": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 0.00023
+   },
+   "ES|marshmallow": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00018
+   },
+   "ES|matcha": {
+    "nouveaux_produits_12_mois": 16,
+    "part_12_mois": 0.00091,
+    "part_12_mois_avant": 0.00088
+   },
+   "ES|melon": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.0007
+   },
+   "ES|mint": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00097,
+    "part_12_mois_avant": 0.00129
+   },
+   "ES|miso": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00017,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|mojito": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00034,
+    "part_12_mois_avant": 0.00029
+   },
+   "ES|nori": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 6e-05
+   },
+   "ES|orange_blossom": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 6e-05
+   },
+   "ES|pandan": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|passion_fruit": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.00041
+   },
+   "ES|peach": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00057,
+    "part_12_mois_avant": 0.00053
+   },
+   "ES|peanut_butter": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00041
+   },
+   "ES|pear": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00029
+   },
+   "ES|pickle": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00053
+   },
+   "ES|pineapple": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00097,
+    "part_12_mois_avant": 0.00047
+   },
+   "ES|pistachio": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00097,
+    "part_12_mois_avant": 0.00035
+   },
+   "ES|pomegranate": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "ES|praline": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 0.00047
+   },
+   "ES|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00017,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|raspberry": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00046,
+    "part_12_mois_avant": 0.00094
+   },
+   "ES|rose": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.00012
+   },
+   "ES|rosemary": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|saffron": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|salt_vinegar": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|salted_caramel": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00046,
+    "part_12_mois_avant": 0.00064
+   },
+   "ES|shiso": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|speculoos": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00097,
+    "part_12_mois_avant": 0.00053
+   },
+   "ES|sriracha": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.00029
+   },
+   "ES|strawberry": {
+    "nouveaux_produits_12_mois": 31,
+    "part_12_mois": 0.00177,
+    "part_12_mois_avant": 0.00164
+   },
+   "ES|sumac": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|tamarind": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 6e-05
+   },
+   "ES|thyme": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|tiramisu": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00046,
+    "part_12_mois_avant": 0.00023
+   },
+   "ES|truffle": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.00047
+   },
+   "ES|turmeric": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00034,
+    "part_12_mois_avant": 0.00023
+   },
+   "ES|ube": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|vanilla": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00103,
+    "part_12_mois_avant": 0.00146
+   },
+   "ES|violet": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 0.0
+   },
+   "ES|wasabi": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 0.00023
+   },
+   "ES|watermelon": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00034,
+    "part_12_mois_avant": 0.00064
+   },
+   "ES|yuzu": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00018
+   },
+   "ES|zaatar": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "GB|acai": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.0001,
+    "part_12_mois_avant": 0.00021
+   },
+   "GB|almond": {
+    "nouveaux_produits_12_mois": 95,
+    "part_12_mois": 0.00303,
+    "part_12_mois_avant": 0.00323
+   },
+   "GB|apricot": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00061,
+    "part_12_mois_avant": 0.00098
+   },
+   "GB|banana": {
+    "nouveaux_produits_12_mois": 117,
+    "part_12_mois": 0.00374,
+    "part_12_mois_avant": 0.00335
+   },
+   "GB|barbecue": {
+    "nouveaux_produits_12_mois": 357,
+    "part_12_mois": 0.0114,
+    "part_12_mois_avant": 0.01106
+   },
+   "GB|basil": {
+    "nouveaux_produits_12_mois": 92,
+    "part_12_mois": 0.00294,
+    "part_12_mois_avant": 0.00216
+   },
+   "GB|bergamot": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "GB|black_garlic": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00038,
+    "part_12_mois_avant": 0.00033
+   },
+   "GB|black_pepper": {
+    "nouveaux_produits_12_mois": 44,
+    "part_12_mois": 0.0014,
+    "part_12_mois_avant": 0.00145
+   },
+   "GB|black_sesame": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00021
+   },
+   "GB|blackcurrant": {
+    "nouveaux_produits_12_mois": 33,
+    "part_12_mois": 0.00105,
+    "part_12_mois_avant": 0.00154
+   },
+   "GB|blood_orange": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.00048,
+    "part_12_mois_avant": 0.00065
+   },
+   "GB|blueberry": {
+    "nouveaux_produits_12_mois": 82,
+    "part_12_mois": 0.00262,
+    "part_12_mois_avant": 0.00293
+   },
+   "GB|bubble_tea": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.00044
+   },
+   "GB|calamansi": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "GB|cardamom": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.00015
+   },
+   "GB|chai": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00067,
+    "part_12_mois_avant": 0.00036
+   },
+   "GB|chamomile": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 3e-05
+   },
+   "GB|cheesecake": {
+    "nouveaux_produits_12_mois": 100,
+    "part_12_mois": 0.00319,
+    "part_12_mois_avant": 0.00376
+   },
+   "GB|cherry": {
+    "nouveaux_produits_12_mois": 212,
+    "part_12_mois": 0.00677,
+    "part_12_mois_avant": 0.00551
+   },
+   "GB|chili": {
+    "nouveaux_produits_12_mois": 548,
+    "part_12_mois": 0.0175,
+    "part_12_mois_avant": 0.01874
+   },
+   "GB|chocolate": {
+    "nouveaux_produits_12_mois": 1520,
+    "part_12_mois": 0.04853,
+    "part_12_mois_avant": 0.04719
+   },
+   "GB|cinnamon": {
+    "nouveaux_produits_12_mois": 106,
+    "part_12_mois": 0.00338,
+    "part_12_mois_avant": 0.00302
+   },
+   "GB|coconut": {
+    "nouveaux_produits_12_mois": 223,
+    "part_12_mois": 0.00712,
+    "part_12_mois_avant": 0.00623
+   },
+   "GB|coffee": {
+    "nouveaux_produits_12_mois": 150,
+    "part_12_mois": 0.00479,
+    "part_12_mois_avant": 0.00457
+   },
+   "GB|coriander": {
+    "nouveaux_produits_12_mois": 42,
+    "part_12_mois": 0.00134,
+    "part_12_mois_avant": 0.00125
+   },
+   "GB|cotton_candy": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 9e-05
+   },
+   "GB|cranberry": {
+    "nouveaux_produits_12_mois": 66,
+    "part_12_mois": 0.00211,
+    "part_12_mois_avant": 0.00178
+   },
+   "GB|cucumber": {
+    "nouveaux_produits_12_mois": 27,
+    "part_12_mois": 0.00086,
+    "part_12_mois_avant": 0.00042
+   },
+   "GB|curry": {
+    "nouveaux_produits_12_mois": 262,
+    "part_12_mois": 0.00836,
+    "part_12_mois_avant": 0.00877
+   },
+   "GB|dill": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.00048,
+    "part_12_mois_avant": 0.00039
+   },
+   "GB|dragon_fruit": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00012
+   },
+   "GB|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "GB|elderflower": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00064,
+    "part_12_mois_avant": 0.00059
+   },
+   "GB|fig": {
+    "nouveaux_produits_12_mois": 13,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.00033
+   },
+   "GB|ginger": {
+    "nouveaux_produits_12_mois": 145,
+    "part_12_mois": 0.00463,
+    "part_12_mois_avant": 0.00528
+   },
+   "GB|gochujang": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00054,
+    "part_12_mois_avant": 0.0011
+   },
+   "GB|grapefruit": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00057,
+    "part_12_mois_avant": 0.00062
+   },
+   "GB|green_apple": {
+    "nouveaux_produits_12_mois": 290,
+    "part_12_mois": 0.00926,
+    "part_12_mois_avant": 0.01005
+   },
+   "GB|guava": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00054,
+    "part_12_mois_avant": 0.00027
+   },
+   "GB|harissa": {
+    "nouveaux_produits_12_mois": 33,
+    "part_12_mois": 0.00105,
+    "part_12_mois_avant": 0.00104
+   },
+   "GB|hazelnut": {
+    "nouveaux_produits_12_mois": 103,
+    "part_12_mois": 0.00329,
+    "part_12_mois_avant": 0.00421
+   },
+   "GB|hibiscus": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.0001,
+    "part_12_mois_avant": 0.00012
+   },
+   "GB|hojicha": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "GB|honey": {
+    "nouveaux_produits_12_mois": 401,
+    "part_12_mois": 0.0128,
+    "part_12_mois_avant": 0.011
+   },
+   "GB|hot_honey": {
+    "nouveaux_produits_12_mois": 105,
+    "part_12_mois": 0.00335,
+    "part_12_mois_avant": 0.00276
+   },
+   "GB|jalapeno": {
+    "nouveaux_produits_12_mois": 52,
+    "part_12_mois": 0.00166,
+    "part_12_mois_avant": 0.00166
+   },
+   "GB|jasmine": {
+    "nouveaux_produits_12_mois": 31,
+    "part_12_mois": 0.00099,
+    "part_12_mois_avant": 0.00098
+   },
+   "GB|kimchi": {
+    "nouveaux_produits_12_mois": 36,
+    "part_12_mois": 0.00115,
+    "part_12_mois_avant": 0.00116
+   },
+   "GB|kiwi": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00064,
+    "part_12_mois_avant": 0.00086
+   },
+   "GB|lavender": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00016,
+    "part_12_mois_avant": 3e-05
+   },
+   "GB|lemon": {
+    "nouveaux_produits_12_mois": 296,
+    "part_12_mois": 0.00945,
+    "part_12_mois_avant": 0.00928
+   },
+   "GB|lemongrass": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.00027
+   },
+   "GB|lime": {
+    "nouveaux_produits_12_mois": 126,
+    "part_12_mois": 0.00402,
+    "part_12_mois_avant": 0.00379
+   },
+   "GB|lychee": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00054,
+    "part_12_mois_avant": 0.00042
+   },
+   "GB|mango": {
+    "nouveaux_produits_12_mois": 301,
+    "part_12_mois": 0.00961,
+    "part_12_mois_avant": 0.00806
+   },
+   "GB|maple": {
+    "nouveaux_produits_12_mois": 100,
+    "part_12_mois": 0.00319,
+    "part_12_mois_avant": 0.00261
+   },
+   "GB|marshmallow": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.00044
+   },
+   "GB|matcha": {
+    "nouveaux_produits_12_mois": 66,
+    "part_12_mois": 0.00211,
+    "part_12_mois_avant": 0.00113
+   },
+   "GB|melon": {
+    "nouveaux_produits_12_mois": 24,
+    "part_12_mois": 0.00077,
+    "part_12_mois_avant": 0.00071
+   },
+   "GB|mint": {
+    "nouveaux_produits_12_mois": 153,
+    "part_12_mois": 0.00488,
+    "part_12_mois_avant": 0.00338
+   },
+   "GB|miso": {
+    "nouveaux_produits_12_mois": 50,
+    "part_12_mois": 0.0016,
+    "part_12_mois_avant": 0.00145
+   },
+   "GB|mojito": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00027
+   },
+   "GB|nori": {
+    "nouveaux_produits_12_mois": 22,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.00092
+   },
+   "GB|orange_blossom": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00015
+   },
+   "GB|pandan": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 3e-05
+   },
+   "GB|passion_fruit": {
+    "nouveaux_produits_12_mois": 80,
+    "part_12_mois": 0.00255,
+    "part_12_mois_avant": 0.00202
+   },
+   "GB|peach": {
+    "nouveaux_produits_12_mois": 107,
+    "part_12_mois": 0.00342,
+    "part_12_mois_avant": 0.00234
+   },
+   "GB|peanut_butter": {
+    "nouveaux_produits_12_mois": 126,
+    "part_12_mois": 0.00402,
+    "part_12_mois_avant": 0.00409
+   },
+   "GB|pear": {
+    "nouveaux_produits_12_mois": 28,
+    "part_12_mois": 0.00089,
+    "part_12_mois_avant": 0.00092
+   },
+   "GB|pickle": {
+    "nouveaux_produits_12_mois": 39,
+    "part_12_mois": 0.00125,
+    "part_12_mois_avant": 0.00092
+   },
+   "GB|pineapple": {
+    "nouveaux_produits_12_mois": 122,
+    "part_12_mois": 0.0039,
+    "part_12_mois_avant": 0.00302
+   },
+   "GB|pistachio": {
+    "nouveaux_produits_12_mois": 157,
+    "part_12_mois": 0.00501,
+    "part_12_mois_avant": 0.00365
+   },
+   "GB|pomegranate": {
+    "nouveaux_produits_12_mois": 23,
+    "part_12_mois": 0.00073,
+    "part_12_mois_avant": 0.00077
+   },
+   "GB|praline": {
+    "nouveaux_produits_12_mois": 16,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00053
+   },
+   "GB|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00024
+   },
+   "GB|raspberry": {
+    "nouveaux_produits_12_mois": 261,
+    "part_12_mois": 0.00833,
+    "part_12_mois_avant": 0.00851
+   },
+   "GB|rose": {
+    "nouveaux_produits_12_mois": 33,
+    "part_12_mois": 0.00105,
+    "part_12_mois_avant": 0.0008
+   },
+   "GB|rosemary": {
+    "nouveaux_produits_12_mois": 41,
+    "part_12_mois": 0.00131,
+    "part_12_mois_avant": 0.0016
+   },
+   "GB|saffron": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00054,
+    "part_12_mois_avant": 0.00021
+   },
+   "GB|salt_vinegar": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00057,
+    "part_12_mois_avant": 0.00071
+   },
+   "GB|salted_caramel": {
+    "nouveaux_produits_12_mois": 174,
+    "part_12_mois": 0.00556,
+    "part_12_mois_avant": 0.0056
+   },
+   "GB|sea_buckthorn": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "GB|shiso": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "GB|sichuan_pepper": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 3e-05
+   },
+   "GB|speculoos": {
+    "nouveaux_produits_12_mois": 40,
+    "part_12_mois": 0.00128,
+    "part_12_mois_avant": 0.00133
+   },
+   "GB|sriracha": {
+    "nouveaux_produits_12_mois": 27,
+    "part_12_mois": 0.00086,
+    "part_12_mois_avant": 0.00104
+   },
+   "GB|strawberry": {
+    "nouveaux_produits_12_mois": 326,
+    "part_12_mois": 0.01041,
+    "part_12_mois_avant": 0.01106
+   },
+   "GB|sumac": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.0001,
+    "part_12_mois_avant": 9e-05
+   },
+   "GB|tamarind": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.00035,
+    "part_12_mois_avant": 0.00042
+   },
+   "GB|thyme": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00064,
+    "part_12_mois_avant": 0.00062
+   },
+   "GB|tiramisu": {
+    "nouveaux_produits_12_mois": 40,
+    "part_12_mois": 0.00128,
+    "part_12_mois_avant": 0.00116
+   },
+   "GB|tonka": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "GB|truffle": {
+    "nouveaux_produits_12_mois": 63,
+    "part_12_mois": 0.00201,
+    "part_12_mois_avant": 0.00285
+   },
+   "GB|turmeric": {
+    "nouveaux_produits_12_mois": 25,
+    "part_12_mois": 0.0008,
+    "part_12_mois_avant": 0.00065
+   },
+   "GB|ube": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 3e-05
+   },
+   "GB|vanilla": {
+    "nouveaux_produits_12_mois": 249,
+    "part_12_mois": 0.00795,
+    "part_12_mois_avant": 0.00765
+   },
+   "GB|violet": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 3e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "GB|wasabi": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.00036
+   },
+   "GB|watermelon": {
+    "nouveaux_produits_12_mois": 61,
+    "part_12_mois": 0.00195,
+    "part_12_mois_avant": 0.00181
+   },
+   "GB|yuzu": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00057,
+    "part_12_mois_avant": 0.00033
+   },
+   "GB|zaatar": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00015
+   },
+   "IT|acai": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0001
+   },
+   "IT|almond": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00039,
+    "part_12_mois_avant": 0.00041
+   },
+   "IT|apricot": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0001
+   },
+   "IT|banana": {
+    "nouveaux_produits_12_mois": 29,
+    "part_12_mois": 0.00188,
+    "part_12_mois_avant": 0.00264
+   },
+   "IT|barbecue": {
+    "nouveaux_produits_12_mois": 23,
+    "part_12_mois": 0.00149,
+    "part_12_mois_avant": 0.00203
+   },
+   "IT|basil": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00061
+   },
+   "IT|bergamot": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|black_garlic": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|black_pepper": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00052,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|black_sesame": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|blackcurrant": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00061
+   },
+   "IT|blood_orange": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0001
+   },
+   "IT|blueberry": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.0003
+   },
+   "IT|bubble_tea": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.0001
+   },
+   "IT|calamansi": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|cardamom": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.0001
+   },
+   "IT|chai": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|chamomile": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|cheesecake": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00078,
+    "part_12_mois_avant": 0.00081
+   },
+   "IT|cherry": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00112
+   },
+   "IT|chili": {
+    "nouveaux_produits_12_mois": 26,
+    "part_12_mois": 0.00169,
+    "part_12_mois_avant": 0.00193
+   },
+   "IT|chocolate": {
+    "nouveaux_produits_12_mois": 71,
+    "part_12_mois": 0.00461,
+    "part_12_mois_avant": 0.01015
+   },
+   "IT|cinnamon": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|coconut": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00136,
+    "part_12_mois_avant": 0.00193
+   },
+   "IT|coffee": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00193
+   },
+   "IT|coriander": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|cotton_candy": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|cranberry": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|cucumber": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|curry": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.00097,
+    "part_12_mois_avant": 0.00132
+   },
+   "IT|dill": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0001
+   },
+   "IT|dragon_fruit": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|elderflower": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|fig": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|ginger": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00078,
+    "part_12_mois_avant": 0.00051
+   },
+   "IT|gochujang": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|grapefruit": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|green_apple": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00213
+   },
+   "IT|guava": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00039,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|harissa": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|hazelnut": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.00071,
+    "part_12_mois_avant": 0.00152
+   },
+   "IT|hibiscus": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|hojicha": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|honey": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.00061
+   },
+   "IT|jalapeno": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|jasmine": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00041
+   },
+   "IT|kimchi": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0003
+   },
+   "IT|kiwi": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.00051
+   },
+   "IT|lavender": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|lemon": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00136,
+    "part_12_mois_avant": 0.00274
+   },
+   "IT|lemongrass": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|lime": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00078,
+    "part_12_mois_avant": 0.00071
+   },
+   "IT|lychee": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|mango": {
+    "nouveaux_produits_12_mois": 44,
+    "part_12_mois": 0.00285,
+    "part_12_mois_avant": 0.00264
+   },
+   "IT|maple": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|marshmallow": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|matcha": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00039,
+    "part_12_mois_avant": 0.0003
+   },
+   "IT|melon": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|mint": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00081
+   },
+   "IT|miso": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|mojito": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0001
+   },
+   "IT|nori": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|orange_blossom": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|pandan": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|passion_fruit": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 0.00091,
+    "part_12_mois_avant": 0.00051
+   },
+   "IT|peach": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.00112
+   },
+   "IT|peanut_butter": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 0.00091,
+    "part_12_mois_avant": 0.00183
+   },
+   "IT|pear": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00041
+   },
+   "IT|pickle": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.0001
+   },
+   "IT|pineapple": {
+    "nouveaux_produits_12_mois": 13,
+    "part_12_mois": 0.00084,
+    "part_12_mois_avant": 0.00162
+   },
+   "IT|pistachio": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00039,
+    "part_12_mois_avant": 0.00112
+   },
+   "IT|pomegranate": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|praline": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00058,
+    "part_12_mois_avant": 0.00173
+   },
+   "IT|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0001
+   },
+   "IT|raspberry": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.00102
+   },
+   "IT|rose": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00058,
+    "part_12_mois_avant": 0.0003
+   },
+   "IT|rosemary": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|saffron": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|salt_vinegar": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|salted_caramel": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.0003
+   },
+   "IT|speculoos": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|sriracha": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|strawberry": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.00097,
+    "part_12_mois_avant": 0.00152
+   },
+   "IT|tamarind": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|thyme": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|tiramisu": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.00112
+   },
+   "IT|tonka": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|truffle": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0002
+   },
+   "IT|turmeric": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.00081
+   },
+   "IT|ube": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|vanilla": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00123,
+    "part_12_mois_avant": 0.00173
+   },
+   "IT|violet": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|wasabi": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.0001
+   },
+   "IT|watermelon": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0003
+   },
+   "IT|yuzu": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "IT|zaatar": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|acai": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|almond": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.00153,
+    "part_12_mois_avant": 0.00201
+   },
+   "CH|apricot": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.00101
+   },
+   "CH|banana": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00279,
+    "part_12_mois_avant": 0.00302
+   },
+   "CH|barbecue": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00237,
+    "part_12_mois_avant": 0.00352
+   },
+   "CH|basil": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00056,
+    "part_12_mois_avant": 0.00034
+   },
+   "CH|bergamot": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|black_garlic": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|black_pepper": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.00101
+   },
+   "CH|black_sesame": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|blackcurrant": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|blood_orange": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|blueberry": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.00168
+   },
+   "CH|bubble_tea": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|calamansi": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|cardamom": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|chai": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|chamomile": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|cheesecake": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00084,
+    "part_12_mois_avant": 0.0005
+   },
+   "CH|cherry": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00139,
+    "part_12_mois_avant": 0.00269
+   },
+   "CH|chili": {
+    "nouveaux_produits_12_mois": 23,
+    "part_12_mois": 0.0032,
+    "part_12_mois_avant": 0.00352
+   },
+   "CH|chocolate": {
+    "nouveaux_produits_12_mois": 106,
+    "part_12_mois": 0.01476,
+    "part_12_mois_avant": 0.01443
+   },
+   "CH|cinnamon": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00265,
+    "part_12_mois_avant": 0.00168
+   },
+   "CH|coconut": {
+    "nouveaux_produits_12_mois": 22,
+    "part_12_mois": 0.00306,
+    "part_12_mois_avant": 0.00571
+   },
+   "CH|coffee": {
+    "nouveaux_produits_12_mois": 31,
+    "part_12_mois": 0.00432,
+    "part_12_mois_avant": 0.00386
+   },
+   "CH|coriander": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|cotton_candy": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|cranberry": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00097,
+    "part_12_mois_avant": 0.00101
+   },
+   "CH|cucumber": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|curry": {
+    "nouveaux_produits_12_mois": 34,
+    "part_12_mois": 0.00473,
+    "part_12_mois_avant": 0.00504
+   },
+   "CH|dill": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|dragon_fruit": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|elderflower": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|fig": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|ginger": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 0.00195,
+    "part_12_mois_avant": 0.00201
+   },
+   "CH|gochujang": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|grapefruit": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00084,
+    "part_12_mois_avant": 0.00067
+   },
+   "CH|green_apple": {
+    "nouveaux_produits_12_mois": 26,
+    "part_12_mois": 0.00362,
+    "part_12_mois_avant": 0.00218
+   },
+   "CH|guava": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00034
+   },
+   "CH|harissa": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|hazelnut": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00167,
+    "part_12_mois_avant": 0.00218
+   },
+   "CH|hibiscus": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|hojicha": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|honey": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00251,
+    "part_12_mois_avant": 0.00185
+   },
+   "CH|jalapeno": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.00034
+   },
+   "CH|jasmine": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|kimchi": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|kiwi": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.0005
+   },
+   "CH|lavender": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.0005
+   },
+   "CH|lemon": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00292,
+    "part_12_mois_avant": 0.00403
+   },
+   "CH|lemongrass": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.00034
+   },
+   "CH|lime": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00139,
+    "part_12_mois_avant": 0.0005
+   },
+   "CH|lychee": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|mango": {
+    "nouveaux_produits_12_mois": 48,
+    "part_12_mois": 0.00668,
+    "part_12_mois_avant": 0.0042
+   },
+   "CH|maple": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.0005
+   },
+   "CH|marshmallow": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00034
+   },
+   "CH|matcha": {
+    "nouveaux_produits_12_mois": 23,
+    "part_12_mois": 0.0032,
+    "part_12_mois_avant": 0.00117
+   },
+   "CH|melon": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.0005
+   },
+   "CH|mint": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00111,
+    "part_12_mois_avant": 0.00134
+   },
+   "CH|miso": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00056,
+    "part_12_mois_avant": 0.00034
+   },
+   "CH|mojito": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|nori": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00084
+   },
+   "CH|orange_blossom": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|pandan": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|passion_fruit": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00139,
+    "part_12_mois_avant": 0.00101
+   },
+   "CH|peach": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00279,
+    "part_12_mois_avant": 0.00218
+   },
+   "CH|peanut_butter": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00125,
+    "part_12_mois_avant": 0.00235
+   },
+   "CH|pear": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.0005
+   },
+   "CH|pickle": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|pineapple": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00167,
+    "part_12_mois_avant": 0.00134
+   },
+   "CH|pistachio": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00111,
+    "part_12_mois_avant": 0.00302
+   },
+   "CH|pomegranate": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.0005
+   },
+   "CH|praline": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00111,
+    "part_12_mois_avant": 0.00034
+   },
+   "CH|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|raspberry": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00265,
+    "part_12_mois_avant": 0.00403
+   },
+   "CH|rose": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.00067
+   },
+   "CH|rosemary": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.00034
+   },
+   "CH|saffron": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|salt_vinegar": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|salted_caramel": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00111,
+    "part_12_mois_avant": 0.00084
+   },
+   "CH|sea_buckthorn": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|speculoos": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00028,
+    "part_12_mois_avant": 0.00084
+   },
+   "CH|sriracha": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|strawberry": {
+    "nouveaux_produits_12_mois": 33,
+    "part_12_mois": 0.0046,
+    "part_12_mois_avant": 0.00436
+   },
+   "CH|sumac": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|tamarind": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|thyme": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.00067
+   },
+   "CH|tiramisu": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00084,
+    "part_12_mois_avant": 0.00034
+   },
+   "CH|tonka": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|truffle": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00042,
+    "part_12_mois_avant": 0.00034
+   },
+   "CH|turmeric": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|ube": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00014,
+    "part_12_mois_avant": 0.00017
+   },
+   "CH|vanilla": {
+    "nouveaux_produits_12_mois": 60,
+    "part_12_mois": 0.00836,
+    "part_12_mois_avant": 0.00957
+   },
+   "CH|violet": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|wasabi": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.00034
+   },
+   "CH|watermelon": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00097,
+    "part_12_mois_avant": 0.00067
+   },
+   "CH|yuzu": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.0
+   },
+   "CH|zaatar": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "CA|acai": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00046,
+    "part_12_mois_avant": 0.00027
+   },
+   "CA|almond": {
+    "nouveaux_produits_12_mois": 88,
+    "part_12_mois": 0.00453,
+    "part_12_mois_avant": 0.00612
+   },
+   "CA|apricot": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.00077,
+    "part_12_mois_avant": 0.00048
+   },
+   "CA|banana": {
+    "nouveaux_produits_12_mois": 97,
+    "part_12_mois": 0.00499,
+    "part_12_mois_avant": 0.00479
+   },
+   "CA|barbecue": {
+    "nouveaux_produits_12_mois": 144,
+    "part_12_mois": 0.00741,
+    "part_12_mois_avant": 0.00979
+   },
+   "CA|basil": {
+    "nouveaux_produits_12_mois": 48,
+    "part_12_mois": 0.00247,
+    "part_12_mois_avant": 0.00245
+   },
+   "CA|bergamot": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "CA|black_garlic": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00021,
+    "part_12_mois_avant": 0.00053
+   },
+   "CA|black_pepper": {
+    "nouveaux_produits_12_mois": 22,
+    "part_12_mois": 0.00113,
+    "part_12_mois_avant": 0.00117
+   },
+   "CA|black_sesame": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00032
+   },
+   "CA|blackcurrant": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "CA|blood_orange": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00041,
+    "part_12_mois_avant": 0.00048
+   },
+   "CA|blueberry": {
+    "nouveaux_produits_12_mois": 120,
+    "part_12_mois": 0.00617,
+    "part_12_mois_avant": 0.00596
+   },
+   "CA|bubble_tea": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00031,
+    "part_12_mois_avant": 0.00064
+   },
+   "CA|calamansi": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00016
+   },
+   "CA|cardamom": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00036,
+    "part_12_mois_avant": 0.0
+   },
+   "CA|chai": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.00057,
+    "part_12_mois_avant": 0.00048
+   },
+   "CA|chamomile": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.0001,
+    "part_12_mois_avant": 0.00016
+   },
+   "CA|cheesecake": {
+    "nouveaux_produits_12_mois": 68,
+    "part_12_mois": 0.0035,
+    "part_12_mois_avant": 0.00234
+   },
+   "CA|cherry": {
+    "nouveaux_produits_12_mois": 101,
+    "part_12_mois": 0.00519,
+    "part_12_mois_avant": 0.00506
+   },
+   "CA|chili": {
+    "nouveaux_produits_12_mois": 107,
+    "part_12_mois": 0.0055,
+    "part_12_mois_avant": 0.00708
+   },
+   "CA|chocolate": {
+    "nouveaux_produits_12_mois": 1097,
+    "part_12_mois": 0.05642,
+    "part_12_mois_avant": 0.05445
+   },
+   "CA|cinnamon": {
+    "nouveaux_produits_12_mois": 102,
+    "part_12_mois": 0.00525,
+    "part_12_mois_avant": 0.00628
+   },
+   "CA|coconut": {
+    "nouveaux_produits_12_mois": 191,
+    "part_12_mois": 0.00982,
+    "part_12_mois_avant": 0.00836
+   },
+   "CA|coffee": {
+    "nouveaux_produits_12_mois": 147,
+    "part_12_mois": 0.00756,
+    "part_12_mois_avant": 0.00894
+   },
+   "CA|coriander": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00053
+   },
+   "CA|cotton_candy": {
+    "nouveaux_produits_12_mois": 16,
+    "part_12_mois": 0.00082,
+    "part_12_mois_avant": 0.00069
+   },
+   "CA|cranberry": {
+    "nouveaux_produits_12_mois": 75,
+    "part_12_mois": 0.00386,
+    "part_12_mois_avant": 0.00431
+   },
+   "CA|cucumber": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00087,
+    "part_12_mois_avant": 0.00059
+   },
+   "CA|curry": {
+    "nouveaux_produits_12_mois": 75,
+    "part_12_mois": 0.00386,
+    "part_12_mois_avant": 0.00293
+   },
+   "CA|dill": {
+    "nouveaux_produits_12_mois": 94,
+    "part_12_mois": 0.00483,
+    "part_12_mois_avant": 0.00468
+   },
+   "CA|dragon_fruit": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00016
+   },
+   "CA|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00031,
+    "part_12_mois_avant": 0.00021
+   },
+   "CA|elderflower": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00015,
+    "part_12_mois_avant": 5e-05
+   },
+   "CA|fig": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.0008
+   },
+   "CA|ginger": {
+    "nouveaux_produits_12_mois": 102,
+    "part_12_mois": 0.00525,
+    "part_12_mois_avant": 0.00559
+   },
+   "CA|gochujang": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00046,
+    "part_12_mois_avant": 0.00053
+   },
+   "CA|grapefruit": {
+    "nouveaux_produits_12_mois": 13,
+    "part_12_mois": 0.00067,
+    "part_12_mois_avant": 0.00069
+   },
+   "CA|green_apple": {
+    "nouveaux_produits_12_mois": 211,
+    "part_12_mois": 0.01085,
+    "part_12_mois_avant": 0.01123
+   },
+   "CA|guava": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00108,
+    "part_12_mois_avant": 0.00053
+   },
+   "CA|harissa": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00011
+   },
+   "CA|hazelnut": {
+    "nouveaux_produits_12_mois": 40,
+    "part_12_mois": 0.00206,
+    "part_12_mois_avant": 0.00271
+   },
+   "CA|hibiscus": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00046,
+    "part_12_mois_avant": 0.00075
+   },
+   "CA|hojicha": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 5e-05
+   },
+   "CA|honey": {
+    "nouveaux_produits_12_mois": 218,
+    "part_12_mois": 0.01121,
+    "part_12_mois_avant": 0.01171
+   },
+   "CA|hot_honey": {
+    "nouveaux_produits_12_mois": 29,
+    "part_12_mois": 0.00149,
+    "part_12_mois_avant": 0.00122
+   },
+   "CA|jalapeno": {
+    "nouveaux_produits_12_mois": 84,
+    "part_12_mois": 0.00432,
+    "part_12_mois_avant": 0.00346
+   },
+   "CA|jasmine": {
+    "nouveaux_produits_12_mois": 24,
+    "part_12_mois": 0.00123,
+    "part_12_mois_avant": 0.0009
+   },
+   "CA|kimchi": {
+    "nouveaux_produits_12_mois": 25,
+    "part_12_mois": 0.00129,
+    "part_12_mois_avant": 0.00101
+   },
+   "CA|kiwi": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00053
+   },
+   "CA|lavender": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00032
+   },
+   "CA|lemon": {
+    "nouveaux_produits_12_mois": 162,
+    "part_12_mois": 0.00833,
+    "part_12_mois_avant": 0.00788
+   },
+   "CA|lemongrass": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00036,
+    "part_12_mois_avant": 0.00021
+   },
+   "CA|lime": {
+    "nouveaux_produits_12_mois": 74,
+    "part_12_mois": 0.00381,
+    "part_12_mois_avant": 0.00452
+   },
+   "CA|lychee": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00093,
+    "part_12_mois_avant": 0.00069
+   },
+   "CA|mango": {
+    "nouveaux_produits_12_mois": 180,
+    "part_12_mois": 0.00926,
+    "part_12_mois_avant": 0.00697
+   },
+   "CA|maple": {
+    "nouveaux_produits_12_mois": 201,
+    "part_12_mois": 0.01034,
+    "part_12_mois_avant": 0.01033
+   },
+   "CA|marshmallow": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00108,
+    "part_12_mois_avant": 0.0009
+   },
+   "CA|matcha": {
+    "nouveaux_produits_12_mois": 35,
+    "part_12_mois": 0.0018,
+    "part_12_mois_avant": 0.00176
+   },
+   "CA|melon": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.00077,
+    "part_12_mois_avant": 0.00064
+   },
+   "CA|mint": {
+    "nouveaux_produits_12_mois": 61,
+    "part_12_mois": 0.00314,
+    "part_12_mois_avant": 0.00351
+   },
+   "CA|miso": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00108,
+    "part_12_mois_avant": 0.00106
+   },
+   "CA|mojito": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00036,
+    "part_12_mois_avant": 0.00032
+   },
+   "CA|nori": {
+    "nouveaux_produits_12_mois": 36,
+    "part_12_mois": 0.00185,
+    "part_12_mois_avant": 0.0017
+   },
+   "CA|orange_blossom": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00015,
+    "part_12_mois_avant": 5e-05
+   },
+   "CA|pandan": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.0001,
+    "part_12_mois_avant": 0.00011
+   },
+   "CA|passion_fruit": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00108,
+    "part_12_mois_avant": 0.00149
+   },
+   "CA|peach": {
+    "nouveaux_produits_12_mois": 130,
+    "part_12_mois": 0.00669,
+    "part_12_mois_avant": 0.00538
+   },
+   "CA|peanut_butter": {
+    "nouveaux_produits_12_mois": 176,
+    "part_12_mois": 0.00905,
+    "part_12_mois_avant": 0.00926
+   },
+   "CA|pear": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00098,
+    "part_12_mois_avant": 0.00117
+   },
+   "CA|pickle": {
+    "nouveaux_produits_12_mois": 70,
+    "part_12_mois": 0.0036,
+    "part_12_mois_avant": 0.00335
+   },
+   "CA|pineapple": {
+    "nouveaux_produits_12_mois": 75,
+    "part_12_mois": 0.00386,
+    "part_12_mois_avant": 0.00436
+   },
+   "CA|pistachio": {
+    "nouveaux_produits_12_mois": 56,
+    "part_12_mois": 0.00288,
+    "part_12_mois_avant": 0.00224
+   },
+   "CA|pomegranate": {
+    "nouveaux_produits_12_mois": 22,
+    "part_12_mois": 0.00113,
+    "part_12_mois_avant": 0.00101
+   },
+   "CA|praline": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00036,
+    "part_12_mois_avant": 0.00048
+   },
+   "CA|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00098,
+    "part_12_mois_avant": 0.00106
+   },
+   "CA|raspberry": {
+    "nouveaux_produits_12_mois": 118,
+    "part_12_mois": 0.00607,
+    "part_12_mois_avant": 0.00575
+   },
+   "CA|rose": {
+    "nouveaux_produits_12_mois": 23,
+    "part_12_mois": 0.00118,
+    "part_12_mois_avant": 0.00085
+   },
+   "CA|rosemary": {
+    "nouveaux_produits_12_mois": 25,
+    "part_12_mois": 0.00129,
+    "part_12_mois_avant": 0.00085
+   },
+   "CA|saffron": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00016
+   },
+   "CA|salt_vinegar": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00075
+   },
+   "CA|salted_caramel": {
+    "nouveaux_produits_12_mois": 62,
+    "part_12_mois": 0.00319,
+    "part_12_mois_avant": 0.00378
+   },
+   "CA|sea_buckthorn": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "CA|sichuan_pepper": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.00016
+   },
+   "CA|speculoos": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00036,
+    "part_12_mois_avant": 5e-05
+   },
+   "CA|sriracha": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00031,
+    "part_12_mois_avant": 0.0008
+   },
+   "CA|strawberry": {
+    "nouveaux_produits_12_mois": 223,
+    "part_12_mois": 0.01147,
+    "part_12_mois_avant": 0.01134
+   },
+   "CA|sumac": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00015,
+    "part_12_mois_avant": 0.00011
+   },
+   "CA|tamarind": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.00016
+   },
+   "CA|thyme": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00041,
+    "part_12_mois_avant": 0.00037
+   },
+   "CA|tiramisu": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00036,
+    "part_12_mois_avant": 0.00043
+   },
+   "CA|tonka": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 5e-05
+   },
+   "CA|truffle": {
+    "nouveaux_produits_12_mois": 55,
+    "part_12_mois": 0.00283,
+    "part_12_mois_avant": 0.00255
+   },
+   "CA|turmeric": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00043
+   },
+   "CA|ube": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 0.00072,
+    "part_12_mois_avant": 0.00032
+   },
+   "CA|vanilla": {
+    "nouveaux_produits_12_mois": 195,
+    "part_12_mois": 0.01003,
+    "part_12_mois_avant": 0.01235
+   },
+   "CA|violet": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00011
+   },
+   "CA|wasabi": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00062,
+    "part_12_mois_avant": 0.00016
+   },
+   "CA|watermelon": {
+    "nouveaux_produits_12_mois": 28,
+    "part_12_mois": 0.00144,
+    "part_12_mois_avant": 0.0016
+   },
+   "CA|yuzu": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00053
+   },
+   "CA|zaatar": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 5e-05
+   },
+   "AU|acai": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00037,
+    "part_12_mois_avant": 0.00025
+   },
+   "AU|almond": {
+    "nouveaux_produits_12_mois": 100,
+    "part_12_mois": 0.00534,
+    "part_12_mois_avant": 0.00816
+   },
+   "AU|apricot": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00107,
+    "part_12_mois_avant": 0.00147
+   },
+   "AU|banana": {
+    "nouveaux_produits_12_mois": 101,
+    "part_12_mois": 0.00539,
+    "part_12_mois_avant": 0.00614
+   },
+   "AU|barbecue": {
+    "nouveaux_produits_12_mois": 213,
+    "part_12_mois": 0.01137,
+    "part_12_mois_avant": 0.01522
+   },
+   "AU|basil": {
+    "nouveaux_produits_12_mois": 67,
+    "part_12_mois": 0.00358,
+    "part_12_mois_avant": 0.00301
+   },
+   "AU|bergamot": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 0.0
+   },
+   "AU|black_garlic": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00027,
+    "part_12_mois_avant": 0.00025
+   },
+   "AU|black_pepper": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00043,
+    "part_12_mois_avant": 0.00129
+   },
+   "AU|black_sesame": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00064,
+    "part_12_mois_avant": 0.00068
+   },
+   "AU|blackcurrant": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00053,
+    "part_12_mois_avant": 0.00129
+   },
+   "AU|blood_orange": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00096,
+    "part_12_mois_avant": 0.00012
+   },
+   "AU|blueberry": {
+    "nouveaux_produits_12_mois": 36,
+    "part_12_mois": 0.00192,
+    "part_12_mois_avant": 0.00313
+   },
+   "AU|bubble_tea": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00043
+   },
+   "AU|calamansi": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "AU|cardamom": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00016,
+    "part_12_mois_avant": 0.00025
+   },
+   "AU|chai": {
+    "nouveaux_produits_12_mois": 25,
+    "part_12_mois": 0.00133,
+    "part_12_mois_avant": 0.00117
+   },
+   "AU|chamomile": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00027,
+    "part_12_mois_avant": 0.0
+   },
+   "AU|cheesecake": {
+    "nouveaux_produits_12_mois": 45,
+    "part_12_mois": 0.0024,
+    "part_12_mois_avant": 0.00282
+   },
+   "AU|cherry": {
+    "nouveaux_produits_12_mois": 52,
+    "part_12_mois": 0.00278,
+    "part_12_mois_avant": 0.00178
+   },
+   "AU|chili": {
+    "nouveaux_produits_12_mois": 256,
+    "part_12_mois": 0.01367,
+    "part_12_mois_avant": 0.0175
+   },
+   "AU|chocolate": {
+    "nouveaux_produits_12_mois": 708,
+    "part_12_mois": 0.03779,
+    "part_12_mois_avant": 0.04131
+   },
+   "AU|cinnamon": {
+    "nouveaux_produits_12_mois": 75,
+    "part_12_mois": 0.004,
+    "part_12_mois_avant": 0.00393
+   },
+   "AU|coconut": {
+    "nouveaux_produits_12_mois": 229,
+    "part_12_mois": 0.01222,
+    "part_12_mois_avant": 0.01044
+   },
+   "AU|coffee": {
+    "nouveaux_produits_12_mois": 125,
+    "part_12_mois": 0.00667,
+    "part_12_mois_avant": 0.00571
+   },
+   "AU|coriander": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00064,
+    "part_12_mois_avant": 0.00068
+   },
+   "AU|cotton_candy": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00016,
+    "part_12_mois_avant": 6e-05
+   },
+   "AU|cranberry": {
+    "nouveaux_produits_12_mois": 30,
+    "part_12_mois": 0.0016,
+    "part_12_mois_avant": 0.00178
+   },
+   "AU|cucumber": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.0008,
+    "part_12_mois_avant": 0.00074
+   },
+   "AU|curry": {
+    "nouveaux_produits_12_mois": 144,
+    "part_12_mois": 0.00769,
+    "part_12_mois_avant": 0.01001
+   },
+   "AU|dill": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00091,
+    "part_12_mois_avant": 0.0011
+   },
+   "AU|dragon_fruit": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "AU|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00043
+   },
+   "AU|elderflower": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00016,
+    "part_12_mois_avant": 6e-05
+   },
+   "AU|fig": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 0.00075,
+    "part_12_mois_avant": 0.00104
+   },
+   "AU|ginger": {
+    "nouveaux_produits_12_mois": 107,
+    "part_12_mois": 0.00571,
+    "part_12_mois_avant": 0.00681
+   },
+   "AU|gochujang": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00016,
+    "part_12_mois_avant": 0.00025
+   },
+   "AU|grapefruit": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00043,
+    "part_12_mois_avant": 0.00031
+   },
+   "AU|green_apple": {
+    "nouveaux_produits_12_mois": 155,
+    "part_12_mois": 0.00827,
+    "part_12_mois_avant": 0.00976
+   },
+   "AU|guava": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.0008,
+    "part_12_mois_avant": 0.00043
+   },
+   "AU|harissa": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00048,
+    "part_12_mois_avant": 0.00049
+   },
+   "AU|hazelnut": {
+    "nouveaux_produits_12_mois": 77,
+    "part_12_mois": 0.00411,
+    "part_12_mois_avant": 0.0043
+   },
+   "AU|hibiscus": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00037,
+    "part_12_mois_avant": 6e-05
+   },
+   "AU|hojicha": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00037,
+    "part_12_mois_avant": 6e-05
+   },
+   "AU|honey": {
+    "nouveaux_produits_12_mois": 303,
+    "part_12_mois": 0.01617,
+    "part_12_mois_avant": 0.01811
+   },
+   "AU|hot_honey": {
+    "nouveaux_produits_12_mois": 27,
+    "part_12_mois": 0.00144,
+    "part_12_mois_avant": 0.00086
+   },
+   "AU|jalapeno": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00107,
+    "part_12_mois_avant": 0.00227
+   },
+   "AU|jasmine": {
+    "nouveaux_produits_12_mois": 26,
+    "part_12_mois": 0.00139,
+    "part_12_mois_avant": 0.00147
+   },
+   "AU|kimchi": {
+    "nouveaux_produits_12_mois": 33,
+    "part_12_mois": 0.00176,
+    "part_12_mois_avant": 0.00239
+   },
+   "AU|kiwi": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00112,
+    "part_12_mois_avant": 0.0016
+   },
+   "AU|lavender": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00021,
+    "part_12_mois_avant": 0.0
+   },
+   "AU|lemon": {
+    "nouveaux_produits_12_mois": 226,
+    "part_12_mois": 0.01206,
+    "part_12_mois_avant": 0.01258
+   },
+   "AU|lemongrass": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00064,
+    "part_12_mois_avant": 0.00049
+   },
+   "AU|lime": {
+    "nouveaux_produits_12_mois": 129,
+    "part_12_mois": 0.00689,
+    "part_12_mois_avant": 0.00761
+   },
+   "AU|lychee": {
+    "nouveaux_produits_12_mois": 28,
+    "part_12_mois": 0.00149,
+    "part_12_mois_avant": 0.00086
+   },
+   "AU|mango": {
+    "nouveaux_produits_12_mois": 217,
+    "part_12_mois": 0.01158,
+    "part_12_mois_avant": 0.01326
+   },
+   "AU|maple": {
+    "nouveaux_produits_12_mois": 40,
+    "part_12_mois": 0.00214,
+    "part_12_mois_avant": 0.00233
+   },
+   "AU|marshmallow": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00107,
+    "part_12_mois_avant": 0.00055
+   },
+   "AU|matcha": {
+    "nouveaux_produits_12_mois": 62,
+    "part_12_mois": 0.00331,
+    "part_12_mois_avant": 0.00239
+   },
+   "AU|melon": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 0.00075,
+    "part_12_mois_avant": 0.00061
+   },
+   "AU|mint": {
+    "nouveaux_produits_12_mois": 76,
+    "part_12_mois": 0.00406,
+    "part_12_mois_avant": 0.0051
+   },
+   "AU|miso": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00101,
+    "part_12_mois_avant": 0.00166
+   },
+   "AU|mojito": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00021,
+    "part_12_mois_avant": 0.00018
+   },
+   "AU|nori": {
+    "nouveaux_produits_12_mois": 31,
+    "part_12_mois": 0.00165,
+    "part_12_mois_avant": 0.00178
+   },
+   "AU|orange_blossom": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 6e-05
+   },
+   "AU|pandan": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00018
+   },
+   "AU|passion_fruit": {
+    "nouveaux_produits_12_mois": 54,
+    "part_12_mois": 0.00288,
+    "part_12_mois_avant": 0.00374
+   },
+   "AU|peach": {
+    "nouveaux_produits_12_mois": 45,
+    "part_12_mois": 0.0024,
+    "part_12_mois_avant": 0.00319
+   },
+   "AU|peanut_butter": {
+    "nouveaux_produits_12_mois": 88,
+    "part_12_mois": 0.0047,
+    "part_12_mois_avant": 0.00559
+   },
+   "AU|pear": {
+    "nouveaux_produits_12_mois": 17,
+    "part_12_mois": 0.00091,
+    "part_12_mois_avant": 0.00123
+   },
+   "AU|pickle": {
+    "nouveaux_produits_12_mois": 22,
+    "part_12_mois": 0.00117,
+    "part_12_mois_avant": 0.00086
+   },
+   "AU|pineapple": {
+    "nouveaux_produits_12_mois": 71,
+    "part_12_mois": 0.00379,
+    "part_12_mois_avant": 0.00424
+   },
+   "AU|pistachio": {
+    "nouveaux_produits_12_mois": 80,
+    "part_12_mois": 0.00427,
+    "part_12_mois_avant": 0.00344
+   },
+   "AU|pomegranate": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00101,
+    "part_12_mois_avant": 0.00055
+   },
+   "AU|praline": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00048,
+    "part_12_mois_avant": 0.00055
+   },
+   "AU|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 6e-05
+   },
+   "AU|raspberry": {
+    "nouveaux_produits_12_mois": 147,
+    "part_12_mois": 0.00785,
+    "part_12_mois_avant": 0.00798
+   },
+   "AU|rose": {
+    "nouveaux_produits_12_mois": 215,
+    "part_12_mois": 0.01148,
+    "part_12_mois_avant": 0.0008
+   },
+   "AU|rosemary": {
+    "nouveaux_produits_12_mois": 45,
+    "part_12_mois": 0.0024,
+    "part_12_mois_avant": 0.00319
+   },
+   "AU|saffron": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00016,
+    "part_12_mois_avant": 0.00031
+   },
+   "AU|salt_vinegar": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00027,
+    "part_12_mois_avant": 0.0008
+   },
+   "AU|salted_caramel": {
+    "nouveaux_produits_12_mois": 83,
+    "part_12_mois": 0.00443,
+    "part_12_mois_avant": 0.0081
+   },
+   "AU|sea_buckthorn": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "AU|shiso": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "AU|speculoos": {
+    "nouveaux_produits_12_mois": 29,
+    "part_12_mois": 0.00155,
+    "part_12_mois_avant": 0.00092
+   },
+   "AU|sriracha": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.00123
+   },
+   "AU|strawberry": {
+    "nouveaux_produits_12_mois": 191,
+    "part_12_mois": 0.0102,
+    "part_12_mois_avant": 0.01093
+   },
+   "AU|sumac": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00011,
+    "part_12_mois_avant": 6e-05
+   },
+   "AU|tamarind": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.00053,
+    "part_12_mois_avant": 0.00018
+   },
+   "AU|thyme": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00043,
+    "part_12_mois_avant": 0.00049
+   },
+   "AU|tiramisu": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00096,
+    "part_12_mois_avant": 0.00068
+   },
+   "AU|tonka": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 5e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "AU|truffle": {
+    "nouveaux_produits_12_mois": 47,
+    "part_12_mois": 0.00251,
+    "part_12_mois_avant": 0.00227
+   },
+   "AU|turmeric": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00043,
+    "part_12_mois_avant": 0.00061
+   },
+   "AU|ube": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00027,
+    "part_12_mois_avant": 0.00012
+   },
+   "AU|vanilla": {
+    "nouveaux_produits_12_mois": 249,
+    "part_12_mois": 0.01329,
+    "part_12_mois_avant": 0.01492
+   },
+   "AU|violet": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.00037
+   },
+   "AU|wasabi": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00037,
+    "part_12_mois_avant": 0.00043
+   },
+   "AU|watermelon": {
+    "nouveaux_produits_12_mois": 61,
+    "part_12_mois": 0.00326,
+    "part_12_mois_avant": 0.00313
+   },
+   "AU|yuzu": {
+    "nouveaux_produits_12_mois": 27,
+    "part_12_mois": 0.00144,
+    "part_12_mois_avant": 0.00086
+   },
+   "AU|zaatar": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00021,
+    "part_12_mois_avant": 0.00031
+   },
+   "JP|acai": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00025
+   },
+   "JP|almond": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00121,
+    "part_12_mois_avant": 0.00198
+   },
+   "JP|apricot": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00019
+   },
+   "JP|banana": {
+    "nouveaux_produits_12_mois": 14,
+    "part_12_mois": 0.0009,
+    "part_12_mois_avant": 0.00083
+   },
+   "JP|barbecue": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00057
+   },
+   "JP|basil": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00051
+   },
+   "JP|black_garlic": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|black_pepper": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00025
+   },
+   "JP|black_sesame": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00025
+   },
+   "JP|blackcurrant": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|blood_orange": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|blueberry": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00058,
+    "part_12_mois_avant": 0.00064
+   },
+   "JP|bubble_tea": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|chai": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00013
+   },
+   "JP|chamomile": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|cheesecake": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.00025
+   },
+   "JP|cherry": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00032
+   },
+   "JP|chili": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.00121
+   },
+   "JP|chocolate": {
+    "nouveaux_produits_12_mois": 154,
+    "part_12_mois": 0.00985,
+    "part_12_mois_avant": 0.00924
+   },
+   "JP|cinnamon": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00019
+   },
+   "JP|coconut": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.00096,
+    "part_12_mois_avant": 0.0014
+   },
+   "JP|coffee": {
+    "nouveaux_produits_12_mois": 36,
+    "part_12_mois": 0.0023,
+    "part_12_mois_avant": 0.00293
+   },
+   "JP|cotton_candy": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|cranberry": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00013
+   },
+   "JP|cucumber": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00013
+   },
+   "JP|curry": {
+    "nouveaux_produits_12_mois": 34,
+    "part_12_mois": 0.00217,
+    "part_12_mois_avant": 0.00204
+   },
+   "JP|dill": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|dragon_fruit": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|elderflower": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|fig": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|ginger": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00077,
+    "part_12_mois_avant": 0.00019
+   },
+   "JP|gochujang": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|grapefruit": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00032
+   },
+   "JP|green_apple": {
+    "nouveaux_produits_12_mois": 32,
+    "part_12_mois": 0.00205,
+    "part_12_mois_avant": 0.00064
+   },
+   "JP|guava": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|hazelnut": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|hibiscus": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|hojicha": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|honey": {
+    "nouveaux_produits_12_mois": 23,
+    "part_12_mois": 0.00147,
+    "part_12_mois_avant": 0.0014
+   },
+   "JP|jalapeno": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|jasmine": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|kimchi": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00057
+   },
+   "JP|kiwi": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00058,
+    "part_12_mois_avant": 0.00032
+   },
+   "JP|lemon": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00121,
+    "part_12_mois_avant": 0.00134
+   },
+   "JP|lime": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|lychee": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00019
+   },
+   "JP|mango": {
+    "nouveaux_produits_12_mois": 22,
+    "part_12_mois": 0.00141,
+    "part_12_mois_avant": 0.00178
+   },
+   "JP|maple": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00058,
+    "part_12_mois_avant": 0.00051
+   },
+   "JP|marshmallow": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|matcha": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00134,
+    "part_12_mois_avant": 0.00115
+   },
+   "JP|melon": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.00038
+   },
+   "JP|mint": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00025
+   },
+   "JP|miso": {
+    "nouveaux_produits_12_mois": 16,
+    "part_12_mois": 0.00102,
+    "part_12_mois_avant": 0.00076
+   },
+   "JP|mojito": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|nori": {
+    "nouveaux_produits_12_mois": 13,
+    "part_12_mois": 0.00083,
+    "part_12_mois_avant": 0.00032
+   },
+   "JP|passion_fruit": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00019
+   },
+   "JP|peach": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00128,
+    "part_12_mois_avant": 0.00083
+   },
+   "JP|peanut_butter": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00051,
+    "part_12_mois_avant": 0.00089
+   },
+   "JP|pear": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00019
+   },
+   "JP|pickle": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|pineapple": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00045,
+    "part_12_mois_avant": 0.0007
+   },
+   "JP|pistachio": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.00032
+   },
+   "JP|pomegranate": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|praline": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00013
+   },
+   "JP|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|raspberry": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00032
+   },
+   "JP|rose": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|rosemary": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00019
+   },
+   "JP|salted_caramel": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.00032
+   },
+   "JP|shiso": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00019,
+    "part_12_mois_avant": 0.00019
+   },
+   "JP|sichuan_pepper": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|speculoos": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|sriracha": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|strawberry": {
+    "nouveaux_produits_12_mois": 25,
+    "part_12_mois": 0.0016,
+    "part_12_mois_avant": 0.00147
+   },
+   "JP|tamarind": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|thyme": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|tiramisu": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00013
+   },
+   "JP|truffle": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00019
+   },
+   "JP|turmeric": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 6e-05
+   },
+   "JP|ube": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|vanilla": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00134,
+    "part_12_mois_avant": 0.00147
+   },
+   "JP|violet": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.0
+   },
+   "JP|wasabi": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00032,
+    "part_12_mois_avant": 0.00045
+   },
+   "JP|watermelon": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 6e-05,
+    "part_12_mois_avant": 0.00013
+   },
+   "JP|yuzu": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00025
+   },
+   "JP|zaatar": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 6e-05
+   },
+   "BR|acai": {
+    "nouveaux_produits_12_mois": 33,
+    "part_12_mois": 0.00384,
+    "part_12_mois_avant": 0.00731
+   },
+   "BR|almond": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00035,
+    "part_12_mois_avant": 0.00037
+   },
+   "BR|banana": {
+    "nouveaux_produits_12_mois": 44,
+    "part_12_mois": 0.00512,
+    "part_12_mois_avant": 0.00706
+   },
+   "BR|barbecue": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.00128,
+    "part_12_mois_avant": 0.00087
+   },
+   "BR|basil": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|black_garlic": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|black_pepper": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|blackcurrant": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|blueberry": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00035,
+    "part_12_mois_avant": 0.00062
+   },
+   "BR|chai": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|cheesecake": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00058,
+    "part_12_mois_avant": 0.0005
+   },
+   "BR|cherry": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00035,
+    "part_12_mois_avant": 0.0005
+   },
+   "BR|chili": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00093,
+    "part_12_mois_avant": 0.00112
+   },
+   "BR|chocolate": {
+    "nouveaux_produits_12_mois": 452,
+    "part_12_mois": 0.05259,
+    "part_12_mois_avant": 0.04536
+   },
+   "BR|cinnamon": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00035,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|coconut": {
+    "nouveaux_produits_12_mois": 90,
+    "part_12_mois": 0.01047,
+    "part_12_mois_avant": 0.01847
+   },
+   "BR|coffee": {
+    "nouveaux_produits_12_mois": 57,
+    "part_12_mois": 0.00663,
+    "part_12_mois_avant": 0.01066
+   },
+   "BR|coriander": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|cotton_candy": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|cranberry": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.00128,
+    "part_12_mois_avant": 0.00087
+   },
+   "BR|curry": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00058,
+    "part_12_mois_avant": 0.00037
+   },
+   "BR|dill": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|dragon_fruit": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00233,
+    "part_12_mois_avant": 0.00136
+   },
+   "BR|elderflower": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|ginger": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00105,
+    "part_12_mois_avant": 0.00062
+   },
+   "BR|gochujang": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|grapefruit": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|green_apple": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.00037
+   },
+   "BR|guava": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|hazelnut": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.00025
+   },
+   "BR|hibiscus": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|honey": {
+    "nouveaux_produits_12_mois": 28,
+    "part_12_mois": 0.00326,
+    "part_12_mois_avant": 0.00136
+   },
+   "BR|jalapeno": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.00025
+   },
+   "BR|jasmine": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|kimchi": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.00037
+   },
+   "BR|kiwi": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.0005
+   },
+   "BR|lemon": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00233,
+    "part_12_mois_avant": 0.00112
+   },
+   "BR|lemongrass": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|lime": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|mango": {
+    "nouveaux_produits_12_mois": 42,
+    "part_12_mois": 0.00489,
+    "part_12_mois_avant": 0.00149
+   },
+   "BR|maple": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00058,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|marshmallow": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.00037
+   },
+   "BR|matcha": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|melon": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|mint": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|miso": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|mojito": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|nori": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00035,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|passion_fruit": {
+    "nouveaux_produits_12_mois": 19,
+    "part_12_mois": 0.00221,
+    "part_12_mois_avant": 0.00322
+   },
+   "BR|peach": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|peanut_butter": {
+    "nouveaux_produits_12_mois": 11,
+    "part_12_mois": 0.00128,
+    "part_12_mois_avant": 0.00087
+   },
+   "BR|pear": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|pickle": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|pineapple": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|pistachio": {
+    "nouveaux_produits_12_mois": 32,
+    "part_12_mois": 0.00372,
+    "part_12_mois_avant": 0.00347
+   },
+   "BR|pomegranate": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00025
+   },
+   "BR|praline": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|raspberry": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00058,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|rose": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.00025
+   },
+   "BR|rosemary": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|saffron": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|salted_caramel": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.00074
+   },
+   "BR|speculoos": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|sriracha": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00035,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|strawberry": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.0007,
+    "part_12_mois_avant": 0.0005
+   },
+   "BR|tiramisu": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00047,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|truffle": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.00037
+   },
+   "BR|turmeric": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00105,
+    "part_12_mois_avant": 0.00025
+   },
+   "BR|vanilla": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00093,
+    "part_12_mois_avant": 0.00198
+   },
+   "BR|violet": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|wasabi": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00012,
+    "part_12_mois_avant": 0.0
+   },
+   "BR|watermelon": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00023,
+    "part_12_mois_avant": 0.00012
+   },
+   "BR|zaatar": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|acai": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00013
+   },
+   "IN|almond": {
+    "nouveaux_produits_12_mois": 47,
+    "part_12_mois": 0.0061,
+    "part_12_mois_avant": 0.00694
+   },
+   "IN|apricot": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00039
+   },
+   "IN|banana": {
+    "nouveaux_produits_12_mois": 34,
+    "part_12_mois": 0.00441,
+    "part_12_mois_avant": 0.00327
+   },
+   "IN|barbecue": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.0013,
+    "part_12_mois_avant": 0.00105
+   },
+   "IN|basil": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00052,
+    "part_12_mois_avant": 0.00092
+   },
+   "IN|black_pepper": {
+    "nouveaux_produits_12_mois": 12,
+    "part_12_mois": 0.00156,
+    "part_12_mois_avant": 0.00118
+   },
+   "IN|black_sesame": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00039,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|blackcurrant": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00013
+   },
+   "IN|blueberry": {
+    "nouveaux_produits_12_mois": 16,
+    "part_12_mois": 0.00208,
+    "part_12_mois_avant": 0.0021
+   },
+   "IN|bubble_tea": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|cardamom": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00078,
+    "part_12_mois_avant": 0.00131
+   },
+   "IN|chai": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00117,
+    "part_12_mois_avant": 0.00144
+   },
+   "IN|chamomile": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00026
+   },
+   "IN|cheesecake": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00065,
+    "part_12_mois_avant": 0.00039
+   },
+   "IN|cherry": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00052,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|chili": {
+    "nouveaux_produits_12_mois": 114,
+    "part_12_mois": 0.01479,
+    "part_12_mois_avant": 0.01296
+   },
+   "IN|chocolate": {
+    "nouveaux_produits_12_mois": 218,
+    "part_12_mois": 0.02828,
+    "part_12_mois_avant": 0.02802
+   },
+   "IN|cinnamon": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00078,
+    "part_12_mois_avant": 0.00052
+   },
+   "IN|coconut": {
+    "nouveaux_produits_12_mois": 94,
+    "part_12_mois": 0.0122,
+    "part_12_mois_avant": 0.00864
+   },
+   "IN|coffee": {
+    "nouveaux_produits_12_mois": 99,
+    "part_12_mois": 0.01284,
+    "part_12_mois_avant": 0.00864
+   },
+   "IN|coriander": {
+    "nouveaux_produits_12_mois": 13,
+    "part_12_mois": 0.00169,
+    "part_12_mois_avant": 0.00157
+   },
+   "IN|cotton_candy": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00039,
+    "part_12_mois_avant": 0.00013
+   },
+   "IN|cranberry": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.00195,
+    "part_12_mois_avant": 0.00144
+   },
+   "IN|cucumber": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00039,
+    "part_12_mois_avant": 0.00039
+   },
+   "IN|curry": {
+    "nouveaux_produits_12_mois": 21,
+    "part_12_mois": 0.00272,
+    "part_12_mois_avant": 0.00105
+   },
+   "IN|dill": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00039,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|dragon_fruit": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|elderflower": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|fig": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00026
+   },
+   "IN|ginger": {
+    "nouveaux_produits_12_mois": 32,
+    "part_12_mois": 0.00415,
+    "part_12_mois_avant": 0.00367
+   },
+   "IN|gochujang": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00065
+   },
+   "IN|grapefruit": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|green_apple": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00259,
+    "part_12_mois_avant": 0.0034
+   },
+   "IN|guava": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00078,
+    "part_12_mois_avant": 0.00118
+   },
+   "IN|harissa": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|hazelnut": {
+    "nouveaux_produits_12_mois": 24,
+    "part_12_mois": 0.00311,
+    "part_12_mois_avant": 0.00301
+   },
+   "IN|hibiscus": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|honey": {
+    "nouveaux_produits_12_mois": 63,
+    "part_12_mois": 0.00817,
+    "part_12_mois_avant": 0.00563
+   },
+   "IN|jalapeno": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00091,
+    "part_12_mois_avant": 0.00131
+   },
+   "IN|jasmine": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00065,
+    "part_12_mois_avant": 0.00092
+   },
+   "IN|kimchi": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00065,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|kiwi": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00052
+   },
+   "IN|lavender": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00013
+   },
+   "IN|lemon": {
+    "nouveaux_produits_12_mois": 45,
+    "part_12_mois": 0.00584,
+    "part_12_mois_avant": 0.00511
+   },
+   "IN|lemongrass": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00013
+   },
+   "IN|lime": {
+    "nouveaux_produits_12_mois": 34,
+    "part_12_mois": 0.00441,
+    "part_12_mois_avant": 0.00262
+   },
+   "IN|lychee": {
+    "nouveaux_produits_12_mois": 10,
+    "part_12_mois": 0.0013,
+    "part_12_mois_avant": 0.00144
+   },
+   "IN|mango": {
+    "nouveaux_produits_12_mois": 114,
+    "part_12_mois": 0.01479,
+    "part_12_mois_avant": 0.01113
+   },
+   "IN|maple": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00013
+   },
+   "IN|marshmallow": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|matcha": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00039
+   },
+   "IN|melon": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|mint": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00234,
+    "part_12_mois_avant": 0.00262
+   },
+   "IN|miso": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00013
+   },
+   "IN|mojito": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00052,
+    "part_12_mois_avant": 0.00052
+   },
+   "IN|passion_fruit": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00052,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|peach": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00091,
+    "part_12_mois_avant": 0.00105
+   },
+   "IN|peanut_butter": {
+    "nouveaux_produits_12_mois": 56,
+    "part_12_mois": 0.00727,
+    "part_12_mois_avant": 0.00825
+   },
+   "IN|pickle": {
+    "nouveaux_produits_12_mois": 100,
+    "part_12_mois": 0.01297,
+    "part_12_mois_avant": 0.0093
+   },
+   "IN|pineapple": {
+    "nouveaux_produits_12_mois": 18,
+    "part_12_mois": 0.00234,
+    "part_12_mois_avant": 0.00262
+   },
+   "IN|pistachio": {
+    "nouveaux_produits_12_mois": 8,
+    "part_12_mois": 0.00104,
+    "part_12_mois_avant": 0.00092
+   },
+   "IN|pomegranate": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00065,
+    "part_12_mois_avant": 0.00052
+   },
+   "IN|praline": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00013
+   },
+   "IN|raspberry": {
+    "nouveaux_produits_12_mois": 6,
+    "part_12_mois": 0.00078,
+    "part_12_mois_avant": 0.00079
+   },
+   "IN|rose": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.00195,
+    "part_12_mois_avant": 0.00183
+   },
+   "IN|rosemary": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00052,
+    "part_12_mois_avant": 0.00039
+   },
+   "IN|saffron": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00039,
+    "part_12_mois_avant": 0.00039
+   },
+   "IN|salted_caramel": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00065
+   },
+   "IN|sea_buckthorn": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|speculoos": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00039
+   },
+   "IN|sriracha": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00039,
+    "part_12_mois_avant": 0.00026
+   },
+   "IN|strawberry": {
+    "nouveaux_produits_12_mois": 67,
+    "part_12_mois": 0.00869,
+    "part_12_mois_avant": 0.00655
+   },
+   "IN|tamarind": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00091,
+    "part_12_mois_avant": 0.00183
+   },
+   "IN|thyme": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00026,
+    "part_12_mois_avant": 0.00013
+   },
+   "IN|tiramisu": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00065,
+    "part_12_mois_avant": 0.00039
+   },
+   "IN|truffle": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00117,
+    "part_12_mois_avant": 0.00065
+   },
+   "IN|turmeric": {
+    "nouveaux_produits_12_mois": 13,
+    "part_12_mois": 0.00169,
+    "part_12_mois_avant": 0.00079
+   },
+   "IN|vanilla": {
+    "nouveaux_produits_12_mois": 79,
+    "part_12_mois": 0.01025,
+    "part_12_mois_avant": 0.0072
+   },
+   "IN|violet": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.00013
+   },
+   "IN|wasabi": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.0
+   },
+   "IN|watermelon": {
+    "nouveaux_produits_12_mois": 9,
+    "part_12_mois": 0.00117,
+    "part_12_mois_avant": 0.00052
+   },
+   "IN|yuzu": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00013,
+    "part_12_mois_avant": 0.00013
+   },
+   "MX|acai": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0006
+   },
+   "MX|almond": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00118,
+    "part_12_mois_avant": 0.00151
+   },
+   "MX|banana": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.00121
+   },
+   "MX|barbecue": {
+    "nouveaux_produits_12_mois": 15,
+    "part_12_mois": 0.00441,
+    "part_12_mois_avant": 0.00362
+   },
+   "MX|basil": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0003
+   },
+   "MX|black_garlic": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|black_pepper": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0003
+   },
+   "MX|blackcurrant": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|blueberry": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00147,
+    "part_12_mois_avant": 0.00151
+   },
+   "MX|bubble_tea": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|chai": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.0003
+   },
+   "MX|cheesecake": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00147,
+    "part_12_mois_avant": 0.0003
+   },
+   "MX|cherry": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00118,
+    "part_12_mois_avant": 0.0009
+   },
+   "MX|chili": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00147,
+    "part_12_mois_avant": 0.00121
+   },
+   "MX|chocolate": {
+    "nouveaux_produits_12_mois": 105,
+    "part_12_mois": 0.03086,
+    "part_12_mois_avant": 0.03228
+   },
+   "MX|cinnamon": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00118,
+    "part_12_mois_avant": 0.00211
+   },
+   "MX|coconut": {
+    "nouveaux_produits_12_mois": 31,
+    "part_12_mois": 0.00911,
+    "part_12_mois_avant": 0.00814
+   },
+   "MX|coffee": {
+    "nouveaux_produits_12_mois": 36,
+    "part_12_mois": 0.01058,
+    "part_12_mois_avant": 0.00422
+   },
+   "MX|coriander": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00088,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|cotton_candy": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0003
+   },
+   "MX|cranberry": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.0009
+   },
+   "MX|curry": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|dill": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|dulce_de_leche": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0003
+   },
+   "MX|fig": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0003
+   },
+   "MX|ginger": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0009
+   },
+   "MX|grapefruit": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|green_apple": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.00211
+   },
+   "MX|guava": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|hazelnut": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0009
+   },
+   "MX|honey": {
+    "nouveaux_produits_12_mois": 22,
+    "part_12_mois": 0.00647,
+    "part_12_mois_avant": 0.00633
+   },
+   "MX|hot_honey": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|jalapeno": {
+    "nouveaux_produits_12_mois": 20,
+    "part_12_mois": 0.00588,
+    "part_12_mois_avant": 0.00422
+   },
+   "MX|jasmine": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|kiwi": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.0009
+   },
+   "MX|lavender": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|lemon": {
+    "nouveaux_produits_12_mois": 3,
+    "part_12_mois": 0.00088,
+    "part_12_mois_avant": 0.0009
+   },
+   "MX|lemongrass": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|lime": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.0009
+   },
+   "MX|lychee": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|mango": {
+    "nouveaux_produits_12_mois": 37,
+    "part_12_mois": 0.01088,
+    "part_12_mois_avant": 0.00754
+   },
+   "MX|maple": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00206,
+    "part_12_mois_avant": 0.00121
+   },
+   "MX|marshmallow": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|matcha": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.00151
+   },
+   "MX|melon": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0003
+   },
+   "MX|mint": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.0003
+   },
+   "MX|miso": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|nori": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0003
+   },
+   "MX|peach": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0009
+   },
+   "MX|peanut_butter": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00206,
+    "part_12_mois_avant": 0.00362
+   },
+   "MX|pickle": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|pineapple": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0006
+   },
+   "MX|pistachio": {
+    "nouveaux_produits_12_mois": 4,
+    "part_12_mois": 0.00118,
+    "part_12_mois_avant": 0.0006
+   },
+   "MX|pomegranate": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0006
+   },
+   "MX|praline": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|pumpkin_spice": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|raspberry": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.0009
+   },
+   "MX|rosemary": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|salted_caramel": {
+    "nouveaux_produits_12_mois": 2,
+    "part_12_mois": 0.00059,
+    "part_12_mois_avant": 0.0006
+   },
+   "MX|sriracha": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0003
+   },
+   "MX|strawberry": {
+    "nouveaux_produits_12_mois": 5,
+    "part_12_mois": 0.00147,
+    "part_12_mois_avant": 0.00211
+   },
+   "MX|tamarind": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|tiramisu": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0006
+   },
+   "MX|truffle": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0006
+   },
+   "MX|turmeric": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|vanilla": {
+    "nouveaux_produits_12_mois": 7,
+    "part_12_mois": 0.00206,
+    "part_12_mois_avant": 0.00362
+   },
+   "MX|watermelon": {
+    "nouveaux_produits_12_mois": 1,
+    "part_12_mois": 0.00029,
+    "part_12_mois_avant": 0.0
+   },
+   "MX|yuzu": {
+    "nouveaux_produits_12_mois": 0,
+    "part_12_mois": 0.0,
+    "part_12_mois_avant": 0.0
+   }
+  }
+ }
+}

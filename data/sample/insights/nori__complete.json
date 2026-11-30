@@ -4,18 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": 12.0,
-  "buzz_score": 32,
-  "trend_score": 89,
+  "buzz_score": 33,
+  "trend_score": 88,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Nori est stable, à maintenir dans le portefeuille.",
-  "evolution_explanation": "La dynamique actuelle de Nori est stable, reflétant les recherches stables sur les trois derniers mois.",
-  "business_opportunity": "Hypothèse : La tendance actuelle de Nori pourrait signifier une augmentation de la présence de l'arôme dans les produits de rayon et de traiteur, favorisant une croissance future.",
-  "recommendation": "Maintenir Nori dans le portefeuille et explorer des opportunités de développement potentiels.",
+  "trend_summary": "Nori, arôme umami, maintient une dynamique stable sans hausse ni baisse marquée sur les trois derniers mois.",
+  "evolution_explanation": "Cette stabilité s'explique par des recherches stables sur les trois derniers mois, ainsi qu'une présence constante dans les plats préparés et les snacks, ce qui justifie son maintien dans le portefeuille d'arômes de Givaudan.",
+  "business_opportunity": "Hypothèse : Givaudan peut continuer à investir dans l'optimisation de la formule nori pour maintenir sa présence dans les plats préparés et les snacks, en profitant de sa dynamique de recherche stable.",
+  "recommendation": "Givaudan devrait maintenir et optimiser son portefeuille d'arômes nori, en continuant à suivre les tendances de recherche et la présence dans les produits alimentaires.",
   "key_drivers": [
-    "Recherche : +12% sur 3 mois et +12% par rapport à l'an dernier",
-    "Buzz score : 32/100 (plus visible que 32% des arômes)",
-    "Trend score : 89/100 (recherches plus dynamiques que 89% des arômes)"
+    "Tendance de recherche stable (+12 % sur 3 mois et +12 % par rapport à l'an dernier)",
+    "Présence dans 45 % des plats préparés et 30 % des snacks",
+    "Médias et buzz score respectifs (4 articles de presse, 279 posts sur les réseaux, 80 904 vues YouTube)",
+    "Trend score élevé (88/100)"
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 15.3,
+  "llm_seconds": 89.5,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

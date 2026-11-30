@@ -8,14 +8,15 @@
   "trend_score": 67,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Chocolat est installé et stable dans le marché.",
-  "evolution_explanation": "Les données montrent une tendance stable, avec une légère irrégularité de la courbe. Les recherches ont observé une légère diminution de 2% sur les 3 derniers mois, mais une croissance de 3% par rapport à l'an dernier.",
-  "business_opportunity": "Hypothèse : L'arôme pourrait potentiellement bénéficier d'une nouvelle tendance si la croissance continue dans les médias et les recherches.",
-  "recommendation": "Maintenir l'arôme dans le portefeuille, en continuant de suivre les tendances et les recherches pour identifier toute nouvelle tendance.",
+  "trend_summary": "Chocolat, arôme gourmand et stable, n'a pas connu de hausse ni de baisse marquée sur les trois derniers mois.",
+  "evolution_explanation": "Cette stabilité est justifiée par l'absence de signes de nouvelle tendance dans les recherches et la présence de l'arôme dans des produits tels que les chocolats et les biscuits, ce qui indique une présence installée et bien établie.",
+  "business_opportunity": "Hypothèse : L'arôme du chocolat pourrait bénéficier d'une approche plus ciblée pour maintenir sa présence dans les produits gourmands et explorer de nouveaux segments tels que les boissons.",
+  "recommendation": "Givaudan devrait maintenir l'arôme du chocolat dans son portefeuille et surveiller attentivement les tendances de recherche et les médias pour anticiper toute évolution potentielle.",
   "key_drivers": [
-    "Chocolats et produits chocolatés représentent 48% des produits où l'arôme est présent.",
-    "Biscuits et pâtisseries représentent 20% des produits où l'arôme est présent.",
-    "Les médias sur les 30 jours ont observé 69 articles de presse et 1 399 300 vues YouTube, indiquant une attention relative élevée pour l'arôme."
+    "Pas de hausse d'activité sur les médias (-2 % sur 3 mois) et une courbe irrégulière.",
+    "Un buzz score élevé (99/100) et un trend score moyen (67/100), indiquant une visibilité et une dynamique de recherche comparables à la moyenne des arômes.",
+    "6 128 produits en rayon et 2 391 marques utilisant l'arôme du chocolat, ce qui suggère une large diffusion.",
+    "2 397 407 vues YouTube sur les produits à base de chocolat, ce qui montre une forte présence médiatique."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 18.4,
+  "llm_seconds": 95.0,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "lemongrass",
+ "aroma_name": "Citronnelle",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.219958,
+  "central": 0.052311,
+  "bas": -0.104462
+ },
+ "textes": {
+  "haut": "La citronnelle progresserait de +22 % sur un an ; ce scénario suppose une forte reprise des recherches après une période initiale d'incertitude.",
+  "central": "La citronnelle progresserait de +5 % sur un an ; ce scénario suppose une stabilisation des recherches après une petite augmentation initiale.",
+  "bas": "La citronnelle reculerait de -10 % sur un an ; ce scénario suppose une diminution des recherches après une légère augmentation initiale.",
+  "a_surveiller": "Les recherches pour la citronnelle progresseraient de 1 % dans 3 mois, avec une direction non tranchée et une confiance incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Citronnelle (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +5 %, scénario haut +22 %, scénario bas -10 % (fourchette à 80 %).\nDans 3 mois : +1 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 40.3,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

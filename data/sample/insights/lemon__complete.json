@@ -4,17 +4,19 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -20.1,
-  "buzz_score": 88,
-  "trend_score": 41,
+  "buzz_score": 93,
+  "trend_score": 40,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "L'intérêt pour le citron recule en baisse.",
-  "evolution_explanation": "La recherche sur le citron a diminué de 20% sur les trois derniers mois, reflétant une tendance de baisse.",
-  "business_opportunity": "Hypothèse : L'arôme n'a pas de signe de reprise, il est temps de réfléchir à des projets plus adaptés.",
-  "recommendation": "Hypothèse : Il est recommandé de réfléchir à des projets qui pourraient être plus adaptés à la tendance actuelle.",
+  "trend_summary": "Citron : en baisse — recherches en baisse sur les 3 derniers mois.",
+  "evolution_explanation": "L'arôme de citron a connu une baisse des recherches sur les 3 derniers mois, ce qui s'explique par une diminution de 20 % des recherches sur Google, malgré une légère augmentation par rapport à l'an dernier. Cette irrégularité de la courbe suggère une dynamique instable.",
+  "business_opportunity": "Hypothèse : L'augmentation relative des recherches et de la visibilité de l'arôme de citron suggère qu'il pourrait être intéressant de surveiller de près cette tendance pour anticiper une éventuelle reprise.",
+  "recommendation": "Ne pas lancer de nouveau projet sans signal de reprise des recherches.",
   "key_drivers": [
-    "Recherches Google : -20% sur 3 mois, +3% par rapport à l'an dernier",
-    "Trend score : 41/100 (recherches plus dynamiques que 41% des arômes)"
+    "Les recherches Google ont diminué de 20 % sur 3 mois.",
+    "Le Buzz score est de 93/100, ce qui indique que l'arôme est plus visible que 93 % des autres arômes.",
+    "Le Trend score est de 40/100, ce qui signifie que les recherches sont plus dynamiques que 40 % des arômes.",
+    "Les vues Wikipédia baissent globalement de -24 % en un an, ce qui ne permet que de comprendre la croissance relative."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -48,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 15.9,
+  "llm_seconds": 89.3,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

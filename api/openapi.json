@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "FlavorTrends · API Data",
-    "description": "\nTendances d'arômes calculées sur **données réelles** (Google Trends, Open Food Facts, presse, réseaux, Wikipédia).\n\n- **V1** = règle simple « gros pic = buzz » (premier résultat).\n- **V2** = régression logistique validée en leave-one-flavor-out (modèle du prototype).\n- **MiroFish** = simulation séparée, `null` tant qu'aucune simulation n'a été exécutée.\n\n### Quelle route pour quoi ?\n| Besoin côté Tech | Route |\n|---|---|\n| Vérifier que l'API répond et la date des données | `GET /api/v1/health` |\n| Liste des 102 arômes (dashboard, rayons du supermarché 3D) | `GET /api/v1/trends` |\n| Fiche détaillée d'un arôme (courbe, preuves, points de vigilance) | `GET /api/v1/trends/{trend_id}` |\n| Fiabilité du modèle (panneau « validation ») | `GET /api/v1/model-metrics` |\n| Calculatrice « et si… » (variables saisies à la main) | `POST /api/v1/simulate` |\n| Indicateurs métier des 102 arômes (buzz score, trend status…) | `GET /api/v1/ai/indicators` |\n| Explication en langage simple d'un arôme (LLM local) | `GET /api/v1/trends/{trend_id}/insight` |\n\n### Erreurs\nToutes les erreurs renvoient un JSON `{\"detail\": \"...\"}`.\n`404` = identifiant inconnu · `422` = paramètre invalide (détail par champ) ·\n`503` = données ou modèle absents côté serveur · `500` = erreur inattendue (le champ `error` donne le type).\n\nLes données sont recalculées chaque nuit (3 h) ; `generated_at` (UTC) indique leur date.\n",
-    "version": "1.2.0"
+    "description": "\nTendances d'arômes calculées sur **données réelles** (Google Trends, Open Food Facts, presse, réseaux, Wikipédia).\n\n- **V1** = règle simple « gros pic = buzz » (premier résultat).\n- **V2** = régression logistique validée en leave-one-flavor-out (modèle du prototype).\n- **MiroFish** = simulation séparée, `null` tant qu'aucune simulation n'a été exécutée.\n\n### Quelle route pour quoi ?\n| Besoin côté Tech | Route |\n|---|---|\n| Vérifier que l'API répond et la date des données | `GET /api/v1/health` |\n| Liste des 102 arômes (dashboard, rayons du supermarché 3D) | `GET /api/v1/trends` |\n| Fiche détaillée d'un arôme (courbe, preuves, points de vigilance) | `GET /api/v1/trends/{trend_id}` |\n| Fiabilité du modèle (panneau « validation ») | `GET /api/v1/model-metrics` |\n| Calculatrice « et si… » (variables saisies à la main) | `POST /api/v1/simulate` |\n| Indicateurs métier des 102 arômes (buzz score, trend status…) | `GET /api/v1/ai/indicators` |\n| Explication en langage simple d'un arôme (LLM local) | `GET /api/v1/trends/{trend_id}/insight` |\n| Prévision à 3, 6 et 12 mois avec confiance (16 pays) | `GET /api/v1/trends/{trend_id}/forecast?geo=FR` |\n| Classement des arômes d'un pays (ex. directions « très sûres ») | `GET /api/v1/forecasts` |\n| Scénarios haut / central / bas à 12 mois | `GET /api/v1/trends/{trend_id}/scenarios` |\n| Arômes à surveiller (diffusion entre pays) | `GET /api/v1/diffusion/radar` |\n| **Que faire de chaque arôme dans un pays (agir, surveiller, prudence, recul)** | `GET /api/v1/priorities?geo=FR&segment=boissons` |\n| **Que faire dans toute une région (Europe, Amériques, Asie-Pacifique)** | `GET /api/v1/regions/europe/priorities` |\n| Ce mois-ci dans un pays (directions sûres, durable / buzz) | `GET /api/v1/signals?geo=FR` |\n| Un arôme dans tous les pays | `GET /api/v1/trends/{trend_id}/countries` |\n| Fiabilité mesurée de chaque affirmation | `GET /api/v1/reliability` |\n\n### Erreurs\nToutes les erreurs renvoient un JSON `{\"detail\": \"...\"}`.\n`404` = identifiant inconnu · `422` = paramètre invalide (détail par champ) ·\n`503` = données ou modèle absents côté serveur · `500` = erreur inattendue (le champ `error` donne le type).\n\nLes données sont recalculées chaque nuit (3 h) ; `generated_at` (UTC) indique leur date.\n",
+    "version": "1.5.0"
   },
   "paths": {
     "/api/v1/health": {
@@ -600,10 +600,1391 @@
           }
         }
       }
+    },
+    "/api/v1/trends/{trend_id}/forecast": {
+      "get": {
+        "tags": [
+          "Prévisions"
+        ],
+        "summary": "Prévision d'un arôme à 3, 6 et 12 mois, avec sa fiabilité mesurée",
+        "description": "Évolution des recherches vs les mêmes mois un an avant, fourchette à 80 %, direction et niveau de confiance. `justesse_mesuree` = résultat du test 2019-2025 pour ce niveau de confiance. Ajoute le verdict de durabilité V4 si une hausse est en cours, et le radar de diffusion.",
+        "operationId": "trend_forecast_api_v1_trends__trend_id__forecast_get",
+        "parameters": [
+          {
+            "name": "trend_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trend Id"
+            }
+          },
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ],
+              "type": "string",
+              "default": "WORLD",
+              "title": "Geo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastCard"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Identifiant inconnu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/forecasts": {
+      "get": {
+        "tags": [
+          "Prévisions"
+        ],
+        "summary": "Classement des arômes d'un pays par évolution prévue",
+        "description": "`confidence=très sûre` ne garde que les directions les plus fiables (98 % justes à 3 mois sur 2019-2025, environ 7 % des cas). « très sûre » n'existe qu'à 3 mois ; à 12 mois, aucune direction n'est tranchée.",
+        "operationId": "forecasts_api_v1_forecasts_get",
+        "parameters": [
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ],
+              "type": "string",
+              "default": "WORLD",
+              "title": "Geo"
+            }
+          },
+          {
+            "name": "horizon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "3 mois",
+                "6 mois",
+                "12 mois"
+              ],
+              "type": "string",
+              "default": "3 mois",
+              "title": "Horizon"
+            }
+          },
+          {
+            "name": "confidence",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "très sûre",
+                    "sûre",
+                    "incertaine"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Confidence"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ForecastItem"
+                  },
+                  "title": "Response 200 Forecasts Api V1 Forecasts Get"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trends/{trend_id}/scenarios": {
+      "get": {
+        "tags": [
+          "Prévisions"
+        ],
+        "summary": "Trois scénarios à 12 mois (haut, central, bas), chiffrés par nos prévisions",
+        "description": "Chiffres = fourchette à 80 % et prévision centrale. Texte rédigé à l'avance par un LLM local (Ollama, open source) puis contrôlé (aucun chiffre ni cause inventés) ; s'il manque ou n'est plus à jour, texte calculé (`generated_by: fallback`). Réponse immédiate, jamais d'appel au LLM.",
+        "operationId": "trend_scenarios_api_v1_trends__trend_id__scenarios_get",
+        "parameters": [
+          {
+            "name": "trend_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trend Id"
+            }
+          },
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ],
+              "type": "string",
+              "default": "WORLD",
+              "title": "Geo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScenarioCard"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Identifiant inconnu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/diffusion/radar": {
+      "get": {
+        "tags": [
+          "Prévisions"
+        ],
+        "summary": "Radar : arômes qui viennent de décoller dans un pays meneur, pas encore dans ses suiveurs",
+        "description": "Les paires meneur → suiveur viennent de 2004-2018 ; `suivi_12_mois_mesure` et `taux_de_base` montrent leur fiabilité réelle sur 2019-2025 (signal faible : à croiser avec la prévision). `geo` filtre sur le pays à surveiller.",
+        "operationId": "diffusion_radar_api_v1_diffusion_radar_get",
+        "parameters": [
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "WORLD",
+                    "FR",
+                    "GB",
+                    "DE",
+                    "ES",
+                    "IT",
+                    "CH",
+                    "US",
+                    "CA",
+                    "BR",
+                    "MX",
+                    "JP",
+                    "KR",
+                    "IN",
+                    "TH",
+                    "AU"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Geo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RadarItem"
+                  },
+                  "title": "Response 200 Diffusion Radar Api V1 Diffusion Radar Get"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/priorities": {
+      "get": {
+        "tags": [
+          "Prévisions"
+        ],
+        "summary": "Radar d'opportunités d'un pays : chaque arôme dans un niveau d'action",
+        "description": "Agir maintenant (hausse en cours jugée durable, ≈ 90 % justes à +6 mois sur 2019-2025, contre ≈ 76 % au hasard), Surveiller, Prudence (buzz probable), En recul, Rien à signaler. Chaque arôme porte une phrase-clé calculée, la fiabilité mesurée de son signal et, si le pays est couvert, le nombre de produits déjà lancés (contexte, pas prédiction).",
+        "operationId": "priorities_api_v1_priorities_get",
+        "parameters": [
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ],
+              "type": "string",
+              "default": "WORLD",
+              "title": "Geo"
+            }
+          },
+          {
+            "name": "segment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "boissons",
+                    "laitier",
+                    "sucre",
+                    "sale",
+                    "nutrition"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Segment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Priorities"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Identifiant inconnu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/regions/{region}/priorities": {
+      "get": {
+        "tags": [
+          "Prévisions"
+        ],
+        "summary": "Une région d'un coup : pour chaque arôme, les pays où agir, surveiller, être prudent",
+        "description": "Europe (FR, GB, DE, ES, IT, CH), Amériques (US, CA, BR, MX), Asie-Pacifique (JP, KR, IN, TH, AU). Un arôme à « agir » dans plusieurs pays d'une région est une opportunité plus large. `segment` filtre par marché (boissons, laitier, sucre, sale, nutrition).",
+        "operationId": "region_priorities_api_v1_regions__region__priorities_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "europe",
+                "ameriques",
+                "asie_pacifique"
+              ],
+              "type": "string",
+              "title": "Region"
+            }
+          },
+          {
+            "name": "segment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "boissons",
+                    "laitier",
+                    "sucre",
+                    "sale",
+                    "nutrition"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Segment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionPriorities"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/signals": {
+      "get": {
+        "tags": [
+          "Prévisions"
+        ],
+        "summary": "Ce mois-ci dans un pays : directions sûres et verdicts durable / buzz",
+        "description": "Résumé prêt à afficher : hausses et baisses sûres à 3 mois (classées par ampleur), hausses en cours jugées durables ou buzz probable. Chaque élément porte sa fiabilité mesurée sur 2019-2025.",
+        "operationId": "signals_api_v1_signals_get",
+        "parameters": [
+          {
+            "name": "geo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ],
+              "type": "string",
+              "default": "WORLD",
+              "title": "Geo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Signals"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Identifiant inconnu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trends/{trend_id}/countries": {
+      "get": {
+        "tags": [
+          "Prévisions"
+        ],
+        "summary": "Un arôme dans tous les pays : prévisions 3 / 6 / 12 mois et verdict durable / buzz",
+        "description": "Pays où l'arôme est assez recherché pour être prévu, classés par évolution prévue à 3 mois.",
+        "operationId": "trend_countries_api_v1_trends__trend_id__countries_get",
+        "parameters": [
+          {
+            "name": "trend_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trend Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CountryForecast"
+                  },
+                  "title": "Response 200 Trend Countries Api V1 Trends  Trend Id  Countries Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Identifiant inconnu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ask": {
+      "post": {
+        "tags": [
+          "IA"
+        ],
+        "summary": "« Demandez à FlavorTrends » : une question en français, une réponse appuyée sur des faits",
+        "description": "La question est lue sans IA (arômes, pays, régions, marchés), les faits viennent des résultats du projet, numérotés [F1]… Le LLM local (Ollama) rédige en citant ses faits ; la réponse est refusée si elle contient un chiffre absent des faits, une cause inventée ou une direction non annoncée comme sûre. Après 2 refus (ou 22 s), ou si Ollama est absent : réponse calculée. `use_llm=false` : réponse calculée immédiate. Avec l'IA : environ 10 à 25 s sur processeur.",
+        "operationId": "ask_api_v1_ask_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AskResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reliability": {
+      "get": {
+        "tags": [
+          "Prévisions"
+        ],
+        "summary": "Fiabilité mesurée de tout ce que l'API affirme (test unique 2019-2025)",
+        "description": "Prévision (gain vs « comme l'an dernier », direction juste, couverture de la fourchette, niveaux de confiance), durabilité V4 par moment du verdict, diffusion entre pays.",
+        "operationId": "reliability_api_v1_reliability_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Données ou modèle absents (lancer flavortrends spike2-build)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur inattendue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "ActionLevel": {
+        "properties": {
+          "niveau": {
+            "type": "string",
+            "enum": [
+              "agir",
+              "surveiller",
+              "prudence",
+              "recul",
+              "neutre"
+            ],
+            "title": "Niveau",
+            "description": "agir = hausse en cours jugée durable ; surveiller = signal court terme ou pays en avance ; prudence = buzz probable ; recul = baisse sûre à 3 mois ; neutre = rien de tranché"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle",
+            "examples": [
+              "Agir maintenant"
+            ]
+          },
+          "raison": {
+            "type": "string",
+            "title": "Raison",
+            "description": "Phrase-clé calculée (aucun texte inventé), prête à afficher",
+            "examples": [
+              "Zaatar (France) : hausse en cours depuis 2026-02, jugée durable (probabilité 75 %)."
+            ]
+          },
+          "fiabilite_mesuree": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiabilite Mesuree",
+            "description": "Part des signaux de ce type justes sur 2019-2025",
+            "examples": [
+              0.901
+            ]
+          },
+          "horizon_fiabilite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Horizon Fiabilite",
+            "examples": [
+              "6 mois après l'alerte"
+            ]
+          },
+          "preuve": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preuve",
+            "description": "Ce que mesure `fiabilite_mesuree`"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score",
+            "description": "Ordre dans le niveau (probabilité durable, ampleur prévue…)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "niveau",
+          "libelle",
+          "raison"
+        ],
+        "title": "ActionLevel"
+      },
+      "AskFact": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "texte": {
+            "type": "string",
+            "title": "Texte"
+          },
+          "flavor_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Flavor Id"
+          },
+          "geo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "texte"
+        ],
+        "title": "AskFact"
+      },
+      "AskRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Question",
+            "examples": [
+              "Quels arômes lancer en boisson en Europe ?"
+            ]
+          },
+          "use_llm": {
+            "type": "boolean",
+            "title": "Use Llm",
+            "description": "false : réponse calculée seulement (immédiate)",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "AskRequest"
+      },
+      "AskResponse": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "interpretation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Interpretation",
+            "description": "arômes, pays, région, marché et intention repérés SANS IA"
+          },
+          "reponse": {
+            "type": "string",
+            "title": "Reponse"
+          },
+          "sources": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Sources",
+            "description": "faits cités par la réponse"
+          },
+          "faits": {
+            "items": {
+              "$ref": "#/components/schemas/AskFact"
+            },
+            "type": "array",
+            "title": "Faits"
+          },
+          "generated_by": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "calcul"
+            ],
+            "title": "Generated By"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "essais": {
+            "type": "integer",
+            "title": "Essais"
+          },
+          "probleme": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probleme",
+            "description": "dernier défaut détecté si la réponse de l'IA a été refusée"
+          },
+          "secondes": {
+            "type": "number",
+            "title": "Secondes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "interpretation",
+          "reponse",
+          "sources",
+          "faits",
+          "generated_by",
+          "essais",
+          "secondes"
+        ],
+        "title": "AskResponse"
+      },
+      "CountryForecast": {
+        "properties": {
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "geo_label": {
+            "type": "string",
+            "title": "Geo Label"
+          },
+          "aroma_name": {
+            "type": "string",
+            "title": "Aroma Name"
+          },
+          "horizons": {
+            "items": {
+              "$ref": "#/components/schemas/HorizonForecast"
+            },
+            "type": "array",
+            "title": "Horizons"
+          },
+          "durabilite_hausse_en_cours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Durability"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "niveau_action": {
+            "$ref": "#/components/schemas/ActionLevel"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geo",
+          "geo_label",
+          "aroma_name",
+          "horizons",
+          "niveau_action"
+        ],
+        "title": "CountryForecast"
+      },
+      "Curve": {
+        "properties": {
+          "base_100": {
+            "type": "string",
+            "title": "Base 100",
+            "description": "Indice propre à chaque série : 100 = moyenne des 12 derniers mois réels"
+          },
+          "debut_historique": {
+            "type": "string",
+            "title": "Debut Historique",
+            "examples": [
+              "2023-11"
+            ]
+          },
+          "historique": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Historique",
+            "description": "36 mois réels"
+          },
+          "debut_prevision": {
+            "type": "string",
+            "title": "Debut Prevision",
+            "examples": [
+              "2026-11"
+            ]
+          },
+          "prevision": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Prevision",
+            "description": "12 mois prévus (combinaison pondérée)"
+          },
+          "bas": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Bas",
+            "description": "Borne basse de la fourchette à 80 %, mois par mois"
+          },
+          "haut": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Haut",
+            "description": "Borne haute de la fourchette à 80 %, mois par mois"
+          }
+        },
+        "type": "object",
+        "required": [
+          "base_100",
+          "debut_historique",
+          "historique",
+          "debut_prevision",
+          "prevision",
+          "bas",
+          "haut"
+        ],
+        "title": "Curve"
+      },
+      "Durability": {
+        "properties": {
+          "hausse_depuis": {
+            "type": "string",
+            "title": "Hausse Depuis",
+            "examples": [
+              "2026-07"
+            ]
+          },
+          "avis": {
+            "type": "string",
+            "title": "Avis",
+            "description": "Moment du verdict : à l'alerte, à +3 mois ou à +6 mois"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "durable",
+              "buzz",
+              "incertain"
+            ],
+            "title": "Verdict"
+          },
+          "probabilite_durable": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probabilite Durable"
+          },
+          "justesse_mesuree": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Justesse Mesuree",
+            "description": "Part des verdicts justes sur 2019-2025 (null : incertain)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hausse_depuis",
+          "avis",
+          "verdict"
+        ],
+        "title": "Durability"
+      },
+      "DurabilityItem": {
+        "properties": {
+          "hausse_depuis": {
+            "type": "string",
+            "title": "Hausse Depuis",
+            "examples": [
+              "2026-07"
+            ]
+          },
+          "avis": {
+            "type": "string",
+            "title": "Avis",
+            "description": "Moment du verdict : à l'alerte, à +3 mois ou à +6 mois"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "durable",
+              "buzz",
+              "incertain"
+            ],
+            "title": "Verdict"
+          },
+          "probabilite_durable": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Probabilite Durable"
+          },
+          "justesse_mesuree": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Justesse Mesuree",
+            "description": "Part des verdicts justes sur 2019-2025 (null : incertain)"
+          },
+          "flavor_id": {
+            "type": "string",
+            "title": "Flavor Id"
+          },
+          "aroma_name": {
+            "type": "string",
+            "title": "Aroma Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hausse_depuis",
+          "avis",
+          "verdict",
+          "flavor_id",
+          "aroma_name"
+        ],
+        "title": "DurabilityItem"
+      },
       "ErrorResponse": {
         "properties": {
           "detail": {
@@ -684,6 +2065,262 @@
         ],
         "title": "Evidence"
       },
+      "ForecastCard": {
+        "properties": {
+          "flavor_id": {
+            "type": "string",
+            "title": "Flavor Id",
+            "examples": [
+              "matcha"
+            ]
+          },
+          "aroma_name": {
+            "type": "string",
+            "title": "Aroma Name"
+          },
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "geo_label": {
+            "type": "string",
+            "title": "Geo Label"
+          },
+          "donnees_jusqu_a": {
+            "type": "string",
+            "title": "Donnees Jusqu A",
+            "description": "Dernier mois complet utilisé",
+            "examples": [
+              "2026-10"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "methode": {
+            "type": "string",
+            "title": "Methode"
+          },
+          "horizons": {
+            "items": {
+              "$ref": "#/components/schemas/HorizonForecast"
+            },
+            "type": "array",
+            "title": "Horizons"
+          },
+          "courbe": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Curve"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Courbe mois par mois (moyenne de chaque fenêtre = `horizons`)"
+          },
+          "durabilite_hausse_en_cours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Durability"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Verdict V4 si une hausse est en cours"
+          },
+          "radar_diffusion": {
+            "items": {
+              "$ref": "#/components/schemas/RadarItem"
+            },
+            "type": "array",
+            "title": "Radar Diffusion",
+            "description": "Signaux de diffusion vers ce pays (seulement les paires de pays meilleures que le hasard sur 2019-2025)"
+          },
+          "niveau_action": {
+            "$ref": "#/components/schemas/ActionLevel",
+            "description": "Que faire de cet arôme dans ce pays (radar d'opportunités)"
+          },
+          "produits_lances": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Produits déjà lancés (null : pays trop peu couvert par Open Food Facts)"
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Segment"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Marché(s) de l'arôme : boissons, laitier, sucré, salé, nutrition"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "europe",
+                  "ameriques",
+                  "asie_pacifique"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region",
+            "description": "Région du pays (null pour le monde)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "flavor_id",
+          "aroma_name",
+          "geo",
+          "geo_label",
+          "donnees_jusqu_a",
+          "reference",
+          "methode",
+          "horizons",
+          "radar_diffusion",
+          "niveau_action"
+        ],
+        "title": "ForecastCard"
+      },
+      "ForecastItem": {
+        "properties": {
+          "flavor_id": {
+            "type": "string",
+            "title": "Flavor Id"
+          },
+          "aroma_name": {
+            "type": "string",
+            "title": "Aroma Name"
+          },
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "horizon": {
+            "type": "string",
+            "enum": [
+              "3 mois",
+              "6 mois",
+              "12 mois"
+            ],
+            "title": "Horizon"
+          },
+          "evolution": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evolution"
+          },
+          "fourchette_80": {
+            "$ref": "#/components/schemas/Range80"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "hausse",
+                  "baisse"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "confiance": {
+            "type": "string",
+            "enum": [
+              "très sûre",
+              "sûre",
+              "incertaine"
+            ],
+            "title": "Confiance"
+          },
+          "justesse_mesuree": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Justesse Mesuree"
+          }
+        },
+        "type": "object",
+        "required": [
+          "flavor_id",
+          "aroma_name",
+          "geo",
+          "horizon",
+          "evolution",
+          "fourchette_80",
+          "direction",
+          "confiance",
+          "justesse_mesuree"
+        ],
+        "title": "ForecastItem"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -728,6 +2365,108 @@
           "trends"
         ],
         "title": "Health"
+      },
+      "HorizonForecast": {
+        "properties": {
+          "horizon": {
+            "type": "string",
+            "enum": [
+              "3 mois",
+              "6 mois",
+              "12 mois"
+            ],
+            "title": "Horizon"
+          },
+          "evolution": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evolution",
+            "description": "Recherches prévues vs les mêmes mois un an avant (0.12 = +12 %)",
+            "examples": [
+              0.12
+            ]
+          },
+          "fourchette_80": {
+            "$ref": "#/components/schemas/Range80"
+          },
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "hausse",
+                  "baisse"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction",
+            "description": "null = direction non tranchée"
+          },
+          "confiance": {
+            "type": "string",
+            "enum": [
+              "très sûre",
+              "sûre",
+              "incertaine"
+            ],
+            "title": "Confiance"
+          },
+          "justesse_mesuree": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Justesse Mesuree",
+            "description": "Part des directions justes sur 2019-2025 pour ce niveau de confiance (null si incertaine)",
+            "examples": [
+              0.948
+            ]
+          },
+          "sens_juste_tous_cas": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sens Juste Tous Cas",
+            "description": "Part des directions justes, tous cas confondus"
+          },
+          "couverture_fourchette_mesuree": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Couverture Fourchette Mesuree",
+            "description": "Part des cas tombés dans la fourchette"
+          }
+        },
+        "type": "object",
+        "required": [
+          "horizon",
+          "fourchette_80",
+          "confiance"
+        ],
+        "title": "HorizonForecast"
       },
       "IndicatorDefinition": {
         "properties": {
@@ -1028,7 +2767,7 @@
           "llm_attempts": {
             "type": "integer",
             "title": "Llm Attempts",
-            "description": "0 = LLM non appelé ; 2 = la première réponse a été corrigée"
+            "description": "0 = LLM non appelé ; 2 ou 3 = la première réponse a été corrigée"
           },
           "warnings": {
             "items": {
@@ -1389,6 +3128,346 @@
         ],
         "title": "ModelMetrics"
       },
+      "Priorities": {
+        "properties": {
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "geo_label": {
+            "type": "string",
+            "title": "Geo Label"
+          },
+          "donnees_jusqu_a": {
+            "type": "string",
+            "title": "Donnees Jusqu A",
+            "examples": [
+              "2026-10"
+            ]
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "boissons",
+                  "laitier",
+                  "sucre",
+                  "sale",
+                  "nutrition"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment",
+            "description": "Filtre appliqué (null : tous les arômes)"
+          },
+          "segment_libelle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment Libelle"
+          },
+          "regle": {
+            "type": "string",
+            "title": "Regle"
+          },
+          "niveaux": {
+            "items": {
+              "$ref": "#/components/schemas/PriorityLevel"
+            },
+            "type": "array",
+            "title": "Niveaux",
+            "description": "Dans l'ordre : agir, surveiller, prudence, recul, neutre"
+          },
+          "preuves": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Preuves",
+            "description": "Tests qui justifient (ou ont écarté) chaque règle, résultats négatifs compris : une hausse sûre à 3 mois ne dit presque rien à 12 mois ; les hausses durables ne sont presque pas suivies de plus de lancements dans Open Food Facts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geo",
+          "geo_label",
+          "donnees_jusqu_a",
+          "regle",
+          "niveaux",
+          "preuves"
+        ],
+        "title": "Priorities"
+      },
+      "PriorityItem": {
+        "properties": {
+          "niveau": {
+            "type": "string",
+            "enum": [
+              "agir",
+              "surveiller",
+              "prudence",
+              "recul",
+              "neutre"
+            ],
+            "title": "Niveau",
+            "description": "agir = hausse en cours jugée durable ; surveiller = signal court terme ou pays en avance ; prudence = buzz probable ; recul = baisse sûre à 3 mois ; neutre = rien de tranché"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle",
+            "examples": [
+              "Agir maintenant"
+            ]
+          },
+          "raison": {
+            "type": "string",
+            "title": "Raison",
+            "description": "Phrase-clé calculée (aucun texte inventé), prête à afficher",
+            "examples": [
+              "Zaatar (France) : hausse en cours depuis 2026-02, jugée durable (probabilité 75 %)."
+            ]
+          },
+          "fiabilite_mesuree": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiabilite Mesuree",
+            "description": "Part des signaux de ce type justes sur 2019-2025",
+            "examples": [
+              0.901
+            ]
+          },
+          "horizon_fiabilite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Horizon Fiabilite",
+            "examples": [
+              "6 mois après l'alerte"
+            ]
+          },
+          "preuve": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preuve",
+            "description": "Ce que mesure `fiabilite_mesuree`"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score",
+            "description": "Ordre dans le niveau (probabilité durable, ampleur prévue…)"
+          },
+          "flavor_id": {
+            "type": "string",
+            "title": "Flavor Id"
+          },
+          "aroma_name": {
+            "type": "string",
+            "title": "Aroma Name"
+          },
+          "evolution_3_mois": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evolution 3 Mois"
+          },
+          "produits_lances": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Segment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "niveau",
+          "libelle",
+          "raison",
+          "flavor_id",
+          "aroma_name"
+        ],
+        "title": "PriorityItem"
+      },
+      "PriorityLevel": {
+        "properties": {
+          "niveau": {
+            "type": "string",
+            "enum": [
+              "agir",
+              "surveiller",
+              "prudence",
+              "recul",
+              "neutre"
+            ],
+            "title": "Niveau"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle"
+          },
+          "definition": {
+            "type": "string",
+            "title": "Definition"
+          },
+          "nombre": {
+            "type": "integer",
+            "title": "Nombre"
+          },
+          "aromes": {
+            "items": {
+              "$ref": "#/components/schemas/PriorityItem"
+            },
+            "type": "array",
+            "title": "Aromes",
+            "description": "Classés du plus au moins marqué dans ce niveau"
+          }
+        },
+        "type": "object",
+        "required": [
+          "niveau",
+          "libelle",
+          "definition",
+          "nombre",
+          "aromes"
+        ],
+        "title": "PriorityLevel"
+      },
+      "ProductContext": {
+        "properties": {
+          "nouveaux_produits_12_mois": {
+            "type": "integer",
+            "title": "Nouveaux Produits 12 Mois",
+            "description": "Nouveaux produits dont le nom cite l'arôme"
+          },
+          "part_12_mois": {
+            "type": "number",
+            "title": "Part 12 Mois",
+            "description": "Part des nouveaux produits (0.002 = 0,2 %)"
+          },
+          "part_12_mois_avant": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Part 12 Mois Avant",
+            "description": "Même part sur les 12 mois précédents"
+          },
+          "periode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Periode",
+            "examples": [
+              "2025-11 à 2026-10"
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage",
+            "description": "Contexte descriptif uniquement, jamais une prédiction"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nouveaux_produits_12_mois",
+          "part_12_mois"
+        ],
+        "title": "ProductContext"
+      },
       "ProductType": {
         "properties": {
           "id": {
@@ -1503,6 +3582,496 @@
         ],
         "title": "ProductTypeCount"
       },
+      "RadarItem": {
+        "properties": {
+          "flavor_id": {
+            "type": "string",
+            "title": "Flavor Id"
+          },
+          "aroma_name": {
+            "type": "string",
+            "title": "Aroma Name"
+          },
+          "decollage_pays": {
+            "type": "string",
+            "title": "Decollage Pays",
+            "description": "Pays meneur où l'arôme vient de décoller",
+            "examples": [
+              "JP"
+            ]
+          },
+          "decollage_mois": {
+            "type": "string",
+            "title": "Decollage Mois",
+            "examples": [
+              "2026-06"
+            ]
+          },
+          "a_surveiller_pays": {
+            "type": "string",
+            "title": "A Surveiller Pays",
+            "description": "Pays qui suit souvent ce meneur, pas encore décollé"
+          },
+          "avance_typique_mois": {
+            "type": "integer",
+            "title": "Avance Typique Mois"
+          },
+          "suivi_12_mois_mesure": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suivi 12 Mois Mesure",
+            "description": "Sur 2019-2025 : part des décollages suivis en 12 mois"
+          },
+          "taux_de_base": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taux De Base",
+            "description": "Même chose au hasard (pour comparer)"
+          },
+          "gain": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gain"
+          }
+        },
+        "type": "object",
+        "required": [
+          "flavor_id",
+          "aroma_name",
+          "decollage_pays",
+          "decollage_mois",
+          "a_surveiller_pays",
+          "avance_typique_mois"
+        ],
+        "title": "RadarItem"
+      },
+      "Range80": {
+        "properties": {
+          "bas": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bas",
+            "description": "Borne basse (dépassée vers le bas environ 1 fois sur 10)"
+          },
+          "haut": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Haut",
+            "description": "Borne haute (dépassée vers le haut environ 1 fois sur 10)"
+          }
+        },
+        "type": "object",
+        "title": "Range80"
+      },
+      "RegionAroma": {
+        "properties": {
+          "flavor_id": {
+            "type": "string",
+            "title": "Flavor Id"
+          },
+          "aroma_name": {
+            "type": "string",
+            "title": "Aroma Name"
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Segment"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pays_suivis": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ]
+            },
+            "type": "array",
+            "title": "Pays Suivis",
+            "description": "Pays de la région où l'arôme est assez recherché"
+          },
+          "agir": {
+            "items": {
+              "$ref": "#/components/schemas/RegionCountry"
+            },
+            "type": "array",
+            "title": "Agir"
+          },
+          "surveiller": {
+            "items": {
+              "$ref": "#/components/schemas/RegionCountry"
+            },
+            "type": "array",
+            "title": "Surveiller"
+          },
+          "prudence": {
+            "items": {
+              "$ref": "#/components/schemas/RegionCountry"
+            },
+            "type": "array",
+            "title": "Prudence"
+          },
+          "recul": {
+            "items": {
+              "$ref": "#/components/schemas/RegionCountry"
+            },
+            "type": "array",
+            "title": "Recul"
+          }
+        },
+        "type": "object",
+        "required": [
+          "flavor_id",
+          "aroma_name",
+          "pays_suivis",
+          "agir",
+          "surveiller",
+          "prudence",
+          "recul"
+        ],
+        "title": "RegionAroma"
+      },
+      "RegionCountry": {
+        "properties": {
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "geo_label": {
+            "type": "string",
+            "title": "Geo Label"
+          },
+          "raison": {
+            "type": "string",
+            "title": "Raison"
+          },
+          "fiabilite_mesuree": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fiabilite Mesuree"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geo",
+          "geo_label",
+          "raison"
+        ],
+        "title": "RegionCountry"
+      },
+      "RegionPriorities": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "enum": [
+              "europe",
+              "ameriques",
+              "asie_pacifique"
+            ],
+            "title": "Region"
+          },
+          "region_libelle": {
+            "type": "string",
+            "title": "Region Libelle",
+            "examples": [
+              "Europe"
+            ]
+          },
+          "pays": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "WORLD",
+                "FR",
+                "GB",
+                "DE",
+                "ES",
+                "IT",
+                "CH",
+                "US",
+                "CA",
+                "BR",
+                "MX",
+                "JP",
+                "KR",
+                "IN",
+                "TH",
+                "AU"
+              ]
+            },
+            "type": "array",
+            "title": "Pays"
+          },
+          "segment": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "boissons",
+                  "laitier",
+                  "sucre",
+                  "sale",
+                  "nutrition"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment"
+          },
+          "regle": {
+            "type": "string",
+            "title": "Regle"
+          },
+          "aromes": {
+            "items": {
+              "$ref": "#/components/schemas/RegionAroma"
+            },
+            "type": "array",
+            "title": "Aromes",
+            "description": "Classés par nombre de pays à « agir », puis à « surveiller » (les arômes sans aucun signal sont omis)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region",
+          "region_libelle",
+          "pays",
+          "regle",
+          "aromes"
+        ],
+        "title": "RegionPriorities"
+      },
+      "ScenarioCard": {
+        "properties": {
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "flavor_id": {
+            "type": "string",
+            "title": "Flavor Id"
+          },
+          "aroma_name": {
+            "type": "string",
+            "title": "Aroma Name"
+          },
+          "horizon": {
+            "type": "string",
+            "const": "12 mois",
+            "title": "Horizon"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "chiffres": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Chiffres",
+            "description": "haut / central / bas (0.12 = +12 %)"
+          },
+          "textes": {
+            "$ref": "#/components/schemas/ScenarioTexts"
+          },
+          "signaux": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Signaux"
+          },
+          "facts": {
+            "type": "string",
+            "title": "Facts",
+            "description": "Faits chiffrés donnés à l'IA (seule source du texte)"
+          },
+          "generated_by": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "fallback"
+            ],
+            "title": "Generated By",
+            "description": "llm = rédigé par Ollama (contrôlé) ; fallback = texte calculé"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "llm_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Llm Error"
+          },
+          "au_dela_12_mois": {
+            "type": "string",
+            "title": "Au Dela 12 Mois"
+          },
+          "a_jour": {
+            "type": "boolean",
+            "title": "A Jour"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geo",
+          "flavor_id",
+          "aroma_name",
+          "horizon",
+          "reference",
+          "chiffres",
+          "textes",
+          "signaux",
+          "facts",
+          "generated_by",
+          "au_dela_12_mois",
+          "a_jour"
+        ],
+        "title": "ScenarioCard"
+      },
+      "ScenarioTexts": {
+        "properties": {
+          "haut": {
+            "type": "string",
+            "title": "Haut"
+          },
+          "central": {
+            "type": "string",
+            "title": "Central"
+          },
+          "bas": {
+            "type": "string",
+            "title": "Bas"
+          },
+          "a_surveiller": {
+            "type": "string",
+            "title": "A Surveiller"
+          }
+        },
+        "type": "object",
+        "required": [
+          "haut",
+          "central",
+          "bas",
+          "a_surveiller"
+        ],
+        "title": "ScenarioTexts"
+      },
       "Scores": {
         "properties": {
           "v1_rule_verdict": {
@@ -1563,6 +4132,75 @@
         ],
         "title": "Scores"
       },
+      "Segment": {
+        "properties": {
+          "principal": {
+            "type": "string",
+            "enum": [
+              "boissons",
+              "laitier",
+              "sucre",
+              "sale",
+              "nutrition"
+            ],
+            "title": "Principal",
+            "description": "Segment du type de produit principal de l'arôme"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle",
+            "examples": [
+              "Boissons"
+            ]
+          },
+          "tous": {
+            "items": {
+              "$ref": "#/components/schemas/SegmentShare"
+            },
+            "type": "array",
+            "title": "Tous",
+            "description": "Tous les segments de l'arôme, le principal en premier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "principal",
+          "libelle",
+          "tous"
+        ],
+        "title": "Segment"
+      },
+      "SegmentShare": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "boissons",
+              "laitier",
+              "sucre",
+              "sale",
+              "nutrition"
+            ],
+            "title": "Id"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle"
+          },
+          "part": {
+            "type": "number",
+            "title": "Part",
+            "description": "Part des produits de l'arôme dans ce segment (Open Food Facts)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "libelle",
+          "part"
+        ],
+        "title": "SegmentShare"
+      },
       "Series": {
         "properties": {
           "google_trends_world_weekly": {
@@ -1607,6 +4245,86 @@
           "week"
         ],
         "title": "SeriesPoint"
+      },
+      "Signals": {
+        "properties": {
+          "geo": {
+            "type": "string",
+            "enum": [
+              "WORLD",
+              "FR",
+              "GB",
+              "DE",
+              "ES",
+              "IT",
+              "CH",
+              "US",
+              "CA",
+              "BR",
+              "MX",
+              "JP",
+              "KR",
+              "IN",
+              "TH",
+              "AU"
+            ],
+            "title": "Geo"
+          },
+          "geo_label": {
+            "type": "string",
+            "title": "Geo Label"
+          },
+          "donnees_jusqu_a": {
+            "type": "string",
+            "title": "Donnees Jusqu A",
+            "examples": [
+              "2026-10"
+            ]
+          },
+          "hausses_sures_3_mois": {
+            "items": {
+              "$ref": "#/components/schemas/ForecastItem"
+            },
+            "type": "array",
+            "title": "Hausses Sures 3 Mois",
+            "description": "Directions « hausse » sûres ou très sûres"
+          },
+          "baisses_sures_3_mois": {
+            "items": {
+              "$ref": "#/components/schemas/ForecastItem"
+            },
+            "type": "array",
+            "title": "Baisses Sures 3 Mois",
+            "description": "Directions « baisse » sûres ou très sûres"
+          },
+          "hausses_durables": {
+            "items": {
+              "$ref": "#/components/schemas/DurabilityItem"
+            },
+            "type": "array",
+            "title": "Hausses Durables",
+            "description": "Hausses en cours jugées durables (V4)"
+          },
+          "buzz_probables": {
+            "items": {
+              "$ref": "#/components/schemas/DurabilityItem"
+            },
+            "type": "array",
+            "title": "Buzz Probables",
+            "description": "Hausses en cours jugées buzz probable (V4, signal d'alerte moins fiable que « durable »)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geo",
+          "geo_label",
+          "donnees_jusqu_a",
+          "hausses_sures_3_mois",
+          "baisses_sures_3_mois",
+          "hausses_durables",
+          "buzz_probables"
+        ],
+        "title": "Signals"
       },
       "SimulationRequest": {
         "properties": {
@@ -2067,6 +4785,10 @@
     {
       "name": "IA",
       "description": "AI Trend Analyst : explications métier rédigées par un LLM local (Ollama). Les chiffres viennent toujours de la Data, jamais du LLM."
+    },
+    {
+      "name": "Prévisions",
+      "description": "Courbes à 3, 6 et 12 mois, durabilité des hausses (V4), diffusion entre pays et scénarios. Chaque affirmation porte sa fiabilité mesurée sur 2019-2025."
     },
     {
       "name": "Système",

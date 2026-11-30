@@ -7,6 +7,10 @@
   - Presse toutes les 4 h  : 07:00, 11:00, 15:00, 19:00, 23:00 (RSS + Google News + nettoyage)
   - Contrôle de fraîcheur  : 08:30, résultat dans logs\freshness_latest.log
 
+  - Actualisation mensuelle : 04:30 (ne fait rien tant qu'un nouveau mois n'est pas complet)
+  - Rédaction IA            : 10 min après l'ouverture de session et 12:30 ; reprend où le PC s'était arrêté,
+                              ne fait plus rien une fois tout rédigé pour le mois en cours
+
   Si le PC est éteint à l'heure prévue, la tâche se lance dès qu'il redémarre (StartWhenAvailable).
   Les tâches tournent quand l'utilisateur est connecté à sa session Windows.
 
@@ -20,7 +24,10 @@ param(
     [string]$TaskFolder = '\FlavorTrends\',
     [string]$DailyAt = '03:00',
     [string[]]$PressAt = @('07:00', '11:00', '15:00', '19:00', '23:00'),
-    [string]$FreshnessAt = '08:30'
+    [string]$FreshnessAt = '08:30',
+    [string]$MonthlyAt = '04:30',
+    [string]$IaAt = '12:30',
+    [string[]]$Only = @()          # ex. -Only 'Rédaction IA' : n'installe que ces tâches
 )
 
 $ErrorActionPreference = 'Stop'
@@ -30,8 +37,11 @@ $Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $Tasks = @(
     @{ Name = 'Collecte quotidienne'; Job = 'daily'; Times = @($DailyAt); LimitHours = 4 },
     @{ Name = 'Presse toutes les 4 h'; Job = 'press'; Times = $PressAt; LimitHours = 1 },
-    @{ Name = 'Contrôle de fraîcheur'; Job = 'freshness'; Times = @($FreshnessAt); LimitHours = 1 }
+    @{ Name = 'Contrôle de fraîcheur'; Job = 'freshness'; Times = @($FreshnessAt); LimitHours = 1 },
+    @{ Name = 'Actualisation mensuelle'; Job = 'monthly'; Times = @($MonthlyAt); LimitHours = 6 },
+    @{ Name = 'Rédaction IA'; Job = 'ia'; Times = @($IaAt); LimitHours = 12; AtLogOn = $true }
 )
+if ($Only.Count) { $Tasks = @($Tasks | Where-Object { $Only -contains $_.Name }) }
 
 if ($Uninstall) {
     foreach ($t in $Tasks) {
@@ -57,6 +67,11 @@ foreach ($t in $Tasks) {
     $Arguments = '-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "{0}" -Job {1}' -f $Runner, $t.Job
     $Action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $Arguments -WorkingDirectory $Root
     $Triggers = @(foreach ($time in $t.Times) { New-ScheduledTaskTrigger -Daily -At $time })
+    if ($t.AtLogOn) {               # PC rallumé : reprise automatique peu après l'ouverture de session
+        $Logon = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
+        $Logon.Delay = 'PT10M'
+        $Triggers += $Logon
+    }
     $Settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew `
         -ExecutionTimeLimit (New-TimeSpan -Hours $t.LimitHours) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
         -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 15)   # relance si la tâche est interrompue (veille, coupure)

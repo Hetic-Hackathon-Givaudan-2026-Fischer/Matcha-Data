@@ -4,18 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -12.8,
-  "buzz_score": 71,
+  "buzz_score": 73,
   "trend_score": 54,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Cerise est stable, à maintenir dans le portefeuille.",
-  "evolution_explanation": "La tendance est stable, reflétant une installation du produit dans le marché.",
-  "business_opportunity": "Hypothèse : L'arôme Cerise pourrait potentiellement bénéficier d'une augmentation des ventes si sa présence dans les produits est optimisée.",
-  "recommendation": "Maintenir l'arôme Cerise dans le portefeuille et explorer les opportunités de marketing et de distribution pour maximiser son impact.",
+  "trend_summary": "L'arôme de cerise est stable, avec des recherches stables sur les 3 derniers mois.",
+  "evolution_explanation": "Sur la période observée, l'arôme de cerise n'a pas connu de hausse ni de baisse marquée. Les recherches sur Google ont montré une légère baisse de -13 % sur 3 mois, mais une augmentation par rapport à l'an dernier. Cette irrégularité de la courbe justifie son statut stable.",
+  "business_opportunity": "Hypothèse : l'arôme de cerise pourrait être un bon candidat pour des collaborations avec des marques de boissons énergisantes, en particulier celles qui proposent des produits à base de cerise.",
+  "recommendation": "Givaudan devrait maintenir l'arôme de cerise dans son portefeuille et surveiller attentivement les tendances de consommation dans les boissons énergisantes.",
   "key_drivers": [
-    "Recherches stables sur les 3 derniers mois",
-    "Attention des médias (71/100)",
-    "Buzz score élevé (71/100)"
+    "L'arôme de cerise est présent dans 31 % des boissons, 12 % des confiseries et 10 % des produits laitiers, ce qui montre sa diversité d'utilisation.",
+    "Le buzz score de 73/100 indique que l'arôme de cerise est plus visible que 73 % des autres arômes, ce qui suggère une certaine notoriété.",
+    "Le trend score de 54/100 montre que les recherches sur l'arôme de cerise sont plus dynamiques que 54 % des autres arômes, ce qui peut être un indicateur positif.",
+    "Il y a 166 638 vues YouTube sur les médias récents, ce qui indique un intérêt certain pour l'arôme de cerise."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 14.2,
-  "llm_attempts": 1,
+  "llm_seconds": 218.4,
+  "llm_attempts": 2,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

@@ -1,0 +1,469 @@
+geo,flavor_id,alert_month,avis,p_durable,verdict
+DE,watermelon,2026-07-01,à +3 mois,0.9447244100610697,durable
+ES,orange_blossom,2026-01-01,à +6 mois,0.9412098777628347,durable
+MX,dragon_fruit,2026-07-01,à +3 mois,0.9371676277017916,durable
+IT,apricot,2026-06-01,à +3 mois,0.9338634982101827,durable
+MX,pumpkin_spice,2026-08-01,à l'alerte,0.9310793696110912,durable
+IT,watermelon,2026-06-01,à +3 mois,0.9051039590125733,durable
+JP,praline,2026-02-01,à +6 mois,0.9038604835598262,durable
+BR,cheesecake,2025-12-01,à +6 mois,0.8928684343453857,durable
+AU,passion_fruit,2025-11-01,à +6 mois,0.8896961407987601,durable
+BR,peach,2025-12-01,à +6 mois,0.8894164979589895,durable
+CH,acai,2026-03-01,à +6 mois,0.8870413522590318,durable
+MX,matcha,2026-03-01,à +6 mois,0.8845243793025147,durable
+CH,watermelon,2026-06-01,à +3 mois,0.8820503270909715,durable
+BR,vanilla,2025-12-01,à +6 mois,0.8801194863701122,durable
+IN,mango,2026-05-01,à +3 mois,0.877019503437541,durable
+CA,salt_vinegar,2026-04-01,à +6 mois,0.8762030335905577,durable
+AU,mango,2026-02-01,à +6 mois,0.8749444040575372,durable
+GB,mango,2026-04-01,à +6 mois,0.8744704383453074,durable
+DE,lychee,2026-01-01,à +6 mois,0.8698293319513604,durable
+WORLD,ube,2026-03-01,à +6 mois,0.8692944807208822,durable
+DE,ube,2026-03-01,à +6 mois,0.8632220726757336,durable
+AU,saffron,2026-04-01,à +6 mois,0.8583112100975929,durable
+JP,mango,2025-11-01,à +6 mois,0.85795769915248,durable
+DE,acai,2026-04-01,à +6 mois,0.8555807220911894,durable
+GB,passion_fruit,2026-01-01,à +6 mois,0.855506408030279,durable
+CA,speculoos,2025-11-01,à +6 mois,0.8448295709149382,durable
+GB,cinnamon,2026-10-01,à l'alerte,0.8419381658013108,durable
+CH,blueberry,2026-02-01,à +6 mois,0.8400533891014763,durable
+CA,chai,2025-12-01,à +6 mois,0.8395012475505427,durable
+CH,passion_fruit,2026-01-01,à +6 mois,0.839060843011332,durable
+IN,watermelon,2026-05-01,à +3 mois,0.83864129433027,durable
+DE,vanilla,2025-12-01,à +6 mois,0.8369193719525758,durable
+IN,lychee,2026-05-01,à +3 mois,0.8337737289809247,durable
+US,black_garlic,2025-12-01,à +6 mois,0.8300555690751767,durable
+US,matcha,2026-03-01,à +6 mois,0.8298453165413726,durable
+IT,coconut,2026-03-01,à +6 mois,0.8298402839798519,durable
+JP,sichuan_pepper,2025-12-01,à +6 mois,0.8289756427531286,durable
+CA,acai,2026-02-01,à +6 mois,0.8256055951162079,durable
+WORLD,mango,2026-04-01,à +6 mois,0.825410305820799,durable
+CH,jasmine,2026-04-01,à +6 mois,0.8250476740879678,durable
+IT,peach,2026-07-01,à +3 mois,0.8235443103048271,durable
+US,hot_honey,2026-01-01,à +6 mois,0.8196766875942044,durable
+ES,elderflower,2026-03-01,à +6 mois,0.8196084790456931,durable
+US,kimchi,2026-01-01,à +6 mois,0.8185270973793712,durable
+US,cheesecake,2026-02-01,à +6 mois,0.8152485640906221,durable
+DE,coconut,2026-03-01,à +6 mois,0.8150067955307478,durable
+CH,pumpkin_spice,2025-12-01,à +6 mois,0.8123385167640956,durable
+KR,jasmine,2025-11-01,à +6 mois,0.8093102098949323,durable
+KR,pomegranate,2025-11-01,à +6 mois,0.8060255293912602,durable
+JP,kiwi,2026-05-01,à +3 mois,0.805289812469725,durable
+DE,bergamot,2026-01-01,à +6 mois,0.7957862976781667,durable
+CH,cherry,2026-06-01,à +3 mois,0.7954774779266994,durable
+CA,passion_fruit,2026-01-01,à +6 mois,0.7939868894509838,durable
+AU,kiwi,2026-05-01,à +3 mois,0.7934659785725799,durable
+IT,ube,2025-12-01,à +6 mois,0.7928056491683882,durable
+DE,nori,2026-01-01,à +6 mois,0.7922979486218558,durable
+MX,pumpkin_spice,2025-12-01,à +6 mois,0.7886247122143978,durable
+WORLD,black_sesame,2026-02-01,à +6 mois,0.7865042171194648,durable
+IT,basil,2026-04-01,à +6 mois,0.7744464116592686,durable
+IT,jasmine,2026-03-01,à +6 mois,0.7694388340425258,durable
+MX,coconut,2026-04-01,à +6 mois,0.7682005686368026,durable
+CA,calamansi,2026-03-01,à +6 mois,0.7677948955144436,durable
+CA,sea_buckthorn,2026-02-01,à +6 mois,0.7672848141218319,durable
+CA,lime,2026-03-01,à +6 mois,0.7665834532014728,durable
+DE,thyme,2025-12-01,à +6 mois,0.7637966694001904,durable
+US,passion_fruit,2026-02-01,à +6 mois,0.7635404844759628,durable
+CA,jasmine,2026-02-01,à +6 mois,0.7621106660906918,durable
+IT,blueberry,2026-02-01,à +6 mois,0.7601963878192651,durable
+BR,chai,2026-01-01,à +6 mois,0.7590240514053025,durable
+IT,cucumber,2026-04-01,à +6 mois,0.7569778540919705,durable
+WORLD,hot_honey,2026-02-01,à +6 mois,0.7562076172181272,durable
+GB,banana,2026-03-01,à +6 mois,0.7559340096097106,durable
+WORLD,chai,2026-09-01,à l'alerte,0.7540651280836702,durable
+CA,gochujang,2026-10-01,à l'alerte,0.7540545024132054,durable
+IT,cherry,2026-05-01,à +3 mois,0.7532308353354237,durable
+IT,rosemary,2026-04-01,à +6 mois,0.7508957044353544,durable
+CA,truffle,2026-01-01,à +6 mois,0.7499339152037963,durable
+WORLD,sea_buckthorn,2026-10-01,à l'alerte,0.7497353119262893,durable
+FR,zaatar,2026-02-01,à +6 mois,0.7477186116551781,durable
+AU,gochujang,2026-03-01,à +6 mois,0.7474933284506521,durable
+GB,hot_honey,2026-01-01,à +6 mois,0.7473126764781512,durable
+WORLD,passion_fruit,2026-01-01,à +6 mois,0.7460445061396654,durable
+AU,ube,2026-06-01,à +3 mois,0.7442425079325503,durable
+ES,lavender,2026-03-01,à +6 mois,0.7409269721901897,durable
+CA,black_garlic,2026-08-01,à l'alerte,0.740523591680402,durable
+DE,truffle,2026-02-01,à +6 mois,0.732619007285064,durable
+BR,curry,2025-12-01,à +6 mois,0.7279151614385572,durable
+US,black_sesame,2026-02-01,à +6 mois,0.7278471970712757,durable
+KR,coffee,2025-12-01,à +6 mois,0.7263919849703293,durable
+BR,miso,2026-02-01,à +6 mois,0.7253915192997762,durable
+CA,banana,2026-03-01,à +6 mois,0.7250929876057848,durable
+IT,chai,2026-02-01,à +6 mois,0.724895061399817,durable
+FR,tonka,2026-04-01,à +6 mois,0.7232296455522659,durable
+FR,marshmallow,2025-12-01,à +6 mois,0.723121479521415,durable
+US,lychee,2026-02-01,à +6 mois,0.7210781362181323,durable
+CA,guava,2026-01-01,à +6 mois,0.7210129237333032,durable
+GB,shiso,2026-05-01,à +3 mois,0.7188531889312524,durable
+TH,strawberry,2026-02-01,à +6 mois,0.7183966996211614,durable
+CA,black_sesame,2026-01-01,à +6 mois,0.7172524796565588,durable
+KR,barbecue,2026-01-01,à +6 mois,0.7160666231948927,durable
+MX,peanut_butter,2026-03-01,à +6 mois,0.7157985957083393,durable
+WORLD,guava,2026-02-01,à +6 mois,0.7108549442092483,durable
+IN,miso,2025-12-01,à +6 mois,0.7082884164140081,durable
+US,guava,2026-01-01,à +6 mois,0.7079240963448058,durable
+TH,miso,2026-02-01,à +6 mois,0.7062568310707075,durable
+KR,pear,2025-12-01,à +6 mois,0.7058147175323616,durable
+IT,passion_fruit,2026-02-01,à +6 mois,0.7050826807030153,durable
+CH,gochujang,2026-01-01,à +6 mois,0.7048287304570323,durable
+MX,lychee,2026-05-01,à +3 mois,0.7028600574557942,durable
+KR,mango,2026-03-01,à +6 mois,0.7018783490068389,durable
+GB,black_garlic,2026-10-01,à l'alerte,0.699737850195832,durable
+KR,black_pepper,2025-12-01,à +6 mois,0.698275048652752,durable
+BR,fig,2026-03-01,à +6 mois,0.6940866585176712,durable
+ES,blueberry,2026-01-01,à +6 mois,0.6940373214411626,durable
+IN,strawberry,2025-12-01,à +6 mois,0.6916422849058201,durable
+GB,tonka,2025-11-01,à +6 mois,0.6871187609407376,durable
+MX,saffron,2025-11-01,à +6 mois,0.6855351669013983,durable
+KR,saffron,2025-12-01,à +6 mois,0.6854492207811869,durable
+CH,shiso,2026-07-01,à +3 mois,0.6845579677508477,durable
+GB,honey,2026-02-01,à +6 mois,0.6829669443282242,durable
+ES,cherry,2026-02-01,à +6 mois,0.6822882914583945,durable
+KR,black_sesame,2026-01-01,à +6 mois,0.679167729763214,durable
+IT,pear,2026-02-01,à +6 mois,0.678736882285182,durable
+IN,rose,2025-12-01,à +6 mois,0.6771039385834634,durable
+JP,sichuan_pepper,2026-05-01,à +3 mois,0.6731965449708853,durable
+FR,passion_fruit,2026-02-01,à +6 mois,0.6720091023359956,durable
+FR,blueberry,2026-01-01,à +6 mois,0.6707965893419306,durable
+JP,rosemary,2026-05-01,à +3 mois,0.6697251121161955,durable
+GB,coriander,2026-02-01,à +6 mois,0.6689555355836662,durable
+IN,vanilla,2026-01-01,à +6 mois,0.6688581433243415,durable
+AU,black_sesame,2026-03-01,à +6 mois,0.6679706426413149,durable
+AU,apricot,2026-01-01,à +6 mois,0.6672163746761925,durable
+AU,cinnamon,2026-05-01,à +3 mois,0.6668399267564522,durable
+MX,banana,2025-11-01,à +6 mois,0.664736288857103,durable
+JP,thyme,2025-12-01,à +6 mois,0.664300132726393,durable
+JP,jalapeno,2026-08-01,à l'alerte,0.6639827702298344,durable
+CA,salted_caramel,2026-09-01,à l'alerte,0.6620153059104068,durable
+IN,coffee,2026-01-01,à +6 mois,0.6601467411564823,durable
+ES,basil,2026-04-01,à +6 mois,0.6599642267919148,durable
+KR,blueberry,2026-01-01,à +6 mois,0.657842834732901,durable
+IN,kimchi,2026-01-01,à +6 mois,0.6561414125205546,durable
+IT,fig,2026-06-01,à +3 mois,0.6553813393564898,durable
+IT,dragon_fruit,2026-02-01,à +6 mois,0.6544689004657435,durable
+US,hibiscus,2026-03-01,à +6 mois,0.6517952390067174,durable
+US,jasmine,2026-02-01,à +6 mois,0.650831432089365,durable
+KR,apricot,2026-08-01,à l'alerte,0.6504905675255398,durable
+CH,sumac,2026-02-01,à +6 mois,0.645447841611521,durable
+KR,watermelon,2026-05-01,à +3 mois,0.6433964858650985,durable
+IN,salted_caramel,2025-12-01,à +6 mois,0.6432346253938184,durable
+AU,speculoos,2025-11-01,à +6 mois,0.643225809059907,durable
+BR,nori,2026-03-01,à +6 mois,0.6422696456780971,durable
+MX,salted_caramel,2025-12-01,à +6 mois,0.6412186919152328,durable
+BR,cherry,2026-02-01,à +6 mois,0.6406845129414308,durable
+ES,hibiscus,2026-03-01,à +6 mois,0.63804269626828,durable
+ES,peach,2026-04-01,à +6 mois,0.6374213233356875,durable
+CH,praline,2026-01-01,à +6 mois,0.6372723343822375,durable
+ES,watermelon,2026-04-01,à +6 mois,0.6371345201660324,durable
+US,vanilla,2026-01-01,à +6 mois,0.6336108245106611,durable
+DE,mango,2026-02-01,à +6 mois,0.6327233808298834,durable
+IT,lavender,2026-03-01,à +6 mois,0.6300227033030941,durable
+IN,pomegranate,2026-08-01,à l'alerte,0.6293868480487596,durable
+CA,hibiscus,2026-05-01,à +3 mois,0.625731904340313,durable
+IN,honey,2026-02-01,à +6 mois,0.6248919249372373,durable
+ES,fig,2026-05-01,à +3 mois,0.6241413246906481,durable
+KR,bubble_tea,2025-12-01,à +6 mois,0.6238914129582933,durable
+GB,basil,2026-03-01,à +6 mois,0.6230829989285778,durable
+CH,vanilla,2025-12-01,à +6 mois,0.6192166734930812,durable
+MX,sea_buckthorn,2026-01-01,à +6 mois,0.6189276916645455,durable
+FR,black_pepper,2025-12-01,à +6 mois,0.6122050348562587,durable
+CA,miso,2026-02-01,à +6 mois,0.6104413750665152,durable
+MX,mango,2026-02-01,à +6 mois,0.6069620932698687,durable
+ES,black_sesame,2025-11-01,à +6 mois,0.6061763235427061,durable
+GB,jasmine,2026-02-01,à +6 mois,0.6033163266823842,durable
+JP,passion_fruit,2026-03-01,à +6 mois,0.6023303936060239,durable
+ES,coffee,2026-02-01,à +6 mois,0.5993257089352915,durable
+CH,ube,2026-03-01,à +6 mois,0.5980261524557625,durable
+WORLD,blueberry,2026-09-01,à l'alerte,0.5963275875297785,durable
+DE,fig,2026-04-01,à +6 mois,0.5948526313347345,durable
+IT,banana,2025-11-01,à +6 mois,0.591505470376645,durable
+IN,guava,2026-08-01,à l'alerte,0.5897157995445066,durable
+DE,cherry,2026-01-01,à +6 mois,0.5873973290668288,durable
+ES,lime,2026-04-01,à +6 mois,0.587012415302612,durable
+WORLD,kimchi,2026-02-01,à +6 mois,0.5852245336468408,durable
+KR,sea_buckthorn,2026-01-01,à +6 mois,0.5851641403263311,durable
+JP,peanut_butter,2025-12-01,à +6 mois,0.5834783128505323,durable
+MX,pear,2025-12-01,à +6 mois,0.582412822421118,durable
+US,pistachio,2026-01-01,à +6 mois,0.5821344111199086,durable
+KR,apricot,2026-01-01,à +6 mois,0.5771754178817327,durable
+JP,cranberry,2025-12-01,à +6 mois,0.5758753458751745,durable
+BR,bergamot,2026-04-01,à +6 mois,0.5748328948285901,durable
+MX,cheesecake,2026-02-01,à +6 mois,0.5746138422202796,durable
+JP,chamomile,2025-11-01,à +6 mois,0.5723241979821051,durable
+MX,sichuan_pepper,2025-11-01,à +6 mois,0.5722813226463171,durable
+CA,hot_honey,2026-01-01,à +6 mois,0.5680794171027784,durable
+JP,elderflower,2026-02-01,à +6 mois,0.5649929230752352,durable
+GB,matcha,2026-03-01,à +6 mois,0.5602852505130154,durable
+IT,blackcurrant,2026-04-01,à +6 mois,0.5597639161320445,durable
+CH,cherry,2026-02-01,à +6 mois,0.5591792085658386,durable
+AU,guava,2026-02-01,à +6 mois,0.557394687495756,durable
+MX,honey,2025-12-01,à +6 mois,0.5570923468185601,durable
+ES,acai,2026-04-01,à +6 mois,0.5567803401021743,durable
+JP,violet,2026-03-01,à +6 mois,0.5566010119413184,durable
+ES,sichuan_pepper,2025-12-01,à +6 mois,0.554469119547164,durable
+GB,black_sesame,2026-01-01,à +6 mois,0.5526119753687414,durable
+JP,cherry,2026-02-01,à +6 mois,0.5488683863403975,durable
+IN,truffle,2026-01-01,à +6 mois,0.5486133299595893,durable
+TH,curry,2026-02-01,à +6 mois,0.5483165847671074,durable
+BR,pomegranate,2025-11-01,à +6 mois,0.5478509674500935,durable
+US,lime,2026-04-01,à +6 mois,0.5472056774895315,durable
+KR,peach,2026-04-01,à +6 mois,0.545147896336201,durable
+JP,apricot,2025-12-01,à +6 mois,0.5423379476405218,durable
+GB,vanilla,2025-12-01,à +6 mois,0.5411739474246643,durable
+BR,lemon,2026-06-01,à +3 mois,0.5981016146877729,incertain
+US,pickle,2026-06-01,à +3 mois,0.593421319985239,incertain
+AU,pandan,2026-06-01,à +3 mois,0.5729131903372776,incertain
+BR,miso,2026-06-01,à +3 mois,0.5689549174045107,incertain
+GB,tonka,2026-10-01,à l'alerte,0.5672976485836255,incertain
+IT,matcha,2026-07-01,à +3 mois,0.5638425599792994,incertain
+IN,kiwi,2026-09-01,à l'alerte,0.5626900668485573,incertain
+CA,speculoos,2026-07-01,à +3 mois,0.5554814176750731,incertain
+TH,lavender,2026-09-01,à l'alerte,0.5547188984614573,incertain
+IN,ube,2026-08-01,à l'alerte,0.553998827879781,incertain
+DE,thyme,2026-07-01,à +3 mois,0.5528098060613594,incertain
+ES,tonka,2026-10-01,à l'alerte,0.5460602547156084,incertain
+MX,nori,2026-08-01,à l'alerte,0.542881030395549,incertain
+CA,maple,2026-10-01,à l'alerte,0.540512116947404,incertain
+MX,zaatar,2026-02-01,à +6 mois,0.5394257187246895,incertain
+IT,coriander,2026-03-01,à +6 mois,0.5380162055270099,incertain
+IT,blueberry,2026-07-01,à +3 mois,0.5360485432821702,incertain
+CH,fig,2026-05-01,à +3 mois,0.5356763812398667,incertain
+MX,hibiscus,2026-03-01,à +6 mois,0.5337620179867818,incertain
+KR,cranberry,2025-12-01,à +6 mois,0.5318385685731568,incertain
+IN,cucumber,2026-05-01,à +3 mois,0.5284863903921369,incertain
+AU,black_garlic,2026-06-01,à +3 mois,0.5278448528549669,incertain
+WORLD,saffron,2025-12-01,à +6 mois,0.5230684253446146,incertain
+DE,blueberry,2026-07-01,à +3 mois,0.5223501656678103,incertain
+BR,blueberry,2026-08-01,à l'alerte,0.5199977517786705,incertain
+ES,curry,2026-09-01,à l'alerte,0.5182388443971994,incertain
+IN,rosemary,2026-01-01,à +6 mois,0.51700467679033,incertain
+IN,black_pepper,2025-12-01,à +6 mois,0.5167364590987766,incertain
+FR,blackcurrant,2026-04-01,à +6 mois,0.5163411707132392,incertain
+FR,nori,2026-09-01,à l'alerte,0.5148147194783574,incertain
+ES,miso,2026-10-01,à l'alerte,0.5125253838522718,incertain
+DE,salt_vinegar,2026-09-01,à l'alerte,0.5118540835711407,incertain
+US,black_garlic,2026-08-01,à l'alerte,0.5117429345135647,incertain
+CH,thyme,2025-12-01,à +6 mois,0.5110225660901991,incertain
+GB,sriracha,2026-03-01,à +6 mois,0.5097515240314974,incertain
+WORLD,miso,2026-02-01,à +6 mois,0.506635177309203,incertain
+IN,dulce_de_leche,2026-08-01,à l'alerte,0.5065375721839952,incertain
+KR,rosemary,2025-12-01,à +6 mois,0.5062092989949393,incertain
+IN,black_pepper,2026-09-01,à l'alerte,0.5058033502989605,incertain
+GB,saffron,2026-04-01,à +6 mois,0.5048340966154401,incertain
+DE,salt_vinegar,2026-01-01,à +6 mois,0.5021605731062381,incertain
+KR,lavender,2026-01-01,à +6 mois,0.5010165989459755,incertain
+AU,blueberry,2026-08-01,à l'alerte,0.49854504490673585,incertain
+MX,guava,2026-02-01,à +6 mois,0.4985394127889346,incertain
+IN,pumpkin_spice,2026-09-01,à l'alerte,0.49795843813883817,incertain
+KR,lychee,2026-02-01,à +6 mois,0.4977039310777222,incertain
+US,bergamot,2026-05-01,à +3 mois,0.49521888932630354,incertain
+MX,curry,2026-02-01,à +6 mois,0.4951263612280365,incertain
+TH,passion_fruit,2026-09-01,à l'alerte,0.4937906730759535,incertain
+IN,curry,2026-02-01,à +6 mois,0.4914026213049771,incertain
+TH,bergamot,2026-02-01,à +6 mois,0.48227646304960997,incertain
+FR,peach,2026-03-01,à +6 mois,0.4813111412876487,incertain
+CA,dulce_de_leche,2026-02-01,à +6 mois,0.47987113512019086,incertain
+AU,sriracha,2026-04-01,à +6 mois,0.4793526969798838,incertain
+ES,saffron,2026-05-01,à +3 mois,0.47820758639371774,incertain
+ES,kimchi,2026-09-01,à l'alerte,0.47818503385636346,incertain
+CA,nori,2026-08-01,à l'alerte,0.4770028224213542,incertain
+MX,coffee,2025-12-01,à +6 mois,0.47487337959271153,incertain
+MX,miso,2026-08-01,à l'alerte,0.473058282879202,incertain
+CH,pear,2026-09-01,à l'alerte,0.4716598565512212,incertain
+BR,vanilla,2026-09-01,à l'alerte,0.4703347794701705,incertain
+FR,lemon,2026-02-01,à +6 mois,0.4692932093444911,incertain
+DE,black_sesame,2026-02-01,à +6 mois,0.46773175290974633,incertain
+MX,guava,2026-08-01,à l'alerte,0.4671860688469751,incertain
+KR,lemon,2025-12-01,à +6 mois,0.46640689501755545,incertain
+TH,hazelnut,2025-12-01,à +6 mois,0.4639591612380353,incertain
+WORLD,lime,2026-05-01,à +3 mois,0.46289828386711823,incertain
+MX,zaatar,2026-08-01,à l'alerte,0.46255396137040894,incertain
+KR,green_apple,2026-10-01,à l'alerte,0.460798493320669,incertain
+MX,shiso,2026-02-01,à +6 mois,0.4595723239985755,incertain
+MX,black_sesame,2026-04-01,à +6 mois,0.45762534907593777,incertain
+TH,praline,2026-08-01,à l'alerte,0.4570921960217174,incertain
+BR,black_sesame,2026-08-01,à l'alerte,0.45697180870164156,incertain
+MX,gochujang,2026-03-01,à +6 mois,0.45680306562708917,incertain
+IT,banana,2026-04-01,à +6 mois,0.4566198655058193,incertain
+CH,miso,2025-12-01,à +6 mois,0.4562486416333661,incertain
+BR,coriander,2026-08-01,à l'alerte,0.4540378756228994,incertain
+CH,black_sesame,2026-02-01,à +6 mois,0.45359347199383526,incertain
+IN,shiso,2026-02-01,à +6 mois,0.4511048059287316,incertain
+CA,gochujang,2026-01-01,à +6 mois,0.45021281554521336,incertain
+TH,coconut,2026-09-01,à l'alerte,0.44893728057577537,incertain
+IN,cheesecake,2026-09-01,à l'alerte,0.44677459221846627,incertain
+CA,peach,2026-03-01,à +6 mois,0.44642542153057224,incertain
+US,nori,2026-08-01,à l'alerte,0.4463589781389926,incertain
+MX,lavender,2026-03-01,à +6 mois,0.44496400054780594,incertain
+ES,guava,2026-09-01,à l'alerte,0.4411417504399979,incertain
+DE,miso,2026-02-01,à +6 mois,0.4396946606355004,incertain
+KR,guava,2026-02-01,à +6 mois,0.4389922490885668,incertain
+GB,peach,2026-09-01,à l'alerte,0.43866637111047446,incertain
+TH,honey,2026-09-01,à l'alerte,0.4386528302609232,incertain
+AU,peach,2026-09-01,à l'alerte,0.43730649448504605,incertain
+MX,curry,2026-08-01,à l'alerte,0.43346360091203984,incertain
+IT,pear,2026-09-01,à l'alerte,0.43088530264581537,incertain
+GB,watermelon,2026-09-01,à l'alerte,0.42883999001920203,incertain
+KR,curry,2025-12-01,à +6 mois,0.42708646267422523,incertain
+JP,ube,2026-05-01,à +3 mois,0.4264661804022972,incertain
+KR,strawberry,2025-12-01,à +6 mois,0.42624432565907805,incertain
+MX,kimchi,2026-08-01,à l'alerte,0.4257760545710978,incertain
+CA,vanilla,2025-12-01,à +6 mois,0.42510497916602324,incertain
+ES,blueberry,2026-08-01,à l'alerte,0.4248406640187522,incertain
+DE,lime,2026-05-01,à +3 mois,0.42097667223801716,incertain
+KR,miso,2026-01-01,à +6 mois,0.4202195956287848,incertain
+MX,miso,2026-01-01,à +6 mois,0.41886269963282274,incertain
+GB,nori,2026-08-01,à l'alerte,0.41818081008894453,incertain
+IN,nori,2026-08-01,à l'alerte,0.41669843690903013,incertain
+BR,matcha,2026-07-01,à +3 mois,0.4160216131512472,incertain
+AU,tonka,2026-01-01,à +6 mois,0.4157892612589521,incertain
+ES,tonka,2025-12-01,à +6 mois,0.41505002249661915,incertain
+IT,pickle,2026-06-01,à +3 mois,0.4126861165377699,incertain
+GB,barbecue,2026-07-01,à +3 mois,0.41046062381552595,incertain
+CH,sea_buckthorn,2026-02-01,à +6 mois,0.40397513379950306,incertain
+TH,watermelon,2026-09-01,à l'alerte,0.403454433591239,incertain
+DE,nori,2026-09-01,à l'alerte,0.4027265246701048,incertain
+KR,chai,2025-12-01,à +6 mois,0.4011067046765415,incertain
+KR,cherry,2026-01-01,à +6 mois,0.399165613514061,incertain
+WORLD,salted_caramel,2026-05-01,à +3 mois,0.3932324411306474,incertain
+FR,kimchi,2026-02-01,à +6 mois,0.392761244492964,incertain
+US,miso,2026-02-01,à +6 mois,0.39183809460047625,incertain
+KR,guava,2026-08-01,à l'alerte,0.39180190562562317,incertain
+KR,peanut_butter,2026-01-01,à +6 mois,0.39161721260076604,incertain
+BR,coconut,2026-09-01,à l'alerte,0.39126504312711013,incertain
+GB,cotton_candy,2026-08-01,à l'alerte,0.38979189141229886,incertain
+TH,miso,2026-08-01,à l'alerte,0.38457458007153783,incertain
+US,jalapeno,2026-08-01,à l'alerte,0.382130471135959,incertain
+BR,lime,2026-07-01,à +3 mois,0.38101333961989325,incertain
+IT,nori,2026-07-01,à +3 mois,0.38079225291429375,incertain
+TH,hibiscus,2026-01-01,à +6 mois,0.38035132250519516,incertain
+KR,truffle,2025-11-01,à +6 mois,0.3794517057881194,incertain
+ES,miso,2026-02-01,à +6 mois,0.3793386233241914,incertain
+TH,kimchi,2026-08-01,à l'alerte,0.37927193010389615,incertain
+MX,vanilla,2025-12-01,à +6 mois,0.3772095351531933,incertain
+ES,kimchi,2026-02-01,à +6 mois,0.3756254516005571,incertain
+KR,lychee,2026-06-01,à +3 mois,0.3746322600802905,incertain
+TH,matcha,2026-01-01,à +6 mois,0.3735817803325942,incertain
+KR,jasmine,2026-09-01,à l'alerte,0.37300939423567925,incertain
+KR,honey,2025-12-01,à +6 mois,0.3721241855206513,incertain
+US,dulce_de_leche,2026-03-01,à +6 mois,0.37118600666741014,incertain
+DE,peanut_butter,2026-03-01,à +6 mois,0.36867004822285177,incertain
+IN,tamarind,2026-04-01,à +6 mois,0.3673039428822683,incertain
+MX,sea_buckthorn,2026-07-01,à +3 mois,0.36576808545511447,incertain
+KR,chai,2026-08-01,à l'alerte,0.3654271063217789,incertain
+KR,passion_fruit,2026-02-01,à +6 mois,0.3650277227884129,incertain
+ES,apricot,2026-03-01,à +6 mois,0.36338706501353885,incertain
+BR,bubble_tea,2026-01-01,à +6 mois,0.36202932401305504,incertain
+IN,salted_caramel,2026-08-01,à l'alerte,0.3613090991210414,incertain
+KR,chocolate,2025-12-01,à +6 mois,0.35857396569346145,incertain
+TH,lavender,2026-02-01,à +6 mois,0.35682690306141307,incertain
+KR,miso,2026-09-01,à l'alerte,0.35580942671878757,incertain
+KR,pineapple,2026-01-01,à +6 mois,0.3547354426855538,incertain
+JP,blood_orange,2026-01-01,à +6 mois,0.3536273372752687,incertain
+DE,cheesecake,2026-02-01,à +6 mois,0.35092282822679377,incertain
+JP,coconut,2026-01-01,à +6 mois,0.35081491272416765,incertain
+IT,mango,2026-04-01,à +6 mois,0.34818123609009555,incertain
+DE,jasmine,2026-01-01,à +6 mois,0.3445707935130031,incertain
+ES,melon,2026-04-01,à +6 mois,0.3431635158445329,incertain
+KR,black_sesame,2026-08-01,à l'alerte,0.34301617721578775,incertain
+CH,thyme,2026-08-01,à l'alerte,0.34134281763098334,incertain
+IN,kimchi,2026-08-01,à l'alerte,0.3413190991235252,incertain
+IN,miso,2026-08-01,à l'alerte,0.34078025180291815,incertain
+IN,curry,2026-08-01,à l'alerte,0.33935687465394315,incertain
+IN,cheesecake,2026-01-01,à +6 mois,0.33930915794113525,incertain
+FR,black_garlic,2025-12-01,à +6 mois,0.33910065897829633,incertain
+KR,cheesecake,2025-12-01,à +6 mois,0.33808929917945113,incertain
+CA,ube,2026-03-01,à +6 mois,0.337095627762666,incertain
+IT,thyme,2026-02-01,à +6 mois,0.33367383373392706,incertain
+FR,cheesecake,2026-02-01,à +6 mois,0.33307773595779133,incertain
+KR,praline,2025-11-01,à +6 mois,0.3328551530867295,incertain
+US,apricot,2026-01-01,à +6 mois,0.33279424968861165,incertain
+ES,vanilla,2025-12-01,à +6 mois,0.3326641597321753,incertain
+IN,coffee,2026-09-01,à l'alerte,0.33246300476979185,incertain
+JP,ube,2026-10-01,à l'alerte,0.3291680933926956,incertain
+KR,vanilla,2025-12-01,à +6 mois,0.3288831030864,incertain
+IN,cherry,2026-02-01,à +6 mois,0.32585759105732615,incertain
+AU,speculoos,2026-06-01,à +3 mois,0.32535326487773925,incertain
+CH,strawberry,2026-02-01,à +6 mois,0.3248627184505492,incertain
+US,curry,2026-01-01,à +6 mois,0.32449085819929396,incertain
+IN,coriander,2026-10-01,à l'alerte,0.30716034338366627,incertain
+TH,guava,2026-08-01,à l'alerte,0.28480837483544114,incertain
+KR,curry,2026-08-01,à l'alerte,0.28212950217883964,incertain
+MX,salted_caramel,2026-08-01,à l'alerte,0.2620532542399261,incertain
+IN,rosemary,2026-08-01,à l'alerte,0.25830562074257546,incertain
+KR,cheesecake,2026-09-01,à l'alerte,0.23931258655039664,incertain
+CH,coconut,2026-10-01,à l'alerte,0.23920036862282412,incertain
+TH,basil,2026-09-01,à l'alerte,0.23856062128008115,incertain
+TH,curry,2026-08-01,à l'alerte,0.23673097279506466,incertain
+ES,black_pepper,2026-09-01,à l'alerte,0.21723773536284435,incertain
+ES,peanut_butter,2026-04-01,à +6 mois,0.3196083194817633,buzz
+BR,salted_caramel,2025-12-01,à +6 mois,0.31615695124153503,buzz
+BR,sumac,2026-02-01,à +6 mois,0.31602949520497864,buzz
+DE,bubble_tea,2026-02-01,à +6 mois,0.315081580572828,buzz
+CH,coffee,2026-01-01,à +6 mois,0.3111755053226078,buzz
+US,ube,2026-03-01,à +6 mois,0.30946187538598974,buzz
+CH,bubble_tea,2026-03-01,à +6 mois,0.308875388542884,buzz
+JP,pistachio,2026-03-01,à +6 mois,0.30856606517565704,buzz
+ES,sumac,2026-03-01,à +6 mois,0.30544210007363404,buzz
+MX,sichuan_pepper,2026-04-01,à +6 mois,0.2969407930681927,buzz
+CA,curry,2026-01-01,à +6 mois,0.29342523503969953,buzz
+WORLD,curry,2026-02-01,à +6 mois,0.2933131002071033,buzz
+BR,barbecue,2026-07-01,à +3 mois,0.2929098057916833,buzz
+FR,sriracha,2026-03-01,à +6 mois,0.2927301540790444,buzz
+ES,gochujang,2026-01-01,à +6 mois,0.2918325620431833,buzz
+US,salted_caramel,2026-05-01,à +3 mois,0.28472833963912586,buzz
+IT,marshmallow,2025-11-01,à +6 mois,0.28283198034671636,buzz
+DE,banana,2026-02-01,à +6 mois,0.2744151348490952,buzz
+IN,dulce_de_leche,2026-02-01,à +6 mois,0.27237322480619064,buzz
+WORLD,dulce_de_leche,2026-02-01,à +6 mois,0.2690133707747248,buzz
+KR,melon,2026-02-01,à +6 mois,0.2651875575123059,buzz
+DE,curry,2026-02-01,à +6 mois,0.26342095524872866,buzz
+ES,guava,2026-02-01,à +6 mois,0.2628713909958714,buzz
+DE,strawberry,2026-04-01,à +6 mois,0.2601728731599962,buzz
+CA,zaatar,2026-04-01,à +6 mois,0.25735262492178307,buzz
+JP,pickle,2026-04-01,à +6 mois,0.2496526609545335,buzz
+BR,sriracha,2026-07-01,à +3 mois,0.24756140479769834,buzz
+TH,praline,2025-11-01,à +6 mois,0.24246802639890247,buzz
+ES,pistachio,2025-12-01,à +6 mois,0.240735636703914,buzz
+BR,nori,2026-07-01,à +3 mois,0.23961796623220583,buzz
+CH,banana,2026-03-01,à +6 mois,0.23647047966153564,buzz
+ES,strawberry,2025-12-01,à +6 mois,0.23319524223881832,buzz
+KR,lime,2026-02-01,à +6 mois,0.23041307834787306,buzz
+GB,miso,2026-02-01,à +6 mois,0.2291060799463157,buzz
+KR,hot_honey,2026-02-01,à +6 mois,0.22515286783479518,buzz
+MX,chamomile,2026-02-01,à +6 mois,0.2243195850170812,buzz
+CH,chamomile,2026-05-01,à +3 mois,0.22301054523261643,buzz
+IT,pickle,2026-01-01,à +6 mois,0.22246183288530488,buzz
+KR,fig,2026-04-01,à +6 mois,0.22067905239225524,buzz
+GB,curry,2026-02-01,à +6 mois,0.21636597772338628,buzz
+DE,salted_caramel,2026-05-01,à +3 mois,0.2162494413451631,buzz
+TH,tamarind,2026-01-01,à +6 mois,0.20367354731483434,buzz
+GB,guava,2026-02-01,à +6 mois,0.2016859254198805,buzz
+IN,lavender,2026-02-01,à +6 mois,0.19967423339452572,buzz
+IT,guava,2026-02-01,à +6 mois,0.1996207216222958,buzz
+CA,sumac,2026-02-01,à +6 mois,0.19914653426516837,buzz
+BR,hibiscus,2026-03-01,à +6 mois,0.19650802337338585,buzz
+MX,black_pepper,2026-03-01,à +6 mois,0.1891598090795284,buzz
+KR,rose,2026-02-01,à +6 mois,0.1852901414582732,buzz
+DE,sichuan_pepper,2025-12-01,à +6 mois,0.18200944338393618,buzz
+CA,pistachio,2026-01-01,à +6 mois,0.18185766291111027,buzz
+KR,marshmallow,2026-01-01,à +6 mois,0.17519290079184746,buzz
+KR,pistachio,2025-12-01,à +6 mois,0.17209561060887993,buzz
+FR,dulce_de_leche,2026-02-01,à +6 mois,0.16890027868482654,buzz
+CH,guava,2026-02-01,à +6 mois,0.16630065341271477,buzz
+US,sumac,2026-01-01,à +6 mois,0.16416812684410514,buzz
+ES,curry,2026-02-01,à +6 mois,0.16076569618352507,buzz
+FR,curry,2026-02-01,à +6 mois,0.1584825043773057,buzz
+FR,jalapeno,2025-12-01,à +6 mois,0.15453869154574607,buzz
+GB,speculoos,2026-05-01,à +3 mois,0.1417397839125149,buzz
+FR,guava,2026-02-01,à +6 mois,0.1404918300572602,buzz
+DE,guava,2026-02-01,à +6 mois,0.13875034836180572,buzz
+GB,kimchi,2026-02-01,à +6 mois,0.13693501020467666,buzz
+IN,pumpkin_spice,2026-02-01,à +6 mois,0.13502765402506967,buzz
+DE,matcha,2026-04-01,à +6 mois,0.123906835980293,buzz
+IT,curry,2026-02-01,à +6 mois,0.11947170038366894,buzz
+BR,chili,2025-12-01,à +6 mois,0.09751173827524423,buzz
+AU,tonka,2026-06-01,à +3 mois,0.09008304121342067,buzz
+GB,dulce_de_leche,2026-02-01,à +6 mois,0.08886240451145666,buzz
+AU,sumac,2026-01-01,à +6 mois,0.0793303742326315,buzz

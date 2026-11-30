@@ -1,0 +1,28 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "chai",
+ "aroma_name": "Chaï",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.109384,
+  "central": -0.020358,
+  "bas": -0.13096
+ },
+ "textes": {
+  "haut": "Le chaï progresserait de +11 % sur un an ; ce scénario suppose une reprise significative des recherches après une période de flottement. L'intérêt pour le chaï progresseraient dans les trois prochains mois, reflétant une croissance durable.",
+  "central": "Le chaï reculerait de -2 % sur un an ; ce scénario suppose une stabilisation des recherches après une augmentation temporaire. L'intérêt pour le chaï progresseraient dans les trois prochains mois, reflétant une tendance à la hausse.",
+  "bas": "Le chaï reculerait de -13 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour le chaï reculerait dans les trois prochains mois, reflétant une tendance baissière.",
+  "a_surveiller": "Les recherches pour le chaï progresseraient dans les trois prochains mois, ce qui pencherait vers le scénario central. Le verdict de durabilité durable confirme la viabilité à long terme de l'arôme, favorisant une croissance positive."
+ },
+ "signaux": [
+  "verdict durable"
+ ],
+ "facts": "Arôme : Chaï (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -2 %, scénario haut +11 %, scénario bas -13 % (fourchette à 80 %).\nDans 3 mois : +8 % ; direction non tranchée, confiance incertaine.\nHausse en cours depuis 2026-09 : verdict de durabilité « durable » (probabilité durable 75 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 49.2,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -4,17 +4,19 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -30.7,
-  "buzz_score": 66,
+  "buzz_score": 45,
   "trend_score": 5,
   "perennity_score_v2": null,
   "confidence_level": "medium",
-  "trend_summary": "Bubble tea (the) : en baisse -31% sur 3 mois, -24% par rapport à l'an dernier",
-  "evolution_explanation": "Cette baisse s'explique par la réduction des recherches sur les 3 derniers mois, reflétant une diminution de l'intérêt pour le produit.",
-  "business_opportunity": "Hypothèse : L'arôme Bubble tea pourrait bénéficier d'une reprise de l'intérêt si une nouvelle marque ou produit est lancée.",
-  "recommendation": "Hypothèse : Lancer un nouveau produit ou une nouvelle marque de Bubble tea pourrait renforcer l'intérêt pour le produit.",
+  "trend_summary": "Bubble tea est en baisse, avec une réduction des recherches de -31 % sur les trois derniers mois.",
+  "evolution_explanation": "Cette baisse est justifiée par une diminution des recherches de -31 %, ce qui suggère une perte d'intérêt. La courbe des recherches est également irrégulière, avec une moyenne qui ne permet pas de tirer de conclusions définitives.",
+  "business_opportunity": "Hypothèse : Il pourrait y avoir une opportunité de marché si Givaudan identifie des régions ou des segments où l'intérêt pour Bubble tea commence à reprendre.",
+  "recommendation": "Givaudan ne devrait pas lancer de nouveau projet dans l'arôme Bubble tea sans un signal clair de reprise des recherches.",
   "key_drivers": [
-    "Recherches Google : -31% sur 3 mois, -24% par rapport à l'an dernier",
-    "Probabilité que la hausse dure encore dans 1 an : non applicable (l'arôme n'est pas en vraie hausse)"
+    "Les recherches Google mondiales ont diminué de -31 % sur les trois derniers mois.",
+    "Le trend score est de 5/100, ce qui signifie que les recherches pour Bubble tea sont plus dynamiques que seulement 5 % des autres arômes.",
+    "Le marché est encore étroit, avec seulement 19 produits en rayon, 13 marques et 11 pays.",
+    "Les vues Wikipédia baissent globalement de -24 % en un an, ce qui indique une tendance à la baisse."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -48,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 17.2,
+  "llm_seconds": 83.9,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

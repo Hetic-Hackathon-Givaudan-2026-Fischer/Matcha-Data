@@ -1,0 +1,28 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "passion_fruit",
+ "aroma_name": "Fruit de la passion",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.238615,
+  "central": 0.019811,
+  "bas": -0.190344
+ },
+ "textes": {
+  "haut": "Les recherches pour l'arôme de fruit de la passion progresseraient de +24 % sur un an ; ce scénario suppose une forte reprise après une période de flottement. L'intérêt progresseraient dans 3 mois, marquant un changement de direction. Le verdict de durabilité durable soutient cette perspective.",
+  "central": "Les recherches pour l'arôme de fruit de la passion progresseraient de +2 % sur un an ; ce scénario suppose une tendance stable. L'intérêt reculerait dans 3 mois, reflétant une confiance incertaine. Le verdict de durabilité durable reste positif.",
+  "bas": "Les recherches pour l'arôme de fruit de la passion reculerait de -19 % sur un an ; ce scénario suppose une poursuite de la tendance baissière. L'intérêt reculerait dans 3 mois, marquant une perte de confiance. Le verdict de durabilité durable ne change pas cette perspective.",
+  "a_surveiller": "Les recherches pour l'arôme de fruit de la passion progresseraient dans 3 mois, marquant une reprise après un flottement. Ce scénario pencherait vers le haut, soutenu par le verdict de durabilité durable."
+ },
+ "signaux": [
+  "verdict durable"
+ ],
+ "facts": "Arôme : Fruit de la passion (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +24 %, scénario bas -19 % (fourchette à 80 %).\nDans 3 mois : -1 % ; direction non tranchée, confiance incertaine.\nHausse en cours depuis 2026-01 : verdict de durabilité « durable » (probabilité durable 75 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 61.6,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "melon",
+ "aroma_name": "Melon",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.830997,
+  "central": 0.061802,
+  "bas": -0.330129
+ },
+ "textes": {
+  "haut": "Le melon progresserait de +83 % sur un an ; ce scénario suppose une forte reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "central": "Le melon progresserait de +6 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "bas": "Le melon reculerait de -33 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait."
+ },
+ "signaux": [],
+ "facts": "Arôme : Melon (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +6 %, scénario haut +83 %, scénario bas -33 % (fourchette à 80 %).\nDans 3 mois : -22 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 72.9,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

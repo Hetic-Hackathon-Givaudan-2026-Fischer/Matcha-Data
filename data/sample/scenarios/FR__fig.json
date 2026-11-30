@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "fig",
+ "aroma_name": "Figue",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.218653,
+  "central": 0.038269,
+  "bas": -0.143824
+ },
+ "textes": {
+  "haut": "La figue progresserait de +22 % sur un an ; ce scénario suppose une reprise significative des recherches. L'intérêt pour la figue aurait progressé fortement ces derniers mois, reflétant une possible remontée des tendances. L'arôme figue serait à surveiller de près, car les signaux actuels penchent vers ce scénario.",
+  "central": "La figue progresserait de +4 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches pour l'arôme figue auraient progressé modestement ces derniers mois, reflétant une tendance à la hausse mais sans accélération. L'arôme figue serait à surveiller de près, car les signaux actuels penchent vers ce scénario.",
+  "bas": "La figue reculerait de -14 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. Les recherches pour l'arôme figue auraient continué à reculer ces derniers mois, reflétant une tendance baissière persistante. L'arôme figue serait à surveiller de près, car les signaux actuels penchent vers ce scénario.",
+  "a_surveiller": "Les recherches pour l'arôme figue progresseraient de -7 % dans 3 mois ; ce signal incertain penche vers le scénario bas. La figue serait à surveiller de près, car les recherches pour l'arôme figue auraient progressé faiblement ces derniers mois, reflétant une possible remontée des tendances."
+ },
+ "signaux": [],
+ "facts": "Arôme : Figue (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +4 %, scénario haut +22 %, scénario bas -14 % (fourchette à 80 %).\nDans 3 mois : -7 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 78.7,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

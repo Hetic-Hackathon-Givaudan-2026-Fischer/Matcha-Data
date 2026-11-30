@@ -1,0 +1,28 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "ube",
+ "aroma_name": "Ube",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.708376,
+  "central": 0.045446,
+  "bas": -0.397827
+ },
+ "textes": {
+  "haut": "L'ube progresserait de +71 % sur un an ; ce scénario suppose une tendance continue de l'intérêt. L'augmentation de recherches s'inscrit dans une tendance positive et confiante.",
+  "central": "L'ube progresserait de +5 % sur un an ; ce scénario suppose une progression modérée de l'intérêt. Les recherches continueront à augmenter, mais à un rythme plus lent que dans le scénario haut.",
+  "bas": "L'ube reculerait de -40 % sur un an ; ce scénario suppose un intérêt qui retombe. Les recherches diminuent après une augmentation initiale.",
+  "a_surveiller": "Les signaux actuels indiquent que les recherches pour l'ube progresseraient fortement dans les 3 mois à venir, ce qui pencherait vers le scénario haut. Le verdict de durabilité positif soutient cette tendance."
+ },
+ "signaux": [
+  "verdict durable"
+ ],
+ "facts": "Arôme : Ube (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +5 %, scénario haut +71 %, scénario bas -40 % (fourchette à 80 %).\nDans 3 mois : +66 % ; direction hausse, confiance très sûre.\nHausse en cours depuis 2026-03 : verdict de durabilité « durable » (probabilité durable 87 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 43.9,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

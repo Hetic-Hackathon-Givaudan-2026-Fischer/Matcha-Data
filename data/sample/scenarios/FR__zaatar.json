@@ -1,0 +1,28 @@
+{
+ "geo": "FR",
+ "flavor_id": "zaatar",
+ "aroma_name": "Zaatar",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.525119,
+  "central": 0.023382,
+  "bas": -0.266943
+ },
+ "textes": {
+  "haut": "Le zaatar progresserait de +53 % sur un an ; ce scénario suppose une forte reprise des recherches après une baisse initiale.",
+  "central": "Le zaatar progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse temporaire.",
+  "bas": "Le zaatar reculerait de -27 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches observée dans les trois premiers mois.",
+  "a_surveiller": "Les recherches pour le zaatar progresseraient dans les trois prochains mois, indiquant une possible reprise après une baisse initiale. Cette tendance pencherait vers le scénario central."
+ },
+ "signaux": [
+  "verdict durable"
+ ],
+ "facts": "Arôme : Zaatar (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +53 %, scénario bas -27 % (fourchette à 80 %).\nDans 3 mois : -7 % ; direction non tranchée, confiance incertaine.\nHausse en cours depuis 2026-02 : verdict de durabilité « durable » (probabilité durable 75 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 34.5,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

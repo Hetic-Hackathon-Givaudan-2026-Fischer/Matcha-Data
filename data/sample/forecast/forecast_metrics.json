@@ -1,0 +1,395 @@
+{
+  "confiance_direction": {
+    "3 mois": [
+      {
+        "niveau": "très sûre",
+        "marge": 0.15,
+        "justesse_test_2019_2025": 0.983
+      },
+      {
+        "niveau": "sûre",
+        "marge": 0.0,
+        "justesse_test_2019_2025": 0.948
+      }
+    ],
+    "6 mois": [
+      {
+        "niveau": "sûre",
+        "marge": 0.0,
+        "justesse_test_2019_2025": 0.866
+      }
+    ]
+  },
+  "methode_choisie": "combinaison pondérée",
+  "poids_par_horizon": {
+    "3 mois": {
+      "lissage exponentiel": 0.1,
+      "theta": 0.3,
+      "chronos": 0.5,
+      "comme l'an dernier": 0.1
+    },
+    "6 mois": {
+      "lissage exponentiel": 0.1,
+      "theta": 0.2,
+      "chronos": 0.5,
+      "comme l'an dernier": 0.2
+    },
+    "12 mois": {
+      "lissage exponentiel": 0.0,
+      "theta": 0.3,
+      "chronos": 0.3,
+      "comme l'an dernier": 0.4
+    }
+  },
+  "combinaison_ponderee_test": {
+    "3 mois": {
+      "MASE": 0.878,
+      "MASE_comme_l_an_dernier": 1.426,
+      "gain": 0.384
+    },
+    "6 mois": {
+      "MASE": 1.283,
+      "MASE_comme_l_an_dernier": 1.571,
+      "gain": 0.183
+    },
+    "12 mois": {
+      "MASE": 1.525,
+      "MASE_comme_l_an_dernier": 1.6,
+      "gain": 0.047
+    }
+  },
+  "sens_annee_sur_annee_test": {
+    "3 mois": 0.893,
+    "6 mois": 0.789,
+    "12 mois": 0.677
+  },
+  "classement_interne_MASE": {
+    "combinaison": 1.3845,
+    "chronos": 1.418,
+    "theta": 1.4892,
+    "lissage exponentiel": 1.5333,
+    "comme l'an dernier": 1.71,
+    "moyenne 12 mois": 2.1529,
+    "dernier mois": 2.4271
+  },
+  "elargissement_zone": 1.05,
+  "test_2019_2025": [
+    {
+      "methode": "chronos",
+      "fenetre": "12 mois",
+      "cas": 14557,
+      "MASE": 1.6296,
+      "MASE_mediane": 0.9859,
+      "sens_juste": 0.8059,
+      "mouvements_10pct": 10304,
+      "couverture_80": 0.8032
+    },
+    {
+      "methode": "chronos",
+      "fenetre": "3 mois",
+      "cas": 14557,
+      "MASE": 0.9036,
+      "MASE_mediane": 0.5669,
+      "sens_juste": 0.8614,
+      "mouvements_10pct": 7461,
+      "couverture_80": 0.8419
+    },
+    {
+      "methode": "chronos",
+      "fenetre": "6 mois",
+      "cas": 14557,
+      "MASE": 1.3481,
+      "MASE_mediane": 0.8255,
+      "sens_juste": 0.8122,
+      "mouvements_10pct": 9646,
+      "couverture_80": 0.7959
+    },
+    {
+      "methode": "combinaison",
+      "fenetre": "12 mois",
+      "cas": 14557,
+      "MASE": 1.5223,
+      "MASE_mediane": 0.9114,
+      "sens_juste": 0.8391,
+      "mouvements_10pct": 10304,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "combinaison",
+      "fenetre": "3 mois",
+      "cas": 14557,
+      "MASE": 0.915,
+      "MASE_mediane": 0.5779,
+      "sens_juste": 0.8519,
+      "mouvements_10pct": 7461,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "combinaison",
+      "fenetre": "6 mois",
+      "cas": 14557,
+      "MASE": 1.3388,
+      "MASE_mediane": 0.8437,
+      "sens_juste": 0.8222,
+      "mouvements_10pct": 9646,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "comme l'an dernier",
+      "fenetre": "12 mois",
+      "cas": 14557,
+      "MASE": 1.5998,
+      "MASE_mediane": 0.9561,
+      "sens_juste": 0.8159,
+      "mouvements_10pct": 10304,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "comme l'an dernier",
+      "fenetre": "3 mois",
+      "cas": 14557,
+      "MASE": 1.4247,
+      "MASE_mediane": 0.879,
+      "sens_juste": 0.599,
+      "mouvements_10pct": 7461,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "comme l'an dernier",
+      "fenetre": "6 mois",
+      "cas": 14557,
+      "MASE": 1.5699,
+      "MASE_mediane": 0.9363,
+      "sens_juste": 0.7237,
+      "mouvements_10pct": 9646,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "dernier mois",
+      "fenetre": "12 mois",
+      "cas": 14557,
+      "MASE": 1.9006,
+      "MASE_mediane": 1.1079,
+      "sens_juste": 0.7733,
+      "mouvements_10pct": 10304,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "dernier mois",
+      "fenetre": "3 mois",
+      "cas": 14557,
+      "MASE": 1.7618,
+      "MASE_mediane": 0.9592,
+      "sens_juste": 0.7354,
+      "mouvements_10pct": 7461,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "dernier mois",
+      "fenetre": "6 mois",
+      "cas": 14557,
+      "MASE": 3.0742,
+      "MASE_mediane": 1.7737,
+      "sens_juste": 0.4158,
+      "mouvements_10pct": 9646,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "lissage exponentiel",
+      "fenetre": "12 mois",
+      "cas": 14557,
+      "MASE": 1.6106,
+      "MASE_mediane": 0.9617,
+      "sens_juste": 0.8263,
+      "mouvements_10pct": 10304,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "lissage exponentiel",
+      "fenetre": "3 mois",
+      "cas": 14557,
+      "MASE": 0.9695,
+      "MASE_mediane": 0.6256,
+      "sens_juste": 0.8256,
+      "mouvements_10pct": 7461,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "lissage exponentiel",
+      "fenetre": "6 mois",
+      "cas": 14557,
+      "MASE": 1.3974,
+      "MASE_mediane": 0.876,
+      "sens_juste": 0.8108,
+      "mouvements_10pct": 9646,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "moyenne 12 mois",
+      "fenetre": "12 mois",
+      "cas": 14557,
+      "MASE": 2.3988,
+      "MASE_mediane": 1.5304,
+      "sens_juste": 0.3746,
+      "mouvements_10pct": 10304,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "moyenne 12 mois",
+      "fenetre": "3 mois",
+      "cas": 14557,
+      "MASE": 1.3917,
+      "MASE_mediane": 0.8477,
+      "sens_juste": 0.4814,
+      "mouvements_10pct": 7461,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "moyenne 12 mois",
+      "fenetre": "6 mois",
+      "cas": 14557,
+      "MASE": 2.0861,
+      "MASE_mediane": 1.3012,
+      "sens_juste": 0.4134,
+      "mouvements_10pct": 9646,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "theta",
+      "fenetre": "12 mois",
+      "cas": 14557,
+      "MASE": 1.5491,
+      "MASE_mediane": 0.9332,
+      "sens_juste": 0.8388,
+      "mouvements_10pct": 10304,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "theta",
+      "fenetre": "3 mois",
+      "cas": 14557,
+      "MASE": 1.0324,
+      "MASE_mediane": 0.6406,
+      "sens_juste": 0.8414,
+      "mouvements_10pct": 7461,
+      "couverture_80": NaN
+    },
+    {
+      "methode": "theta",
+      "fenetre": "6 mois",
+      "cas": 14557,
+      "MASE": 1.5851,
+      "MASE_mediane": 0.9573,
+      "sens_juste": 0.8117,
+      "mouvements_10pct": 9646,
+      "couverture_80": NaN
+    }
+  ],
+  "couverture_zone_80_test": {
+    "3 mois": 0.822,
+    "6 mois": 0.817,
+    "12 mois": 0.817
+  },
+  "zone_ajustee": {
+    "bornes_classes": [
+      -0.2,
+      0.0,
+      0.2,
+      0.5
+    ],
+    "facteurs": {
+      "3 mois": {
+        "0": 1.3,
+        "1": 0.95,
+        "2": 0.9,
+        "3": 0.95,
+        "4": 0.95
+      },
+      "6 mois": {
+        "0": 1.65,
+        "1": 1.15,
+        "2": 0.95,
+        "3": 0.9,
+        "4": 1.05
+      },
+      "12 mois": {
+        "0": 2.95,
+        "1": 0.95,
+        "2": 1.0,
+        "3": 1.25,
+        "4": 1.05
+      }
+    },
+    "avant": {
+      "3 mois": {
+        "couverture": 0.855,
+        "largeur_mediane": 0.355,
+        "par_classe": {
+          "0": 0.677,
+          "1": 0.862,
+          "2": 0.87,
+          "3": 0.866,
+          "4": 0.867
+        }
+      },
+      "6 mois": {
+        "couverture": 0.817,
+        "largeur_mediane": 0.449,
+        "par_classe": {
+          "0": 0.619,
+          "1": 0.798,
+          "2": 0.84,
+          "3": 0.857,
+          "4": 0.858
+        }
+      },
+      "12 mois": {
+        "couverture": 0.831,
+        "largeur_mediane": 0.548,
+        "par_classe": {
+          "0": 0.369,
+          "1": 0.807,
+          "2": 0.844,
+          "3": 0.854,
+          "4": 0.853
+        }
+      }
+    },
+    "apres": {
+      "3 mois": {
+        "couverture": 0.822,
+        "largeur_mediane": 0.318,
+        "par_classe": {
+          "0": 0.735,
+          "1": 0.835,
+          "2": 0.823,
+          "3": 0.831,
+          "4": 0.835
+        }
+      },
+      "6 mois": {
+        "couverture": 0.817,
+        "largeur_mediane": 0.442,
+        "par_classe": {
+          "0": 0.758,
+          "1": 0.83,
+          "2": 0.813,
+          "3": 0.809,
+          "4": 0.858
+        }
+      },
+      "12 mois": {
+        "couverture": 0.817,
+        "largeur_mediane": 0.515,
+        "par_classe": {
+          "0": 0.784,
+          "1": 0.776,
+          "2": 0.83,
+          "3": 0.893,
+          "4": 0.853
+        }
+      }
+    }
+  },
+  "regle": "méthode et zone choisies sur 2012-2018, test unique sur 2019-2025"
+}

@@ -1,0 +1,28 @@
+{
+ "geo": "FR",
+ "flavor_id": "black_garlic",
+ "aroma_name": "Ail noir",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.244241,
+  "central": -0.001211,
+  "bas": -0.208565
+ },
+ "textes": {
+  "haut": "L'ail noir progresserait de +24 % sur un an ; ce scénario suppose une reprise des recherches après une période de faiblesse.",
+  "central": "L'ail noir maintiendrait son intérêt sans variation notable sur un an ; ce scénario suppose un maintien des recherches à +0 %.",
+  "bas": "L'ail noir reculerait de -21 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+  "a_surveiller": "Les recherches pour l'ail noir progresseraient dans 3 mois, indiquant une possible reprise de l'intérêt ; cette tendance pencherait vers le scénario haut. Le verdict de durabilité incertain persiste, suggérant une incertitude sur la pérennité de cette reprise."
+ },
+ "signaux": [
+  "verdict incertain"
+ ],
+ "facts": "Arôme : Ail noir (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +0 %, scénario haut +24 %, scénario bas -21 % (fourchette à 80 %).\nDans 3 mois : -16 % ; direction non tranchée, confiance incertaine.\nHausse en cours depuis 2025-12 : verdict de durabilité « incertain » (probabilité durable 34 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 88.8,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "chamomile",
+ "aroma_name": "Camomille",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.239903,
+  "central": -0.018204,
+  "bas": -0.253549
+ },
+ "textes": {
+  "haut": "Le camomille progresserait de +24 % sur un an ; ce scénario suppose une reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "central": "Le camomille reculerait de -2 % sur un an ; ce scénario suppose un intérêt qui resterait stable. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "bas": "Le camomille reculerait de -25 % sur un an ; ce scénario suppose un intérêt qui continuerait de reculer. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois, penchent vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Camomille (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -2 %, scénario haut +24 %, scénario bas -25 % (fourchette à 80 %).\nDans 3 mois : -7 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 83.9,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

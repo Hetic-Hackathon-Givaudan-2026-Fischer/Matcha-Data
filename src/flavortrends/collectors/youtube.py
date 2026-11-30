@@ -26,6 +26,7 @@ CONTEXT = {"fr": "saveur", "en": "flavor"}  # mot ajouté à la requête pour re
 class YouTube(Collector):
     source_id = "youtube"
     min_interval = 0.2
+    MAX_CONSECUTIVE_429 = 3
 
     def fetch(self, flavors: list[Flavor], langs: list[str], days: int = 7,
               max_results: int = 50) -> Iterator[RawItem]:
@@ -45,7 +46,14 @@ class YouTube(Collector):
             pairs = pairs[offset:] + pairs[:offset]
             log.info("[youtube] budget suffisant pour %s recherches sur %s : rotation quotidienne", per_run, len(pairs))
 
+        refused = 0     # refus « trop de requêtes » (429) d'affilée, après les reprises automatiques
         for lang, f in pairs:
+            if refused >= self.MAX_CONSECUTIVE_429:
+                # Sans cet arrêt, chaque arôme est retenté avec des pauses croissantes : des heures perdues
+                # (vu le 18/11 : plus d'une heure bloquée, la suite de la collecte quotidienne ne passait pas).
+                log.warning("[youtube] Google refuse nos requêtes (429 x%s d'affilée) : arrêt, suite demain", refused)
+                self.truncated = True
+                return
             if used + COST_SEARCH + COST_VIDEOS > budget:
                 # Arrêt prévu par la rotation : ce n'est pas une anomalie, les arômes restants passent demain.
                 log.info("[youtube] budget de %s unités atteint, suite demain à partir de %s/%s", budget, f.flavor_id, lang)
@@ -64,11 +72,13 @@ class YouTube(Collector):
                     "part": "snippet,statistics", "id": ",".join(ids), "key": key,
                 }).json()
                 used += COST_VIDEOS
+                refused = 0
             except httpx.HTTPStatusError as exc:
                 if exc.response.status_code == 403 and "quota" in exc.response.text.lower():
                     log.warning("[youtube] quota quotidien épuisé, arrêt de la collecte")
                     self.truncated = True
                     return
+                refused = refused + 1 if exc.response.status_code == 429 else 0
                 log.error("[youtube] %s : HTTP %s", q, exc.response.status_code)
                 self.errors += 1
                 continue

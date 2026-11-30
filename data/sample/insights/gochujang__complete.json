@@ -4,18 +4,19 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 24,
+  "buzz_score": 39,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Gochujang, arôme de famille, a une dynamique difficile à évaluer avec peu de données.",
-  "evolution_explanation": "La dynamique actuelle de Gochujang est difficile à évaluer car il y a peu de recherches disponibles, ce qui rend difficile la conclusion.",
-  "business_opportunity": "Hypothèse : Gochujang pourrait bénéficier d'une attention croissante en raison de son potentiel de croissance et de son potentiel de marketing.",
-  "recommendation": "Hypothèse : Givaudan pourrait envisager une campagne de marketing plus active pour Gochujang, notamment via les médias sociaux et les réseaux sociaux, pour attirer davantage d'attention et de consommateurs.",
+  "trend_summary": "Gochujang est actuellement difficile à évaluer en termes de tendance, car le volume de recherche est trop faible pour conclure.",
+  "evolution_explanation": "Le faible volume de recherche et l'irrégularité de la courbe de recherche Google ne permettent pas de déterminer une tendance claire. Les médias et les réseaux sociaux montrent une certaine attention, mais les données sont insuffisantes pour confirmer une hausse durable.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait profiter de la présence existante de l'arôme dans les produits alimentaires traditionnels et préparés pour développer des collaborations avec des marques leaders, en particulier dans les pays où l'arôme est déjà présent.",
+  "recommendation": "Compléter la veille sur l'arôme Gochujang avant toute décision stratégique, car les données actuelles ne permettent pas de conclure sur une tendance fiable.",
   "key_drivers": [
-    "Volume de recherche Google Trends : 3 mois : inconnu ; an dernier : inconnu ; irrégularité : inconnue",
-    "Médias : 1 article de presse, 45 posts sur les réseaux, 0 vues YouTube",
-    "Buzz score : attention des médias : 24/100 (plus visible que 24% des arômes)"
+    "31 produits en rayon dans 16 pays, avec 21 marques, indiquant une présence limitée mais existante dans le marché.",
+    "44% des produits contiennent des sauces et condiments, 33% des plats préparés et produits traiteurs, et 11% des produits végétaux et alternatives alimentaires, ce qui suggère une utilisation principal",
+    "9 articles de presse, 168 posts sur les réseaux sociaux et 215 925 vues YouTube au cours des 30 derniers jours, ce qui montre une certaine visibilité mais pas une forte dynamique.",
+    "Un Buzz score de 39/100, ce qui signifie que Gochujang est plus visible que 39% des arômes mais moins que 61%."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -50,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 18.1,
+  "llm_seconds": 121.7,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

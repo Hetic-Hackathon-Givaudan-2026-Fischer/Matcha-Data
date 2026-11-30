@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "chocolate",
+ "aroma_name": "Chocolat",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.159244,
+  "central": 0.025238,
+  "bas": -0.072485
+ },
+ "textes": {
+  "haut": "Le chocolat progresserait de +16 % sur un an ; ce scénario suppose une reprise des recherches. L'intérêt pour le chocolat augmenterait de manière significative, reflétant une possible remontée de l'optimisme. Les recherches pourraient progresser davantage, se rapprochant du scénario central.",
+  "central": "Le chocolat progresserait de +3 % sur un an ; ce scénario suppose une stabilisation des recherches. L'intérêt pour le chocolat resterait stable, sans grandes variations. Les recherches pourraient se stabiliser autour du scénario central ou progresser légèrement vers le haut.",
+  "bas": "Le chocolat reculerait de -7 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour le chocolat diminuerait, reflétant une possible continuité de la tendance baissière. Les recherches pourraient continuer à reculer, se rapprochant du scénario bas.",
+  "a_surveiller": "Les recherches pour le chocolat progresseraient de -4 % dans 3 mois ; cette direction non tranchée et confiance incertaine penchent vers le scénario bas. Un verdict de durabilité positif pourrait voir les recherches se rapprocher du scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Chocolat (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +3 %, scénario haut +16 %, scénario bas -7 % (fourchette à 80 %).\nDans 3 mois : -4 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 154.2,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

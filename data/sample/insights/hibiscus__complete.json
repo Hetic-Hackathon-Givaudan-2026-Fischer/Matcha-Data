@@ -4,18 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -19.4,
-  "buzz_score": 43,
-  "trend_score": 39,
+  "buzz_score": 31,
+  "trend_score": 38,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Hibiscus est stable, installé dans le portefeuille.",
-  "evolution_explanation": "La dynamique actuelle de l'arôme est stable, reflétant les résultats de la recherche stable sur les trois derniers mois.",
-  "business_opportunity": "Hypothèse : L'arôme Hibiscus pourrait être une opportunité pour Givaudan, étant donné sa dynamique stable et ses performances comparables aux autres arômes.",
-  "recommendation": "Maintenir Hibiscus dans le portefeuille.",
+  "trend_summary": "L'arôme de hibiscus reste stable, sans hausse ni baisse marquée sur les 3 derniers mois.",
+  "evolution_explanation": "Cette stabilité est justifiée par des recherches stables sur les 3 derniers mois, avec une légère baisse des recherches Google sur le marché mondial (-19 % sur 3 mois) mais une présence persistante dans les produits comme les boissons et les confiseries.",
+  "business_opportunity": "Hypothèse : La présence persistante de l'arôme de hibiscus dans les boissons et les confiseries suggère une demande stable, mais il pourrait être intéressant d'explorer de nouvelles applications pour augmenter sa visibilité.",
+  "recommendation": "Maintenir l'arôme de hibiscus dans le portefeuille de produits tout en explorant de nouvelles applications pour renforcer sa présence et sa visibilité.",
   "key_drivers": [
-    "Recherches : -19% sur 3 mois, +2% par rapport à l'an dernier, irrégularité faible.",
-    "Buzz score : 43/100, plus visible que 43% des arômes.",
-    "Trend score : 39/100, plus dynamiques que 39% des arômes."
+    "49 % des produits où l'arôme est présent sont des boissons.",
+    "17 % des produits où l'arôme est présent sont des confiseries.",
+    "Les recherches Google sur l'arôme de hibiscus sont -19 % sur 3 mois, ce qui indique une irrégularité.",
+    "Le buzz score de l'arôme de hibiscus est de 31/100, ce qui signifie qu'il est moins visible que 69 % des autres arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 16.3,
+  "llm_seconds": 90.3,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

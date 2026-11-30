@@ -2,36 +2,36 @@
 
 - **Identifiant** : `hot_honey`
 - **Famille aromatique** : epice
-- **Types de produits** : Céréales et produits du petit-déjeuner (75 %), Produits laitiers (12 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Céréales et produits du petit-déjeuner (80 %), Produits laitiers (10 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
 
-- Recherches Google (13 dernières semaines vs les 13 précédentes) : n.d.
-- Recherches Google vs la même période l'an dernier : n.d.
-- Irrégularité de la courbe (volatilité sur 26 semaines) : n.d. (0 = régulière)
+- Recherches Google (13 dernières semaines vs les 13 précédentes) : -9 %
+- Recherches Google vs la même période l'an dernier : +30 %
+- Irrégularité de la courbe (volatilité sur 26 semaines) : 0.12 (0 = régulière)
 - Wikipédia, croissance sur 12 mois relative aux autres arômes : n.d.
-- Produits Open Food Facts citant l'arôme : 32 produits, 30 marques, 7 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 5 dans la presse, 35 sur les réseaux (YouTube, Bluesky) ; 0 vues YouTube
+- Produits Open Food Facts citant l'arôme : 60 produits, 55 marques, 10 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 8 dans la presse, 282 sur les réseaux (YouTube, Bluesky) ; 352 328 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
-- **Statut** : Volume de recherche trop faible pour conclure
+- **Statut** : Stable
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-10 : « EPIC Just Launched Rotisserie Chicken and Hot Honey Chicken Meat Sticks »
-- [google_news] 2026-11-09 : « Zalat Pizza Launches Hot Honey Italian »
-- [google_news] 2026-11-09 : « Pumpkin Rigatoni With Goat’s Cheese & Hot Honey »
-- [google_news] 2026-11-08 : « Tailgate Recipe: Grilled Hot Honey & Prosciutto Flatbread »
-- [google_news] 2026-11-05 : « Mermaid teams with Today’s Tipple for Hot Honey Martini »
+- [youtube] 2026-11-22 : « Gochujang Hot Honey 🌶️ Sweet, Spicy & Packed with Flavor #소스레시피 »
+- [youtube] 2026-11-21 : « Perfect Side Dish for Thanksgiving »
+- [youtube] 2026-11-21 : « Crispy Hot Honey Fried Chicken Sandwich »
+- [youtube] 2026-11-20 : « Hot Honey Chicken Mac & Cheese 🔥🧀 The Ultimate Comfort Food! #shorts #foodie #foodlover #mrbeast »
+- [youtube] 2026-11-20 : « FM Episode 85 - Dorritos Hot Honey Pizza Taste Test »
+- [youtube] 2026-11-20 : « Hot Honey Butter Corn Hack 🌽🍯🔥 | Easy 20-Second Recipe #shorts »
 
 ## 4. Points de vigilance (calculés à partir des données)
 
-- Volume de recherche Google Trends trop faible pour mesurer une tendance fiable.
 - Les vues Wikipédia baissent globalement (≈ -24 % en un an) : seule la croissance relative est interprétable.
 
 ## 5. Question de simulation

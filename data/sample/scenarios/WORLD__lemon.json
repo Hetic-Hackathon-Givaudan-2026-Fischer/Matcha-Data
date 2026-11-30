@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "lemon",
+ "aroma_name": "Citron",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.111713,
+  "central": -0.008666,
+  "bas": -0.120424
+ },
+ "textes": {
+  "haut": "Le citron progresserait de +11 % sur un an ; ce scénario suppose une reprise des recherches. L'intérêt pour le citron augmenterait de manière significative, reflétant une possible remontée des tendances. Les recherches progresseraient dans les trois prochains mois.",
+  "central": "Le citron resterait stable sur un an ; ce scénario suppose une stagnation des recherches. L'intérêt pour le citron se maintiendrait sans grandes variations. Les recherches progresseraient de -1 % dans les trois prochains mois.",
+  "bas": "Le citron reculerait de -12 % sur un an ; ce scénario suppose un recul des recherches. L'intérêt pour le citron diminuerait, marquant une baisse des tendances. Les recherches progresseraient dans les trois prochains mois.",
+  "a_surveiller": "Les recherches progresseraient de -1 % dans les trois prochains mois ; direction non tranchée, confiance incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Citron (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -1 %, scénario haut +11 %, scénario bas -12 % (fourchette à 80 %).\nDans 3 mois : +4 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 149.9,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -1,0 +1,60 @@
+{
+  "trend_id": "cheesecake",
+  "aroma_name": "Cheesecake",
+  "trend_status": "stable",
+  "trend_status_reason": "recherches stables sur les 3 derniers mois",
+  "growth_rate": -0.4,
+  "buzz_score": 73,
+  "trend_score": 82,
+  "perennity_score_v2": null,
+  "confidence_level": "high",
+  "trend_summary": "Cheesecake est un arôme stable, avec une dynamique des recherches qui n'a pas connu de hausse ni de baisse marquée sur les trois derniers mois.",
+  "evolution_explanation": "Cette stabilité est justifiée par les recherches Google qui montrent une légère baisse de -0 % sur 3 mois, mais une augmentation de +11 % par rapport à l'an dernier, ce qui indique une irrégularité de la courbe.",
+  "business_opportunity": "Hypothèse : la présence de l'arôme Cheesecake dans les produits nutritionnels et sportifs, ainsi que sa forte visibilité sur les réseaux sociaux, suggère une opportunité de développement dans ces segments.",
+  "recommendation": "Il est recommandé de maintenir l'arôme Cheesecake dans le portefeuille et d'explorer ses applications dans les produits nutritionnels et sportifs, en tenant compte de la forte visibilité sur les réseaux sociaux.",
+  "key_drivers": [
+    "Le marché de l'arôme Cheesecake compte 152 produits en rayon, 113 marques et 29 pays, ce qui suggère une présence établie et diversifiée.",
+    "Les types de produits où l'arôme est présent, tels que les produits nutritionnels et sportifs (32 %) et les biscuits et pâtisseries (31 %), indiquent une variété d'applications.",
+    "Les médias ont couvert l'arôme avec 32 articles de presse, 826 posts sur les réseaux sociaux et 300 094 vues YouTube sur 30 jours, ce qui montre une certaine visibilité.",
+    "Le buzz score de 73/100 et le trend score de 82/100 montrent que l'arôme est plus visible et plus recherché que la moyenne des autres arômes."
+  ],
+  "data_limitations": [
+    "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
+    "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
+  ],
+  "indicator_definitions": {
+    "trend_status": {
+      "type": "calculé (règle bêta)",
+      "definition": "Dérivé du statut Data. Vraie hausse (≥ +20 % sur 3 mois ET vs l'an dernier) : « exploding » si le pic récent ≥ 2.0 × la moyenne, « emerging » si moins de 20 produits en rayon, sinon « growing ». Sinon : seasonal, stable, declining, ou insufficient_data (volume de recherche trop faible)."
+    },
+    "growth_rate": {
+      "type": "calculé (pipeline Data)",
+      "definition": "Évolution des recherches Google (monde) sur les 13 dernières semaines, en %."
+    },
+    "buzz_score": {
+      "type": "bêta (rang relatif)",
+      "definition": "Attention médiatique sur 30 jours, comparée aux 102 arômes : moyenne des rangs (0-100) des mentions presse, des mentions réseaux sociaux et des vues YouTube. 80 = plus visible que 80 % des arômes. Ce n'est pas une mesure absolue."
+    },
+    "trend_score": {
+      "type": "bêta (rang relatif)",
+      "definition": "Dynamique de recherche comparée aux autres arômes : moyenne des rangs (0-100) de la croissance sur 3 mois et de la croissance vs l'an dernier. null si le volume est trop faible."
+    },
+    "perennity_score_v2": {
+      "type": "calculé (modèle V2 validé)",
+      "definition": "Probabilité (0-100) que la hausse tienne encore dans 1 an. N'existe que pour un arôme en vraie hausse."
+    },
+    "confidence_level": {
+      "type": "calculé (pipeline Data)",
+      "definition": "Quantité de données disponibles : high = beaucoup de mentions et de produits, low = peu de signaux."
+    }
+  },
+  "focus": "complete",
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "llm_seconds": 120.4,
+  "llm_attempts": 1,
+  "warnings": [],
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
+  "cached": false
+}

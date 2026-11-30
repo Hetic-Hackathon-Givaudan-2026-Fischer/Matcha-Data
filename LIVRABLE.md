@@ -16,12 +16,21 @@
 > - **Valeur pour Givaudan** : repérer un buzz avant d'investir (le curry aujourd'hui : 13 % de chances de durer) et confirmer les arômes installés (le matcha : 138 produits, 85 marques, 37 pays).
 > - **Intégré au prototype** : API de 10 routes, et une explication en langage simple pour chacun des 102 arômes.
 
+> **Phase 2 (16-20 novembre) : prévoir**, détaillée au [§9](#9-phase-2--prévoir-16-20-novembre). Tout est réglé sur 2005-2018, puis testé **une seule fois** sur 2019-2025.
+> - **Prévision à 3, 6 et 12 mois dans 16 pays** : 38 % d'erreur en moins que « comme l'an dernier » à 3 mois. Quand le système annonce une direction « très sûre » à 3 mois, elle est **juste 98 % du temps**.
+> - **Durable ou buzz, avec niveau de confiance** : 6 mois après l'alerte, un verdict « durable » est **juste 90 % du temps** (76 % au hasard).
+> - **Matcha** : sur 2019-2025, **41 directions justes sur 42**.
+> - **Correction honnête** : rejoués sur 2 922 hausses réelles, les modèles V1 et V2 de la phase 1 sont à peine meilleurs que le hasard. Les 82 % mesurés sur 82 cas ne se généralisent pas, d'où la nouvelle approche V4 (§9).
+> - **Observatoire public** ([`observatoire/`](observatoire/)) et **API de 15 routes**.
+
 | | |
 |---|---|
 | API (Swagger) | https://word-anyone-retract.ngrok-free.dev/docs *(en ligne quand le PC Data est allumé ; sinon voir [Reproduire](#6-reproduire-les-résultats))* |
-| Contrat d'interface | [`api/openapi.json`](api/openapi.json) (OpenAPI v1.2.0, 10 routes), aussi servi en direct par l'API sur `/openapi.json` |
-| Swagger (PDF) | [`FlavorTrends · API Data - Swagger UI.pdf`](FlavorTrends%20%C2%B7%20API%20Data%20-%20Swagger%20UI.pdf) : capture complète du Swagger (10 routes, 21 schémas), lisible sans lancer l'API |
-| Code | [`src/flavortrends/`](src/flavortrends/) · tests : [`tests/`](tests/) (97 tests) |
+| Contrat d'interface | [`api/openapi.json`](api/openapi.json) (OpenAPI v1.3.0, 15 routes), aussi servi en direct par l'API sur `/openapi.json` |
+| Swagger (PDF) | [`FlavorTrends · API Data - Swagger UI.pdf`](FlavorTrends%20%C2%B7%20API%20Data%20-%20Swagger%20UI.pdf) : capture complète du Swagger, lisible sans lancer l'API |
+| Observatoire (site) | [`observatoire/`](observatoire/) : courbes, prévisions et fiabilité mesurée pour 16 pays, sans serveur |
+| Étude de cas | [`etudes/matcha.md`](etudes/matcha.md) : le système avait-il raison sur le matcha ? |
+| Code | [`src/flavortrends/`](src/flavortrends/) · tests : [`tests/`](tests/) (168 tests) |
 
 ---
 
@@ -34,7 +43,8 @@
 6. [Reproduire les résultats](#6-reproduire-les-résultats)
 7. [Limites et biais](#7-limites-et-biais)
 8. [Résultats Data dans la démonstration finale](#8-résultats-data-dans-la-démonstration-finale)
-9. [Structure du dépôt](#9-structure-du-dépôt)
+9. [Phase 2 : prévoir (16-20 novembre)](#9-phase-2--prévoir-16-20-novembre)
+10. [Structure du dépôt](#10-structure-du-dépôt)
 
 ---
 
@@ -229,6 +239,8 @@ Les indicateurs des 102 arômes sont exportés au format Orange (`flavortrends e
 
 La probabilité indique la confiance du modèle : près de 0 % ou de 100 %, le verdict est net ; autour de 50 %, il est incertain et l'arôme est à surveiller. C'est pourquoi l'API affiche un statut « issue incertaine » entre 40 % et 60 %.
 
+> **Mise à jour phase 2 :** sur un échantillon 35 fois plus grand (2 922 hausses, 101 arômes, 16 pays, 2019-2025), V2 n'atteint que **56 % d'accuracy équilibrée** (V1 : 51 %, soit le hasard). Les résultats ci-dessus restent exacts pour les 82 cas de la phase 1, mais ils ne se généralisent pas. La réponse se trouve au [§9](#9-phase-2--prévoir-16-20-novembre) : le modèle V4 ne tranche que lorsqu'il est sûr.
+
 **Aujourd'hui :** seul le **curry** est en vraie hausse (pic de 3,8 fois la moyenne). V2 lui donne 13/100 de chances de durer, donc un buzz probable.
 
 **Reproduire dans Orange Data Mining :**
@@ -383,7 +395,136 @@ Le prototype Tech (supermarché 3D) affiche **directement les résultats calcul�
 
 ---
 
-## 9. Structure du dépôt
+## 9. Phase 2 · Prévoir (16-20 novembre)
+
+**Question :** où va un arôme dans 3, 6 et 12 mois, dans chaque pays, et à quel point peut-on s'y fier ?
+
+### Données et règle de validation
+
+- **Historique** : recherches Google Trends mensuelles **depuis 2004**, dans **16 zones** (monde, France, Royaume-Uni, Allemagne, Espagne, Italie, Suisse, États-Unis, Canada, Brésil, Mexique, Japon, Corée du Sud, Inde, Thaïlande, Australie), pour les 102 arômes. S'y ajoutent Wikipédia (17 langues), Open Food Facts (4,9 millions de produits), USDA et UN Comtrade. Contrôles et couverture : [`data/history/FICHE_QUALITE.md`](data/history/FICHE_QUALITE.md).
+- **Règle unique** : toutes les méthodes, tous les poids et tous les seuils sont choisis sur le passé ancien (jusqu'à 2018). Le test se fait **une seule fois**, sur 2019-2025, des années jamais vues pendant la mise au point. Chaque chiffre publié est accompagné de ce taux de réussite mesuré.
+- **Publication** : les valeurs brutes de Google Trends et de Comtrade ne sont pas republiées. On publie seulement des évolutions en %, des indices en base 100 (source citée), des verdicts et des métriques.
+
+### Durable ou buzz : V3 puis V4
+
+**Un cas** = une hausse réelle (même définition qu'en phase 1, en mensuel). Il est **durable** si, 10 à 12 mois après l'alerte, l'arôme garde au moins la moitié de son gain. Au total : 4 140 cas pour régler les modèles (2005-2018) et **2 922 cas de test** (2019-2025).
+
+| Modèle (test 2019-2025, tous les cas) | Accuracy équilibrée | ROC AUC |
+|---|---|---|
+| Hasard | 50 % | 0,50 |
+| V1, règle « gros pic = buzz » | 51 % | 0,51 |
+| V2, régression logistique (phase 1) | 56 % | 0,58 |
+| **V3**, extra-trees, gagnant d'un benchmark de 4 familles de modèles | **61 %** | **0,65** |
+
+À un seul verdict par cas, aucun modèle n'est assez fiable pour décider d'un investissement. **V4 change la question :** il ne répond que lorsqu'il est sûr, et dit « incertain » sinon. Ses seuils sont fixés sur le passé pour viser 90 % de verdicts « durable » justes, puis vérifiés sur le test :
+
+| Moment du verdict | « Durable » donné | … juste | « Buzz » donné | … juste | Pas de verdict |
+|---|---|---|---|---|---|
+| À l'alerte | 33 % des cas | 87 % | jamais | — | 67 % |
+| 3 mois après | 40 % | **90 %** (IC 95 % : 87-92) | 8 % | 66 % | 51 % |
+| **6 mois après** | **58 %** | **90 %** (IC 95 % : 89-92) | 14 % | 63 % | 28 % |
+
+**Lecture :**
+- Au hasard, 76 % des hausses sont durables : un verdict « durable » juste 90 % du temps apporte donc une vraie information.
+- Le verdict « buzz » reste moins fiable (63 à 66 %, sous l'objectif de 70 %) : il est affiché comme un signal d'alerte, pas comme une certitude.
+
+Code : [`v3.py`](src/flavortrends/v3.py), [`v4.py`](src/flavortrends/v4.py). Métriques : [`data/sample/v4/v4_metrics.json`](data/sample/v4/v4_metrics.json). Hausses en cours et leur verdict : [`v4_hausses_en_cours.csv`](data/sample/v4/v4_hausses_en_cours.csv).
+
+### Prévision à 3, 6 et 12 mois
+
+**Méthode.** C'est une combinaison pondérée de quatre méthodes : lissage exponentiel, Theta, **Chronos-Bolt** (modèle de prévision open source) et « comme l'an dernier ». Les poids de chaque horizon sont choisis sur 2012-2018. Chaque évolution compare les mois prévus aux **mêmes mois un an avant**, ce qui retire l'effet de saison.
+
+**Test.** 14 557 prévisions par horizon, sur 2019-2025 :
+
+| Horizon | Erreur vs « comme l'an dernier » | Sens de l'évolution juste | Fourchette à 80 % contient la réalité | Directions publiées |
+|---|---|---|---|---|
+| 3 mois | **−38 %** | 89 % | 84 % | « très sûre » : juste **98 %** du temps · « sûre » : 95 % |
+| 6 mois | −18 % | 79 % | 80 % | « sûre » : juste 87 % du temps |
+| 12 mois | −5 % | 68 % | 83 % | aucune (pas assez fiable) |
+
+- **Niveaux de confiance.** Une direction est « sûre » quand toute la fourchette du modèle Chronos est du même côté de zéro. Elle est « très sûre » quand c'est le cas avec une marge de 15 points.
+- **Au-delà de 12 mois**, aucun chiffre n'est publié : rien n'a pu être validé sur le passé.
+- **Code** : [`forecast.py`](src/flavortrends/forecast.py).
+- **Résultats** : [`previsions.json`](data/sample/forecast/previsions.json) (1 104 couples pays × arôme), [`courbes.json`](data/sample/forecast/courbes.json) (36 mois réels et 12 mois prévus, mois par mois), [`forecast_metrics.json`](data/sample/forecast/forecast_metrics.json).
+
+### Diffusion entre pays, et signaux écartés
+
+- **Pays en avance.** Le Japon (+9) et la Corée du Sud (+7) décollent le plus souvent avant les autres ; la Suisse (−6) le plus souvent après.
+- **Radar.** Il repère un arôme qui vient de décoller dans un pays souvent en avance. Sur le test, ce décollage est suivi dans les 12 mois dans **7,3 %** des cas, contre 5,1 % au hasard. C'est un signal faible, présenté comme tel, et les paires de pays qui font moins bien que le hasard sont masquées.
+- **Signaux testés puis écartés, faute d'effet mesurable.** Les lancements de produits (Open Food Facts) et le commerce international (Comtrade) n'annoncent pas les recherches : corrélation de 0,05 et 0,03 au mieux.
+- **Alertes, sur 1 580 hausses rejouées.** 58 % des gros pics avaient été signalés à l'avance, contre 43 % au hasard, avec 13 semaines d'avance médiane. Mais 3 à 6 mois après une alerte, l'arôme a plutôt baissé (−4 % en médiane). C'est donc un détecteur de pic, pas un signal d'achat.
+
+### Scénarios à 12 mois
+
+Chaque couple pays × arôme reçoit trois scénarios :
+- **haut** : borne haute de la fourchette à 80 % ;
+- **central** : prévision combinée ;
+- **bas** : borne basse de la fourchette.
+
+Ils s'accompagnent des signaux qui feraient basculer de l'un à l'autre : direction à 3 mois, verdict V4, radar ([`scenarios.py`](src/flavortrends/scenarios.py)).
+
+Le texte est rédigé en local par **qwen2.5:7b** (Ollama, open source). Pour éviter toute erreur de chiffre, le modèle n'écrit aucun nombre dans les scénarios : il laisse un emplacement, et le code y insère le chiffre calculé.
+
+Chaque texte est ensuite contrôlé :
+- verbe dans le sens du chiffre ;
+- aucune cause inventée ;
+- aucun nombre absent des données ;
+- texte en français.
+
+En cas d'échec, le texte de secours est calculé. Enfin, l'API n'appelle jamais le LLM : elle sert des textes déjà contrôlés.
+
+### Étude de cas : le matcha
+
+Le test 2019-2025 est rejoué avec la règle publiée, en n'utilisant à chaque date que les données disponibles à ce moment ([`etudes/matcha.md`](etudes/matcha.md)) :
+- **41 directions « sûres » ou « très sûres » justes sur 42** ;
+- à 3 mois, une erreur moyenne de 18 points, contre 42 pour « comme l'an dernier » ;
+- en janvier 2025, le système annonçait une hausse « très sûre » en Suisse, Allemagne, France et Thaïlande. Réel : +105 %, +147 %, +100 %, +309 %.
+
+Limite, écrite dans l'étude : l'**ampleur** des fortes hausses est souvent sous-estimée (France : +48 % prévu, +100 % réel), et la fourchette contient la réalité dans 72 % des cas pour le matcha, contre 84 % en général.
+
+### Observatoire public et API
+
+- **[`observatoire/`](observatoire/)** : site statique (HTML, CSS et JavaScript, sans bibliothèque ni serveur). Pour 16 pays, il montre la courbe de chaque arôme, la direction avec son taux de réussite mesuré, le verdict durable ou buzz, le radar, les scénarios et l'étude matcha. Il est lisible sur téléphone et en mode sombre.
+- **API 1.3.0**, avec 5 nouvelles routes :
+
+| Route | Rôle |
+|---|---|
+| `GET /api/v1/trends/{id}/forecast?geo=` | prévision 3 / 6 / 12 mois, courbe, verdict durable ou buzz, avec fiabilité mesurée |
+| `GET /api/v1/forecasts?geo=&horizon=&confidence=` | classement des arômes d'un pays |
+| `GET /api/v1/trends/{id}/scenarios?geo=` | les trois scénarios à 12 mois |
+| `GET /api/v1/diffusion/radar?geo=` | arômes à surveiller selon les pays en avance |
+| `GET /api/v1/reliability` | toutes les fiabilités mesurées sur 2019-2025 |
+
+### Limites de la phase 2
+
+| Limite | Ce que nous en faisons |
+|---|---|
+| À 12 mois, la prévision bat à peine la méthode naïve (−5 % d'erreur) | Aucune direction n'est publiée à 12 mois : seulement des scénarios chiffrés par la fourchette |
+| L'ampleur des fortes hausses est sous-estimée | Le sens est fiable, pas l'ampleur : c'est écrit sur chaque fiche et dans l'étude matcha |
+| Le verdict « buzz » est juste 63 à 66 % du temps | Il est présenté comme un signal d'alerte, avec son taux de réussite |
+| Les recherches mesurent l'attention, pas les ventes | Pas de prévision de volumes de vente |
+| Google Trends n'a pas d'API officielle (pytrends) et ses valeurs sont relatives | Contrôles de cohérence automatiques (fiche qualité) ; évolutions comparées à l'année précédente |
+| Reddit : la collecte passe par une application Reddit officielle (Devvit) | En attente de l'autorisation du domaine par Reddit ; les journées collectées sont gardées puis envoyées dès l'autorisation |
+
+### Reproduire la phase 2
+
+```bash
+pip install -e ".[spike,foundation,benchmark]"   # Chronos, statsmodels, modèles du benchmark
+flavortrends history status                 # état de l'historique (16 zones, Wikipédia, Open Food Facts, USDA, Comtrade)
+flavortrends v4                             # durable ou buzz avec confiance
+flavortrends forecast                       # prévisions 3 / 6 / 12 mois et courbes
+flavortrends diffusion                      # pays en avance et radar
+flavortrends scenarios --geo FR --all --model qwen2.5:7b
+flavortrends etude-de-cas --flavor matcha
+flavortrends observatoire                   # données du site
+python -m http.server 8000 --directory observatoire
+```
+
+Sans base de données ni clé, l'API et le site fonctionnent directement avec les résultats publiés dans `data/sample/`.
+
+---
+
+## 10. Structure du dépôt
 
 ```
 src/flavortrends/
@@ -392,15 +533,25 @@ src/flavortrends/
   spike2.py          cas de référence, modèles V1/V2, données de l'API
   product_types.py   rattachement aux 14 types de produits
   analyst.py         IA locale (Ollama) : indicateurs + explications
+  history.py         historique 2004-2026 (16 zones) et contrôles qualité
+  v3.py, v4.py       durable ou buzz à grande échelle, puis avec niveau de confiance
+  forecast.py        prévision 3 / 6 / 12 mois et courbes
+  diffusion.py       pays en avance et radar
+  scenarios.py       trois scénarios à 12 mois (IA locale contrôlée)
+  casestudy.py       étude de cas rejouée sur le passé
+  outlook.py         données des routes de prévision et du site
   api.py             API FastAPI
   cli.py             commande « flavortrends »
 migrations/          schémas SQL (raw, core)
 taxonomy/            les 102 arômes et leurs synonymes
-data/sample/         données publiées : reference_cases.csv, model_v2.json, model_metrics.json,
-                     trends_scored.json, insights/, mirofish_packets/
+data/sample/         résultats publiés : modèles, prévisions, verdicts, scénarios, métriques
+data/history/        FICHE_QUALITE.md (les données brutes ne sont pas publiées)
+observatoire/        site public statique
+etudes/              études de cas (matcha)
+reddit_devvit/       application Reddit officielle (comptages de mots-clés, aucune donnée personnelle)
 scripts/windows/     tâches planifiées (collecte automatique)
-tests/               97 tests automatiques
-api/openapi.json     contrat d'interface de l'API (OpenAPI 1.2.0)
+tests/               168 tests automatiques
+api/openapi.json     contrat d'interface de l'API (OpenAPI 1.3.0)
 FlavorTrends · API Data - Swagger UI.pdf   capture complète du Swagger
 captures/            captures de l'exploration dans Orange Data Mining
 ```

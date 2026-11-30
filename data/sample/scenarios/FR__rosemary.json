@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "rosemary",
+ "aroma_name": "Romarin",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.292923,
+  "central": 0.001248,
+  "bas": -0.213835
+ },
+ "textes": {
+  "haut": "Le romarin progresserait de +29 % sur un an ; ce scénario suppose une reprise des recherches. L'intérêt pour le romarin progresseraient et la confiance dans ces recherches augmenterait. Le verdict de durabilité serait favorable, avec un décollage observé en Italie.",
+  "central": "Le romarin resterait stable sur un an, avec +0 % ; ce scénario suppose une stagnation des recherches. L'intérêt pour le romarin progresseraient, mais la confiance dans ces recherches resterait incertaine. Le verdict de durabilité serait neutre, sans signes d'accélération.",
+  "bas": "Le romarin reculerait de -21 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour le romarin reculerait et la confiance dans ces recherches diminuerait. Le verdict de durabilité serait défavorable, avec une stagnation des recherches en Espagne.",
+  "a_surveiller": "Les signaux actuels penchent vers le scénario central. Les recherches progresseraient et la confiance augmenterait, avec un verdict de durabilité favorable. Cependant, la direction des recherches à 3 mois n'est pas tranchée et la confiance reste incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Romarin (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +0 %, scénario haut +29 %, scénario bas -21 % (fourchette à 80 %).\nDans 3 mois : -13 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 116.2,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

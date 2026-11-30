@@ -2,8 +2,8 @@
 
 - **Identifiant** : `black_garlic`
 - **Famille aromatique** : umami
-- **Types de produits** : Sauces et condiments (67 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Sauces et condiments (70 %), Snacks et produits apéritifs (20 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -11,29 +11,27 @@
 - Recherches Google (13 dernières semaines vs les 13 précédentes) : -10 %
 - Recherches Google vs la même période l'an dernier : +35 %
 - Irrégularité de la courbe (volatilité sur 26 semaines) : 0.19 (0 = régulière)
-- Wikipédia, croissance sur 12 mois relative aux autres arômes : -18 points
-- Produits Open Food Facts citant l'arôme : 9 produits, 4 marques, 4 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 4 dans la presse, 5 sur les réseaux (YouTube, Bluesky) ; 1 940 vues YouTube
+- Wikipédia, croissance sur 12 mois relative aux autres arômes : -17 points
+- Produits Open Food Facts citant l'arôme : 26 produits, 14 marques, 7 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 6 dans la presse, 60 sur les réseaux (YouTube, Bluesky) ; 16 067 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Stable
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [youtube] 2026-11-10 : « Wrapping up the POLYSHED build | Tasting Black Garlic for the first time »
-- [google_news] 2026-11-08 : « Black garlic named flavour of the year for 2027 in food trends report »
-- [google_news] 2026-11-06 : « Why is black garlic the 2027 flavor of the year? The ingredient’s rise started in a surprising place »
-- [google_news] 2026-11-06 : « Black garlic finally broke out of restaurant kitchens, and 2027 could decide if it becomes a staple »
-- [google_news] 2026-11-05 : « ‘Bob’s Burgers’ treated black garlic like a secret weapon in 2014. Now it’s the 2027 flavor of the year »
+- [youtube] 2026-11-22 : « Eat Black Garlic for 7 Days After 60 — The Sweet Garlic That's Easy on Your Stomach »
+- [youtube] 2026-11-21 : « Only a moron puts sauce on steak! »
+- [youtube] 2026-11-21 : « Salmon Benedict with black garlic mushrooms #home #cooking #food #fyp #breakfast »
+- [youtube] 2026-11-21 : « Seperti Apa Rasa Black Garlic? Panduan untuk yang Baru Mencoba »
+- [youtube] 2026-11-20 : « Black Garlic Beef Flavor Ramen Noodles by Chef Ramsay 11/19/26 #2026fallvibes #shorts »
+- [youtube] 2026-11-20 : « Bawang Tunggal vs Bawang Biasa untuk Black Garlic: Apa Bedanya? »
 
 ## 4. Points de vigilance (calculés à partir des données)
 
-- Peu de produits en rayon dans notre échantillon Open Food Facts (9) : marché encore étroit (ou arôme de niche).
-- 11 % des mentions récentes sont sponsorisées : signal en partie marketing.
-- Peu de mentions récentes dans la presse et les réseaux (9 sur 30 jours) : confiance limitée.
 - Les vues Wikipédia baissent globalement (≈ -24 % en un an) : seule la croissance relative est interprétable.
 
 ## 5. Question de simulation

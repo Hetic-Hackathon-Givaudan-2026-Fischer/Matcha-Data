@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "pear",
+ "aroma_name": "Poire",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.21783,
+  "central": -0.017713,
+  "bas": -0.287566
+ },
+ "textes": {
+  "haut": "La poire progresserait de +22 % sur un an ; ce scénario suppose une reprise des recherches.",
+  "central": "La poire progresserait de -2 % sur un an ; ce scénario suppose une stagnation des recherches.",
+  "bas": "La poire reculerait de -29 % sur un an ; ce scénario suppose un recul des recherches.",
+  "a_surveiller": "Les recherches progresseraient dans 3 mois, mais la direction n'est pas tranchée et la confiance est incertaine, penchent vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Poire (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -2 %, scénario haut +22 %, scénario bas -29 % (fourchette à 80 %).\nDans 3 mois : +7 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 66.5,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

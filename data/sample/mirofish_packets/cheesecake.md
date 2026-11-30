@@ -2,8 +2,8 @@
 
 - **Identifiant** : `cheesecake`
 - **Famille aromatique** : gourmand
-- **Types de produits** : Produits nutritionnels et sportifs (29 %), Biscuits et pâtisseries (28 %), Confiseries (12 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Biscuits et pâtisseries (31 %), Produits nutritionnels et sportifs (30 %), Chocolats et produits chocolatés (11 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -12,23 +12,23 @@
 - Recherches Google vs la même période l'an dernier : +11 %
 - Irrégularité de la courbe (volatilité sur 26 semaines) : 0.07 (0 = régulière)
 - Wikipédia, croissance sur 12 mois relative aux autres arômes : +2 points
-- Produits Open Food Facts citant l'arôme : 105 produits, 85 marques, 23 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 15 dans la presse, 183 sur les réseaux (YouTube, Bluesky) ; 2 733 vues YouTube
+- Produits Open Food Facts citant l'arôme : 178 produits, 132 marques, 32 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 41 dans la presse, 1172 sur les réseaux (YouTube, Bluesky) ; 429 100 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Stable
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [rss] 2026-11-11 : « Paris Baguette shares Thanksgiving, winter holiday lineup »
-- [google_news] 2026-11-11 : « Spiced Pumpkin Cheesecake: Managing Egg Incorporation to Prevent Cracking »
-- [google_news] 2026-11-11 : « Labor Day 2026 deals: Score free food from Cheesecake Factory, Krispy Kreme, 7-Eleven, and more »
-- [google_news] 2026-11-11 : « 1 million sold — Tokyo’s Mr. CHEESECAKE pop-up opens in Singapore »
-- [google_news] 2026-11-10 : « Where To Find The Best Slice Of Cheesecake In Every US State »
-- [google_news] 2026-11-10 : « How One Ordering Hack Gives Texas Roadhouse Cheesecake A Warm, Decadent Upgrade »
+- [youtube] 2026-11-23 : « 🫐🍋Sweet, tangy, and bursting with delicious flavor in every bite. 😍💜#BlueberryLemonCheesecake »
+- [youtube] 2026-11-23 : « Burnt cheesecake with Lager? How dies it taste? #ticsandthoughts #weird #tourettesyndrome »
+- [youtube] 2026-11-23 : « Irresistible Orange Cheesecake Slice with Glossy Citrus Glaze & Whipped Cream | Dessert #Shorts »
+- [youtube] 2026-11-23 : « Eggless Strawberry Cheesecake Recipe 🍓✨No-Bake & Super Easy #shorts »
+- [youtube] 2026-11-23 : « घर बैठे शुरू करें ये शानदार Food Business 😍 | #shorts #businessideas #rupeerise #youtubeshorts »
+- [youtube] 2026-11-23 : « Flourless Brownie Cheesecake 🍫🤎 | Rich, Fudgy & Irresistible Chocolate Dessert! #ytshorts »
 
 ## 4. Points de vigilance (calculés à partir des données)
 
@@ -36,4 +36,4 @@
 
 ## 5. Question de simulation
 
-Simuler, sur 12 mois, la réaction de quatre profils de consommateurs (jeune adulte curieux de nouveautés, parent qui fait les courses de la semaine, consommateur attentif à la santé et au « clean label », acheteur de la grande distribution) au lancement de produits à l'arôme **Cheesecake** dans le rayon « Produits nutritionnels et sportifs ». En s'appuyant sur les signaux et les points de vigilance ci-dessus, l'arôme dépasse-t-il l'effet de curiosité des premières semaines ? Quels arguments favorisent ou freinent le réachat ?
+Simuler, sur 12 mois, la réaction de quatre profils de consommateurs (jeune adulte curieux de nouveautés, parent qui fait les courses de la semaine, consommateur attentif à la santé et au « clean label », acheteur de la grande distribution) au lancement de produits à l'arôme **Cheesecake** dans le rayon « Biscuits et pâtisseries ». En s'appuyant sur les signaux et les points de vigilance ci-dessus, l'arôme dépasse-t-il l'effet de curiosité des premières semaines ? Quels arguments favorisent ou freinent le réachat ?

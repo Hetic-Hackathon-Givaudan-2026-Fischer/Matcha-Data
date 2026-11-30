@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "basil",
+ "aroma_name": "Basilic",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.235137,
+  "central": 0.049969,
+  "bas": -0.122705
+ },
+ "textes": {
+  "haut": "Le basilic progresserait de +24 % sur un an ; ce scénario suppose une reprise fulgurante des recherches après une période initiale de fléchissement.",
+  "central": "Le basilic progresserait de +5 % sur un an ; ce scénario suppose une stabilisation progressive des recherches après une baisse initiale.",
+  "bas": "Le basilic reculerait de -12 % sur un an ; ce scénario suppose un intérêt qui retombe après une légère baisse initiale.",
+  "a_surveiller": "Les recherches pour le basilic progresseraient de -3 % dans 3 mois ; ce signal pencherait vers le scénario central. La confiance restant incertaine, il faudra surveiller de près l'évolution des tendances."
+ },
+ "signaux": [],
+ "facts": "Arôme : Basilic (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +5 %, scénario haut +24 %, scénario bas -12 % (fourchette à 80 %).\nDans 3 mois : -3 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 38.0,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "cranberry",
+ "aroma_name": "Canneberge",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.134238,
+  "central": 0.044514,
+  "bas": -0.01838
+ },
+ "textes": {
+  "haut": "Le canneberge progresserait de +13 % sur un an ; ce scénario suppose une reprise des recherches après une période de flottement.",
+  "central": "Le canneberge progresserait de +4 % sur un an ; ce scénario suppose une stabilité des recherches avec une direction non tranchée à court terme.",
+  "bas": "Le canneberge reculerait de -2 % sur un an ; ce scénario suppose une poursuite de la tendance à la baisse observée ces derniers mois.",
+  "a_surveiller": "Les recherches pour le canneberge progresseraient de +4 % dans 3 mois ; ce signal penche vers un scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Canneberge (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +4 %, scénario haut +13 %, scénario bas -2 % (fourchette à 80 %).\nDans 3 mois : +4 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 71.8,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

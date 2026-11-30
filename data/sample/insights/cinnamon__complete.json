@@ -4,19 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": 10.0,
-  "buzz_score": 89,
+  "buzz_score": 91,
   "trend_score": 84,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Cannelle est installé dans le portefeuille, stable depuis 3 mois.",
-  "evolution_explanation": "La tendance actuelle de Cannelle est stable, reflétant une irrégularité de la courbe faible et une croissance relative élevée.",
-  "business_opportunity": "Hypothèse : Cannelle pourrait potentiellement représenter une nouvelle tendance, car il est particulièrement visible et a une dynamique de recherche élevée.",
-  "recommendation": "Maintenir Cannelle dans le portefeuille, en continuant d'investir dans sa promotion et de l'optimiser pour les marchés à venir.",
+  "trend_summary": "Cannelle, arôme épice stable, n'a pas connu de hausse ni de baisse marquée sur les trois derniers mois.",
+  "evolution_explanation": "La dynamique de l'arôme de canelle est restée stable, sans signe de nouvelle tendance. Les recherches Google ont montré une augmentation de 10 % sur trois mois, mais cette progression est considérée comme irrégulière.",
+  "business_opportunity": "Hypothèse : La cannelle pourrait être utilisée dans de nouveaux produits innovants, comme les chips à protéines ou les shots de whiskey, pour capitaliser sur sa visibilité et sa présence dans divers types de produits.",
+  "recommendation": "Maintenir la cannelle dans le portefeuille d'arômes, en explorant de nouvelles applications et produits pour profiter de sa dynamique de recherche et de sa présence dans divers segments de marché.",
   "key_drivers": [
-    "Recherche stable sur les 3 derniers mois",
-    "10% croissance sur 3 mois",
-    "8% croissance par rapport à l'an dernier",
-    "16 articles de presse, 207 posts sur les réseaux, 18 837 vues YouTube"
+    "Les recherches Google pour l'arôme de canelle sont plus dynamiques que 84 % des autres arômes, mais cette tendance n'est pas clairement en hausse.",
+    "La cannelle est présente dans divers types de produits, notamment 19 % de biscuits et pâtisseries, 14 % de céréales et produits du petit-déjeuner, et 14 % de plats préparés et produits traiteurs.",
+    "Les médias ont montré une attention particulière à l'arôme de canelle, avec 50 articles de presse, 1 097 posts sur les réseaux sociaux et 844 169 vues sur YouTube.",
+    "Le buzz score de la cannelle est élevé, avec 91/100, ce qui signifie qu'elle est plus visible que 91 % des autres arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -50,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 16.5,
+  "llm_seconds": 104.9,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

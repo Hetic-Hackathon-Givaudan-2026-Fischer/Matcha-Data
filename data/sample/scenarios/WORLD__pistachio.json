@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "pistachio",
+ "aroma_name": "Pistache",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.239668,
+  "central": -0.002611,
+  "bas": -0.189978
+ },
+ "textes": {
+  "haut": "Les recherches pour l'arôme de pistache progresseraient de +24 % sur un an ; ce scénario suppose un regain d'intérêt après une période de flottement initial.",
+  "central": "Les recherches pour l'arôme de pistache resteraient stables sur un an, progressant de +0 % ; ce scénario suppose une continuité des recherches sans grandes variations.",
+  "bas": "Les recherches pour l'arôme de pistache reculeraient de -19 % sur un an ; ce scénario suppose un déclin des recherches après une baisse initiale.",
+  "a_surveiller": "Les recherches pour l'arôme de pistache progresseraient de -7 % dans 3 mois, indiquant une direction non tranchée mais une certaine incertitude. Ce scénario pencherait vers le scénario central à long terme."
+ },
+ "signaux": [],
+ "facts": "Arôme : Pistache (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +0 %, scénario haut +24 %, scénario bas -19 % (fourchette à 80 %).\nDans 3 mois : -7 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 92.5,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

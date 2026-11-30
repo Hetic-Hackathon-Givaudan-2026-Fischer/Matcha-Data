@@ -1,0 +1,28 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "blueberry",
+ "aroma_name": "Myrtille",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.208241,
+  "central": 0.080411,
+  "bas": -0.061893
+ },
+ "textes": {
+  "haut": "Les recherches pour l'arôme de myrtille progresseraient de +21 % sur un an ; ce scénario suppose une croissance continue et accélérée des intérêts en ligne.",
+  "central": "Les recherches pour l'arôme de myrtille progresseraient de +8 % sur un an ; ce scénario suppose une augmentation modérée mais constante des recherches en ligne.",
+  "bas": "Les recherches pour l'arôme de myrtille reculerait de -6 % sur un an ; ce scénario suppose un intérêt qui retombe.",
+  "a_surveiller": "Les recherches pour l'arôme de myrtille progresseraient de +16 % dans les trois prochains mois ; la direction est à la hausse avec une confiance sûre. De plus, le verdict de durabilité est positif avec une probabilité durable de 60 %, ce qui pencherait vers le scénario central."
+ },
+ "signaux": [
+  "verdict durable"
+ ],
+ "facts": "Arôme : Myrtille (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +8 %, scénario haut +21 %, scénario bas -6 % (fourchette à 80 %).\nDans 3 mois : +16 % ; direction hausse, confiance sûre.\nHausse en cours depuis 2026-09 : verdict de durabilité « durable » (probabilité durable 60 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 148.0,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

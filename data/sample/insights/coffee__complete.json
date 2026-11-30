@@ -5,17 +5,18 @@
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -11.3,
   "buzz_score": 100,
-  "trend_score": 67,
+  "trend_score": 66,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Café, arôme torrefié, est stable, installé dans le portefeuille.",
-  "evolution_explanation": "La dynamique actuelle de café reflète une tendance stable, sans signe de nouvelle tendance ou de hausse significative.",
-  "business_opportunity": "Hypothèse : L'arôme café pourrait potentiellement bénéficier d'une attention accrue, même si la tendance n'est pas encore visible.",
-  "recommendation": "Maintenir l'arôme café dans le portefeuille, en continuant de suivre la dynamique des recherches et des tendances.",
+  "trend_summary": "Le café reste stable, sans hausse ni baisse marquée sur les 3 derniers mois.",
+  "evolution_explanation": "Cette stabilité est justifiée par des recherches stables sur les 3 derniers mois et une présence constante dans les boissons, ce qui indique qu'il s'agit d'un arôme installé et à maintenir dans le portefeuille.",
+  "business_opportunity": "Hypothèse : Le café pourrait être une bonne cible pour des collaborations avec des marques de boissons émergentes, en profitant de sa forte visibilité.",
+  "recommendation": "Maintenir le café dans le portefeuille et surveiller les collaborations avec des marques de boissons pour profiter de sa notoriété.",
   "key_drivers": [
-    "Recherche Google : -11% sur 3 mois, +16% par rapport à l'an dernier, irrégularité faible.",
-    "Buzz score : 100/100, plus visible que 100% des arômes.",
-    "Trend score : 67/100, recherches plus dynamiques que 67% des arômes."
+    "Les recherches Google pour le café ont baissé de 11 % sur 3 mois mais sont plus dynamiques que 66 % des autres arômes.",
+    "Le café est présent dans 73 % des produits à base de boissons, ce qui le positionne comme un arôme essentiel.",
+    "Les médias ont montré une attention particulière au café avec 290 articles de presse et 3 473 894 vues YouTube sur 30 jours.",
+    "Le café est plus visible que 100 % des autres arômes, ce qui souligne sa notoriété."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 18.0,
+  "llm_seconds": 94.4,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

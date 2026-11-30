@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "pickle",
+ "aroma_name": "Cornichon",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.193023,
+  "central": 0.032093,
+  "bas": -0.151008
+ },
+ "textes": {
+  "haut": "Le cornichon progresserait de +19 % sur un an ; ce scénario suppose une reprise des recherches après une période de flottement.",
+  "central": "Le cornichon progresserait de +3 % sur un an ; ce scénario suppose une continuité des recherches avec une légère augmentation.",
+  "bas": "Le cornichon reculerait de -15 % sur un an ; ce scénario suppose un ralentissement des recherches après une augmentation initiale.",
+  "a_surveiller": "Les recherches pour le cornichon progresseraient de +6 % dans 3 mois ; ce signal penche vers un scénario central à court terme, avec une confiance incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Cornichon (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +3 %, scénario haut +19 %, scénario bas -15 % (fourchette à 80 %).\nDans 3 mois : +6 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 91.0,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

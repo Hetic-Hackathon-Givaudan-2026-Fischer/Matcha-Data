@@ -4,19 +4,19 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -27.3,
-  "buzz_score": 66,
+  "buzz_score": 76,
   "trend_score": 9,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "L'arôme Framboise est en baisse, avec une réduction de 27% sur les 3 derniers mois et -19% par rapport à l'an dernier.",
-  "evolution_explanation": "Cette baisse est principalement due à une réduction des recherches sur les 3 derniers mois, ce qui justifie la baisse de l'intérêt pour ce produit.",
-  "business_opportunity": "Hypothèse : L'arôme Framboise pourrait bénéficier d'une reprise de l'intérêt si des signaux de reprise sont observés dans les données.",
-  "recommendation": "Hypothèse : Lancer un nouveau projet pourrait être potentiellement bénéfique si des signaux de reprise sont observés dans les données.",
+  "trend_summary": "Framboise en baisse — recherches en baisse sur les 3 derniers mois.",
+  "evolution_explanation": "L'arôme de framboise a connu une baisse des recherches sur les 3 derniers mois, ce qui peut être justifié par une diminution des activités de recherche en ligne et une attention des médias moindre.",
+  "business_opportunity": "Hypothèse : La baisse des recherches pourrait être temporaire, il serait prudent de surveiller les tendances à court terme pour déterminer si une opportunité se profile.",
+  "recommendation": "Ne lancer de nouveau projet sans signal de reprise avant un an.",
   "key_drivers": [
-    "Recherches en baisse : -27% sur 3 mois et -19% par rapport à l'an dernier",
-    "Médias : 7 articles de presse, 125 posts sur les réseaux, 6 436 vues YouTube",
-    "Buzz score : 66/100",
-    "Trend score : 9/100"
+    "Les recherches Google ont diminué de -27 % sur 3 mois.",
+    "Le trend score est de 9/100, ce qui signifie que les recherches sont plus dynamiques que seulement 9 % des arômes.",
+    "Les vues Wikipédia baissent globalement d'environ -24 % en un an.",
+    "Le nombre de produits où l'arôme est présent est de 755, ce qui est un chiffre relativement stable mais ne reflète pas une forte dynamique."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -50,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 17.5,
+  "llm_seconds": 69.6,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

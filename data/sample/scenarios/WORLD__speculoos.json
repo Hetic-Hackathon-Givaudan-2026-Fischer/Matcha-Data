@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "speculoos",
+ "aroma_name": "Spéculoos",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.245652,
+  "central": 0.045785,
+  "bas": -0.076459
+ },
+ "textes": {
+  "haut": "Le spéculoos progresserait de +25 % sur un an ; ce scénario suppose une reprise significative des recherches après une période d'incertitude.",
+  "central": "Le spéculoos progresserait de +5 % sur un an ; ce scénario suppose une stabilisation des recherches après une légère augmentation initiale.",
+  "bas": "Le spéculoos reculerait de -8 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches observée au cours des trois derniers mois.",
+  "a_surveiller": "Les recherches pour le spéculoos progresseraient de 1 % dans les trois prochains mois, indiquant une possible reprise. Cela pencherait vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Spéculoos (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +5 %, scénario haut +25 %, scénario bas -8 % (fourchette à 80 %).\nDans 3 mois : +1 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 40.2,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

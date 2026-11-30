@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "hibiscus",
+ "aroma_name": "Hibiscus",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.255181,
+  "central": 0.021449,
+  "bas": -0.16452
+ },
+ "textes": {
+  "haut": "L'intérêt pour l'arôme de hibiscus progresserait de +26 % sur un an ; ce scénario suppose une reprise fulgurante des recherches après une période d'incertitude.",
+  "central": "L'intérêt pour l'arôme de hibiscus progresserait de +2 % sur un an ; ce scénario suppose une stabilité des recherches après une baisse initiale.",
+  "bas": "L'intérêt pour l'arôme de hibiscus reculerait de -16 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches observée à court terme.",
+  "a_surveiller": "Les recherches pour l'arôme de hibiscus progresseraient à 3 mois, indiquant une possible reprise après une baisse initiale ; cela pencherait vers le scénario haut. La confiance des recherches reste incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Hibiscus (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +26 %, scénario bas -16 % (fourchette à 80 %).\nDans 3 mois : -5 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 49.9,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

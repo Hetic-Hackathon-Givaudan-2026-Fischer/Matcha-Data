@@ -4,18 +4,18 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -42.8,
-  "buzz_score": 51,
-  "trend_score": 9,
+  "buzz_score": 67,
+  "trend_score": 10,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Pastèque en baisse : -43% sur 3 mois et -6% par rapport à l'an dernier.",
-  "evolution_explanation": "Cette baisse est due à une réduction des recherches sur les 3 derniers mois, reflétant une diminution de l'intérêt pour le produit.",
-  "business_opportunity": "Hypothèse : L'intérêt recule, ce qui signifie que Givaudan devrait réfléchir à lancer un nouveau projet pour reprendre l'attention.",
-  "recommendation": "Hypothèse : Lancer un nouveau projet pour le Pastèque pourrait réinitialiser l'intérêt et renouer la dynamique.",
+  "trend_summary": "Pastèque : en baisse — recherches en baisse sur les 3 derniers mois.",
+  "evolution_explanation": "Cette baisse est justifiée par une réduction significative des recherches sur Google, qui a diminué de 43 % sur 3 mois. De plus, la dynamique des recherches est plus faible que 10 % des arômes, indiquant une irrégularité de la courbe.",
+  "business_opportunity": "Hypothèse : La diminution des recherches pourrait être temporaire, il serait prudent de surveiller les tendances à court terme pour évaluer la possibilité d'un redressement.",
+  "recommendation": "N'engager de nouveau projet pour l'arôme pastèque sans signal de reprise des recherches.",
   "key_drivers": [
-    "Recherches en baisse : -43% sur 3 mois et -6% par rapport à l'an dernier.",
-    "Médias sur 30 jours : 4 articles de presse, 138 posts sur les réseaux, 300 vues YouTube.",
-    "Buzz score : 51/100 (plus visible que 51% des arômes)."
+    "Les recherches Google ont diminué de 43 % sur 3 mois.",
+    "La dynamique des recherches est plus faible que 10 % des arômes.",
+    "Les vues Wikipédia baissent globalement de -24 % en un an."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +49,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 17.0,
+  "llm_seconds": 73.6,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

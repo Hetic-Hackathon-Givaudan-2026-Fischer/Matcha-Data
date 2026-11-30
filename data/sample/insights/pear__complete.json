@@ -4,18 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": 9.6,
-  "buzz_score": 63,
+  "buzz_score": 56,
   "trend_score": 63,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Poire est stable, à maintenir dans le portefeuille.",
-  "evolution_explanation": "Les données montrent une tendance stable, avec une légère irrégularité de la courbe. Les recherches sur le Poire sont stables, indiquant une tendance stable.",
-  "business_opportunity": "Hypothèse : La tendance actuelle sur le Poire pourrait être un signal d'une nouvelle tendance, nécessitant une étude approfondie pour identifier les facteurs qui la provoquent.",
-  "recommendation": "Maintenir le Poire dans le portefeuille actuel, en continuant d'investir dans sa promotion et de l'adapter aux tendances actuelles.",
+  "trend_summary": "L'arôme de poire est stable — les recherches sur ce type d'arôme ont été stables sur les 3 derniers mois.",
+  "evolution_explanation": "Les recherches Google pour l'arôme de poire ont augmenté de 10 % sur 3 mois, mais ont baissé de 1 % par rapport à l'an dernier. Cette irrégularité de la courbe suggère que l'arôme de poire est bien installé et n'indique pas de nouvelle tendance.",
+  "business_opportunity": "Hypothèse : L'arôme de poire pourrait être utilisé dans de nouveaux types de produits pour capitaliser sur sa stabilité et sa présence déjà forte dans les boissons.",
+  "recommendation": "Maintenir l'arôme de poire dans le portefeuille et explorer de nouvelles applications dans les produits non boissons pour profiter de sa stabilité.",
   "key_drivers": [
-    "Poire est présent dans 46% des produits de boissons et 12% des produits laitiers.",
-    "Le Poire a un buzz score de 63/100, plus visible que 63% des arômes.",
-    "Il y a eu une croissance de 11 articles de presse et 166 posts sur les réseaux sociaux, et 465 vues YouTube."
+    "Les recherches Google pour l'arôme de poire sont plus dynamiques que 63 % des arômes, ce qui montre une certaine attention des consommateurs.",
+    "L'arôme de poire est présent dans 52 % des boissons, ce qui en fait un élément important du portefeuille.",
+    "Il y a 17 articles de presse et 694 posts sur les réseaux sociaux sur l'arôme de poire au cours des 30 derniers jours, ce qui montre une certaine visibilité.",
+    "Le buzz score de l'arôme de poire est de 56/100, ce qui signifie qu'il est plus visible que 56 % des arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 18.0,
-  "llm_attempts": 1,
+  "llm_seconds": 164.2,
+  "llm_attempts": 2,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

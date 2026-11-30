@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "chocolate",
+ "aroma_name": "Chocolat",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.156106,
+  "central": 0.034784,
+  "bas": -0.071105
+ },
+ "textes": {
+  "haut": "Le chocolat progresserait de +16 % sur un an ; ce scénario suppose une forte reprise des recherches. L'intérêt pour le chocolat augmenterait de manière significative.",
+  "central": "Le chocolat progresserait de +3 % sur un an ; ce scénario suppose une stabilisation des recherches. L'intérêt pour le chocolat resterait stable.",
+  "bas": "Le chocolat reculerait de -7 % sur un an ; ce scénario suppose un ralentissement des recherches. L'intérêt pour le chocolat diminuerait légèrement.",
+  "a_surveiller": "Les recherches pour le chocolat progresseraient de [CHIFFRE] dans 3 mois, avec une direction non tranchée et une confiance incertaine. Ce scénario pencherait vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Chocolat (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +3 %, scénario haut +16 %, scénario bas -7 % (fourchette à 80 %).\nDans 3 mois : +3 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 37.7,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

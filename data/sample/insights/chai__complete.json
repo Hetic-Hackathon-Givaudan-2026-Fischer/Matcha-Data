@@ -4,18 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": 6.7,
-  "buzz_score": 63,
-  "trend_score": 91,
+  "buzz_score": 58,
+  "trend_score": 90,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Chaï est stable, à maintenir dans le portefeuille.",
-  "evolution_explanation": "La dynamique actuelle de Chaï est stable, reflétant une recherche stable sur les 3 derniers mois. Cette stabilité indique que Chaï est installé dans le marché et ne nécessite pas d'ajustements.",
-  "business_opportunity": "Hypothèse : Chaï pourrait potentiellement devenir une tendance future si la dynamique de recherche persiste.",
-  "recommendation": "Maintenir Chaï dans le portefeuille et surveiller sa dynamique de recherche pour une possible tendance future.",
+  "trend_summary": "Chaï est stable, avec des recherches stables sur les 3 derniers mois.",
+  "evolution_explanation": "La dynamique des recherches est à la hausse (+21 % par rapport à l'an dernier), mais l'irrégularité de la courbe suggère une irrégularité temporaire. Les médias et les réseaux sociaux montrent une attention modérée, tandis que les vues YouTube sont élevées.",
+  "business_opportunity": "Hypothèse : La présence élevée des vues YouTube indique une forte consommation de contenu lié au chaï, ce qui peut être exploité pour des partenariats avec des créateurs de contenu.",
+  "recommendation": "Maintenir le chaï dans le portefeuille et surveiller les tendances YouTube pour des opportunités de marketing.",
   "key_drivers": [
-    "Recherche : +7% sur 3 mois et +21% par rapport à l'an dernier",
-    "Buzz score : 63/100 (plus visible que 63% des arômes)",
-    "Trend score : 91/100 (recherches plus dynamiques que 91% des arômes)"
+    "Les recherches Google ont augmenté de +21 % par rapport à l'an dernier.",
+    "86 % des produits contiennent des boissons à base de chaï.",
+    "Les vues YouTube sont élevées avec 145 997 vues sur 30 jours.",
+    "Le buzz score est de 58/100, ce qui signifie que l'arôme est plus visible que 58 % des autres arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 17.3,
+  "llm_seconds": 76.3,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

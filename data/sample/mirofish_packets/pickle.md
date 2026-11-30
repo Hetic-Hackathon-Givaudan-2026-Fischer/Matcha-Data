@@ -2,8 +2,8 @@
 
 - **Identifiant** : `pickle`
 - **Famille aromatique** : fermente
-- **Types de produits** : Snacks et produits apéritifs (67 %), Plats préparés et produits traiteur (17 %), Sauces et condiments (10 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Snacks et produits apéritifs (51 %), Sauces et condiments (20 %), Plats préparés et produits traiteur (18 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -11,24 +11,24 @@
 - Recherches Google (13 dernières semaines vs les 13 précédentes) : -6 %
 - Recherches Google vs la même période l'an dernier : +13 %
 - Irrégularité de la courbe (volatilité sur 26 semaines) : 0.08 (0 = régulière)
-- Wikipédia, croissance sur 12 mois relative aux autres arômes : +28 points
-- Produits Open Food Facts citant l'arôme : 63 produits, 53 marques, 10 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 15 dans la presse, 182 sur les réseaux (YouTube, Bluesky) ; 1 274 vues YouTube
+- Wikipédia, croissance sur 12 mois relative aux autres arômes : +27 points
+- Produits Open Food Facts citant l'arôme : 101 produits, 84 marques, 16 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 58 dans la presse, 1195 sur les réseaux (YouTube, Bluesky) ; 793 394 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Stable
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-12 : « The Holiday Party Appetizers Our Editors Always Make, Including Fried Pickle Dip, Cheesy Gougères, and More »
-- [google_news] 2026-11-11 : « Pickle beer to pistachio spritzes: Food flavours shake up drinks »
-- [google_news] 2026-11-11 : « Six Ways to Celebrate National Pickle Day »
-- [google_news] 2026-11-11 : « Buffalo Wild Wings pickle menu adds pickle wings and chipotle pickle chips »
-- [google_news] 2026-11-10 : « Pickle Menu drink Specials: Buffalo Wild Wings Adds Sauce, Chips and $6 Margarita »
-- [google_news] 2026-11-10 : « B-Dubs Adds Pickle Sauce Wings and a $6 Pickle Margarita »
+- [youtube] 2026-11-23 : « 🌶️ Tiny Guava, BIG Flavor! | Mini Spicy Guava Pickle Making »
+- [youtube] 2026-11-22 : « Cheetos Dill Pickle Puffs🌶️🌶️🌶️ #snackreview #snacks »
+- [youtube] 2026-11-22 : « Holiday Party Mix Gift Recipes: Zesty Dill Pickle Garlic Butter Pretzels #dillpicklepretzels #season »
+- [youtube] 2026-11-22 : « Easy Uncle Dan’s Dill Pickle Dip! 🥒🥄🥣 »
+- [youtube] 2026-11-22 : « PAUSE! That Pickle Crunch Changes The Entire Flavor?! 🤤🥪 #Shorts #RoadTo500subs #fyp »
+- [youtube] 2026-11-22 : « 🍯 How To Make Authentic Kerala Jackfruit Pickle »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

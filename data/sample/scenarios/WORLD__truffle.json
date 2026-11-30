@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "truffle",
+ "aroma_name": "Truffe",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.195849,
+  "central": 0.030063,
+  "bas": -0.112468
+ },
+ "textes": {
+  "haut": "La truffe progresserait de +20 % sur un an ; ce scénario suppose une reprise des recherches après une période de flottement. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "central": "La truffe progresserait de +3 % sur un an ; ce scénario suppose une stabilité des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "bas": "La truffe reculerait de -11 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois, ce qui pencherait vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Truffe (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +3 %, scénario haut +20 %, scénario bas -11 % (fourchette à 80 %).\nDans 3 mois : -2 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 96.7,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

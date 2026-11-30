@@ -2,8 +2,8 @@
 
 - **Identifiant** : `marshmallow`
 - **Famille aromatique** : gourmand
-- **Types de produits** : Confiseries (44 %), Chocolats et produits chocolatés (26 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Confiseries (46 %), Chocolats et produits chocolatés (20 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -11,24 +11,24 @@
 - Recherches Google (13 dernières semaines vs les 13 précédentes) : -6 %
 - Recherches Google vs la même période l'an dernier : -1 %
 - Irrégularité de la courbe (volatilité sur 26 semaines) : 0.08 (0 = régulière)
-- Wikipédia, croissance sur 12 mois relative aux autres arômes : +1 points
-- Produits Open Food Facts citant l'arôme : 64 produits, 35 marques, 17 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 6 dans la presse, 128 sur les réseaux (YouTube, Bluesky) ; 0 vues YouTube
+- Wikipédia, croissance sur 12 mois relative aux autres arômes : -0 points
+- Produits Open Food Facts citant l'arôme : 128 produits, 64 marques, 25 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 17 dans la presse, 764 sur les réseaux (YouTube, Bluesky) ; 609 096 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Stable
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-10 : « Starbucks is adding marshmallow drinks and a new Frappuccino to its holiday menu in December »
-- [google_news] 2026-11-10 : « Starbucks announces Snowcap Marshmallow drinks for holiday lineup »
-- [google_news] 2026-11-09 : « Starbucks Will Debut Snowcap Marshmallow Drinks and Merry Berry Frappuccino »
-- [google_news] 2026-11-09 : « Starbucks Snowcap Marshmallow drink lineup and Bearista Glass Cold Cup: release date »
-- [google_news] 2026-11-09 : « Starbucks unveils Snowcap Marshmallow drink collection and new holiday Frappuccino coming in December »
-- [google_news] 2026-11-07 : « Le retour en grâce de l’ourson guimauve, cette douceur d’enfance qui fait le bonheur des chocolatiers dans les Deux-Sèvres »
+- [youtube] 2026-11-23 : « Банановый маршмеллоу с шоколадом из Кореи! 🇰🇷 »
+- [google_news] 2026-11-22 : « La folie des oursons à la guimauve : découvrez les meilleures créations à glisser sous le sapin »
+- [google_news] 2026-11-21 : « Recipe Exchange: Hog & Hominy’s sweet potato puree with marshmallow and pecans »
+- [youtube] 2026-11-21 : « The Top 5 Best Blue Snacks in 2026 - Must Watch Before Buying! »
+- [google_news] 2026-11-20 : « Clarks reduces £27 trainers with 'marshmallow soft' soles in eight beautiful colours »
+- [youtube] 2026-11-20 : « Hawaiian Punch Marshmallow Clouds Flavor Test Taste »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

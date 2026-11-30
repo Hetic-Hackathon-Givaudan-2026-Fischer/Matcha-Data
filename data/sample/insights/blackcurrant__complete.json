@@ -4,17 +4,18 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 28,
+  "buzz_score": 20,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Cassis, famille fruits rouges, difficile à évaluer. Trop peu de recherches pour conclure.",
-  "evolution_explanation": "La dynamique actuelle de Cassis est difficile à évaluer. Il manque de données pour déterminer si la tendance est en hausse ou en baisse.",
-  "business_opportunity": "Hypothèse : La dynamique actuelle de Cassis pourrait influencer la croissance des produits associés, notamment dans les segments de confiseries et boissons.",
-  "recommendation": "Il est recommandé de continuer à surveiller la tendance de Cassis et de mettre en place des stratégies marketing adaptées aux tendances observées.",
+  "trend_summary": "Cassis fait partie de la famille des fruits rouges, mais il est difficile d'évaluer sa dynamique actuelle en raison du manque de données solides.",
+  "evolution_explanation": "Le manque de recherches en ligne et l'irrégularité de la courbe sur Google Trends ne permettent pas de déterminer s'il y a une tendance fiable.",
+  "business_opportunity": "Hypothèse : La présence de cassis dans divers types de produits suggère une certaine flexibilité de l'arôme, ce qui pourrait être exploité pour diversifier les applications.",
+  "recommendation": "Compléter la veille avant toute décision concernant l'arôme cassis.",
   "key_drivers": [
-    "Boissons : 40% des produits",
-    "Confiseries : 24% des produits"
+    "Il y a 360 produits en rayon, 195 marques et 43 pays impliqués dans l'utilisation de l'arôme cassis.",
+    "L'arôme est présent dans 36% de boissons, 24% de confiseries et 13% de céréales et produits du petit-déjeuner.",
+    "Sur les 30 derniers jours, il y a eu 6 articles de presse, 65 posts sur les réseaux sociaux et 6 446 vues sur YouTube."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 14.8,
-  "llm_attempts": 1,
+  "llm_seconds": 157.4,
+  "llm_attempts": 2,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

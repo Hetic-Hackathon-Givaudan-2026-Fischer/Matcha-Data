@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "pumpkin_spice",
+ "aroma_name": "Pumpkin spice",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.912595,
+  "central": 0.233173,
+  "bas": -0.593513
+ },
+ "textes": {
+  "haut": "Le pumpkin spice progresserait de +91 % sur un an ; ce scénario suppose une forte reprise des recherches après une baisse initiale.",
+  "central": "Le pumpkin spice progresserait de +23 % sur un an ; ce scénario suppose une reprise progressive des recherches après une légère baisse initiale.",
+  "bas": "Le pumpkin spice reculerait de -59 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches observée dans les trois premiers mois.",
+  "a_surveiller": "Les recherches pour pumpkin spice progresseraient dans les trois prochains mois, indiquant une possible reprise de l'intérêt. Cela pencherait vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Pumpkin spice (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +23 %, scénario haut +91 %, scénario bas -59 % (fourchette à 80 %).\nDans 3 mois : -2 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 35.2,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

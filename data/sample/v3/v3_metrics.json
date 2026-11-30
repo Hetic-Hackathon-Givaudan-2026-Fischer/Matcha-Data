@@ -1,0 +1,229 @@
+{
+  "split": "2019-01-01",
+  "train": {
+    "cas": 4140,
+    "durables": 3330,
+    "aromes": 101,
+    "periode": [
+      "2005-03-01",
+      "2018-12-01"
+    ]
+  },
+  "test": {
+    "cas": 2922,
+    "durables": 2207,
+    "aromes": 101,
+    "periode": [
+      "2019-01-01",
+      "2025-10-01"
+    ],
+    "aromes_jamais_vus": 1
+  },
+  "modeles": {
+    "hasard": {
+      "balanced_accuracy": 0.501,
+      "buzz_detectes": 0.524,
+      "durables_reconnus": 0.477,
+      "roc_auc": 0.496,
+      "seuil": 0.5
+    },
+    "V1 (gros pic = buzz)": {
+      "balanced_accuracy": 0.511,
+      "buzz_detectes": 0.428,
+      "durables_reconnus": 0.594,
+      "roc_auc": 0.511,
+      "balanced_accuracy_ic95": [
+        0.483,
+        0.537
+      ],
+      "roc_auc_ic95": [
+        0.483,
+        0.537
+      ],
+      "tirages": 500,
+      "seuil": 0.5
+    },
+    "V2 (forme de la courbe)": {
+      "balanced_accuracy": 0.555,
+      "buzz_detectes": 0.484,
+      "durables_reconnus": 0.626,
+      "roc_auc": 0.577,
+      "balanced_accuracy_ic95": [
+        0.531,
+        0.576
+      ],
+      "roc_auc_ic95": [
+        0.548,
+        0.606
+      ],
+      "tirages": 500,
+      "seuil": 0.5
+    },
+    "V3 régression logistique (version du 18/11 matin)": {
+      "balanced_accuracy": 0.601,
+      "buzz_detectes": 0.656,
+      "durables_reconnus": 0.545,
+      "roc_auc": 0.632,
+      "balanced_accuracy_ic95": [
+        0.576,
+        0.624
+      ],
+      "roc_auc_ic95": [
+        0.602,
+        0.663
+      ],
+      "tirages": 500,
+      "seuil": 0.5
+    },
+    "V3 final (extra-trees, gagnant du benchmark)": {
+      "balanced_accuracy": 0.612,
+      "buzz_detectes": 0.684,
+      "durables_reconnus": 0.539,
+      "roc_auc": 0.647,
+      "balanced_accuracy_ic95": [
+        0.589,
+        0.636
+      ],
+      "roc_auc_ic95": [
+        0.619,
+        0.676
+      ],
+      "tirages": 500,
+      "seuil": 0.5
+    }
+  },
+  "validation_stricte": {
+    "principe": "arômes jamais vus ET années jamais vues (5 groupes d'arômes)",
+    "cas": 2922,
+    "modeles": {
+      "V1 (gros pic = buzz)": {
+        "balanced_accuracy": 0.511,
+        "buzz_detectes": 0.428,
+        "durables_reconnus": 0.594,
+        "roc_auc": 0.511
+      },
+      "V2 (forme de la courbe)": {
+        "balanced_accuracy": 0.556,
+        "buzz_detectes": 0.485,
+        "durables_reconnus": 0.626,
+        "roc_auc": 0.577,
+        "balanced_accuracy_ic95": [
+          0.53,
+          0.577
+        ],
+        "roc_auc_ic95": [
+          0.547,
+          0.605
+        ],
+        "tirages": 500
+      },
+      "V3 régression logistique (version du 18/11 matin)": {
+        "balanced_accuracy": 0.598,
+        "buzz_detectes": 0.656,
+        "durables_reconnus": 0.541,
+        "roc_auc": 0.631,
+        "balanced_accuracy_ic95": [
+          0.574,
+          0.622
+        ],
+        "roc_auc_ic95": [
+          0.601,
+          0.662
+        ],
+        "tirages": 500
+      },
+      "V3 final (extra-trees, gagnant du benchmark)": {
+        "balanced_accuracy": 0.607,
+        "buzz_detectes": 0.67,
+        "durables_reconnus": 0.544,
+        "roc_auc": 0.644,
+        "balanced_accuracy_ic95": [
+          0.581,
+          0.631
+        ],
+        "roc_auc_ic95": [
+          0.615,
+          0.674
+        ],
+        "tirages": 500
+      }
+    }
+  },
+  "validation_glissante": {
+    "principe": "réentraînement chaque année, prédiction de l'année suivante (2019-2025)",
+    "cas": 2922,
+    "modeles": {
+      "V2 (forme de la courbe)": {
+        "balanced_accuracy": 0.555,
+        "buzz_detectes": 0.505,
+        "durables_reconnus": 0.606,
+        "roc_auc": 0.576,
+        "balanced_accuracy_ic95": [
+          0.529,
+          0.579
+        ],
+        "roc_auc_ic95": [
+          0.544,
+          0.605
+        ],
+        "tirages": 500
+      },
+      "V3 régression logistique (version du 18/11 matin)": {
+        "balanced_accuracy": 0.594,
+        "buzz_detectes": 0.638,
+        "durables_reconnus": 0.551,
+        "roc_auc": 0.63,
+        "balanced_accuracy_ic95": [
+          0.57,
+          0.619
+        ],
+        "roc_auc_ic95": [
+          0.6,
+          0.659
+        ],
+        "tirages": 500
+      },
+      "V3 final (extra-trees, gagnant du benchmark)": {
+        "balanced_accuracy": 0.609,
+        "buzz_detectes": 0.676,
+        "durables_reconnus": 0.543,
+        "roc_auc": 0.647,
+        "balanced_accuracy_ic95": [
+          0.587,
+          0.633
+        ],
+        "roc_auc_ic95": [
+          0.617,
+          0.676
+        ],
+        "tirages": 500
+      }
+    }
+  },
+  "benchmark": "36 combinaisons (9 familles de modèles x 4 ensembles de variables) comparées en validation interne ; gagnant : extra-trees (voir v3_benchmark_interne.csv)",
+  "variables": {
+    "g3": "croissance des recherches : 3 derniers mois vs les 3 précédents",
+    "yoy": "croissance vs les mêmes 3 mois un an avant (neutralise la saison)",
+    "vol12": "irrégularité de la courbe sur 12 mois (écart-type / moyenne)",
+    "peak": "pic des 3 derniers mois / moyenne sur 12 mois (forme « coup de buzz »)",
+    "accel": "dernier mois / moyenne des 3 derniers mois",
+    "level": "niveau de recherche (0-100, relatif à la requête)",
+    "record": "niveau actuel / plus haut niveau jamais atteint avant (≥ 1 = record historique)",
+    "slope36": "pente de la courbe sur 3 ans (par an, relative au niveau moyen)",
+    "seasonality": "ressemblance de la courbe avec celle de l'année précédente (arôme saisonnier si proche de 1)",
+    "rise_size": "taille de la hausse en points (0-100) : 3 derniers mois - 3 précédents"
+  },
+  "importance_test": {
+    "seasonality": 0.0417,
+    "yoy": 0.0411,
+    "level": 0.0306,
+    "peak": 0.0084,
+    "accel": 0.0068,
+    "g3": 0.0059,
+    "vol12": 0.0059,
+    "record": 0.0052,
+    "rise_size": 0.0022,
+    "slope36": 0.0
+  },
+  "choix": "variables et modèle figés sur la validation interne (2005-2014 -> 2015-2018) avant de regarder le test 2019-2025"
+}

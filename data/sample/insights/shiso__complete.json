@@ -4,23 +4,21 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 9,
+  "buzz_score": 8,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Shiso, arôme de la famille Herbace, est difficile à évaluer en termes de tendance actuelle. Les données disponibles sont insuffisantes pour déterminer une dynamique claire.",
-  "evolution_explanation": "La dynamique actuelle de Shiso est difficile à évaluer car les données disponibles sont insuffisantes. Les recherches sur l'arôme sont faibles, et il n'y a pas de tendance claire observable.",
-  "business_opportunity": "Hypothèse : L'augmentation de la recherche sur Shiso pourrait potentiellement augmenter la visibilité de l'arôme, mais les données actuelles ne permettent pas de déterminer une tendance claire.",
-  "recommendation": "Hypothèse : L'augmentation de la recherche sur Shiso pourrait potentiellement augmenter la visibilité de l'arôme, mais les données actuelles ne permettent pas de déterminer une tendance claire.",
+  "trend_summary": "Shiso, bien que présent dans quelques médias et produits, n'a pas encore de tendance clairement établie.",
+  "evolution_explanation": "Le faible volume de recherche Google et le manque de produits en rayon limitent notre capacité à évaluer la dynamique de l'arôme. Les recherches et les mentions médiatiques sont irrégulières et peu nombreuses.",
+  "business_opportunity": "Hypothèse : Shiso pourrait devenir un arôme de niche avec une demande croissante, en particulier dans les sauces et condiments.",
+  "recommendation": "Compléter la veille sur l'arôme Shiso avant toute décision stratégique.",
   "key_drivers": [
-    "Volume de recherche Google Trends : 3 mois : inconnu, 1 an : inconnu, 1 an : inconnu",
-    "Marché : 2 produits en rayon, 1 marque, 2 pays",
-    "Médias : 0 articles de presse, 6 posts sur les réseaux, 0 vues YouTube"
+    "3 produits en rayon dans notre échantillon Open Food Facts : marché encore étroit.",
+    "2 441 vues YouTube sur 30 jours : présence limitée dans les médias numériques."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
-    "Peu de mentions médias et réseaux sur 30 jours : signal faible.",
     "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
   ],
   "indicator_definitions": {
@@ -51,11 +49,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 18.8,
+  "llm_seconds": 73.8,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

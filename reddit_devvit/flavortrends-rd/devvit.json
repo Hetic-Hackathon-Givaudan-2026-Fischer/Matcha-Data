@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "flavortrends-rd",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create a new post",
+        "description": "flavortrends-rd",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Example form",
+        "description": "Show a simple form",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/example-form"
+      },
+      {
+        "label": "FlavorTrends : tester la collecte",
+        "description": "Une étape de collecte (6 mots-clés)",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/flavortrends-test"
+      }
+    ]
+  },
+  "forms": {
+    "exampleForm": "/internal/form/example-submit"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "dev": {
+    "subreddit": "flavortrends_rd_dev"
+  },
+  "permissions": {
+    "reddit": true,
+    "redis": true,
+    "http": {
+      "enable": true,
+      "domains": [
+        "mntipmfymocblpgnujse.supabase.co"
+      ]
+    }
+  },
+  "scheduler": {
+    "tasks": {
+      "flavortrends-collect": {
+        "endpoint": "/internal/scheduler/flavortrends-collect",
+        "cron": "*/1 1-2 * * *"
+      }
+    }
+  },
+  "settings": {
+    "global": {
+      "ingestToken": {
+        "type": "string",
+        "label": "Jeton d'envoi FlavorTrends",
+        "isSecret": true
+      },
+      "supabaseKey": {
+        "type": "string",
+        "label": "Clé publique Supabase (publishable / anon)",
+        "isSecret": true
+      }
+    }
+  }
+}

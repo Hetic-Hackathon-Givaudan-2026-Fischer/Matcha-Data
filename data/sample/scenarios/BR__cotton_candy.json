@@ -1,0 +1,26 @@
+{
+ "geo": "BR",
+ "flavor_id": "cotton_candy",
+ "aroma_name": "Barbe à papa",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.219,
+  "central": 0.038,
+  "bas": -0.155
+ },
+ "textes": {
+  "haut": "Le barbe à papa au Brésil progresserait de +22 % sur un an ; ce scénario suppose une reprise des recherches après une baisse initiale.",
+  "central": "Le barbe à papa au Brésil progresserait de +4 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse temporaire.",
+  "bas": "Le barbe à papa au Brésil reculerait de -15 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches observée à court terme.",
+  "a_surveiller": "Les recherches pour le barbe à papa au Brésil ont baissé de 8 % dans les trois premiers mois, avec une direction non tranchée et une confiance incertaine. Ce scénario pencherait vers le bas, suggérant une poursuite de la baisse des recherches."
+ },
+ "signaux": [],
+ "facts": "Arôme : Barbe à papa (Brésil).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +4 %, scénario haut +22 %, scénario bas -15 % (fourchette à 80 %).\nDans 3 mois : -8 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 44.2,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -4,19 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -17.8,
-  "buzz_score": 73,
+  "buzz_score": 71,
   "trend_score": 53,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Le citron vert est stable, avec des recherches stables sur les 3 derniers mois.",
-  "evolution_explanation": "La tendance actuelle est stable, reflétant une installation des arômes dans le marché.",
-  "business_opportunity": "Hypothèse : La tendance actuelle indique une opportunité pour Givaudan de maintenir le citron vert dans le portefeuille, en continuant de développer sa présence dans les produits de boissons, plats préparés, sauces et condiments, et snacks et produits apéritifs.",
-  "recommendation": "Maintenir le citron vert dans le portefeuille et continuer à développer sa présence dans les produits de diverses catégories pour maintenir sa position dans le marché.",
+  "trend_summary": "Citron vert est stable — les recherches sur cet arôme restent stables sur les 3 derniers mois.",
+  "evolution_explanation": "L'arôme de citron vert n'a pas connu de hausse ni de baisse marquée, ce qui justifie son statut de produit installé. Les recherches Google montrent une irrégularité, avec une baisse de -18 % sur 3 mois, mais une augmentation de +7 % par rapport à l'an dernier, ce qui indique une dynamique fluctuante mais globalement stable.",
+  "business_opportunity": "Hypothèse : Citron vert pourrait être une option intéressante pour diversifier les gammes de boissons et de snacks, en profitant de sa visibilité et de sa dynamique des recherches.",
+  "recommendation": "Maintenir l'arôme de citron vert dans le portefeuille de Givaudan, en explorant de nouvelles applications dans les boissons et les snacks.",
   "key_drivers": [
-    "Le citron vert est présent dans 38% des produits de boissons, 16% de plats préparés et produits traiteur, 13% de sauces et condiments, et 11% de snacks et produits apéritifs.",
-    "Il y a eu une croissance de 7% sur les 3 derniers mois par rapport à l'an dernier, indiquant une croissance continue dans le marché.",
-    "Il y a eu 5 articles de presse, 151 posts sur les réseaux sociaux, et 23 572 vues YouTube, ce qui indique une attention croissante des médias.",
-    "Le citron vert a un score de tendance de 53/100, ce qui est plus dynamique que 53% des arômes."
+    "Les recherches Google montrent une baisse de -18 % sur 3 mois, ce qui est une irrégularité.",
+    "Le buzz score de 71/100 indique que l'arôme est plus visible que 71 % des autres arômes.",
+    "Le trend score de 53/100 montre que les recherches sur l'arôme sont plus dynamiques que 53 % des autres arômes.",
+    "L'arôme est présent dans 40 % des boissons, 17 % des plats préparés et produits traiteurs, 12 % des snacks et produits apéritifs, et 12 % des sauces et condiments."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -50,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 23.0,
+  "llm_seconds": 92.5,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

@@ -4,17 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -15.9,
-  "buzz_score": 22,
+  "buzz_score": 34,
   "trend_score": 20,
   "perennity_score_v2": null,
   "confidence_level": "medium",
-  "trend_summary": "Le Yuzu, arôme de la famille des agrumes, est actuellement stable, reflétant une recherche stable sur les trois derniers mois.",
-  "evolution_explanation": "Cette stabilité s'explique par les faits suivants : une diminution de 16% sur les trois derniers mois dans les recherches Google, une légère irrégularité de la courbe, et une faible attention médiatique. Ces données montrent que l'arôme n'est pas en train de se développer ou de se développer.",
-  "business_opportunity": "Hypothèse : L'arôme Yuzu pourrait potentiellement bénéficier d'une augmentation de la visibilité médiatique, car il est présent dans une brasserie japonaise innovante et a été mentionné dans un article de presse.",
-  "recommendation": "Hypothèse : L'arôme Yuzu pourrait potentiellement bénéficier d'une augmentation de la visibilité médiatique, car il est présent dans une brasserie japonaise innovante et a été mentionné dans un article de presse.",
+  "trend_summary": "Yuzu a une tendance stable sur les 3 derniers mois.",
+  "evolution_explanation": "Cette stabilité est justifiée par les recherches stables sur les 3 derniers mois, avec une présence limitée dans les produits et peu de nouveaux produits en rayon. Les recherches Google montrent une irrégularité avec une baisse de -16 % sur 3 mois, ce qui indique une dynamique variable.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait profiter d'une augmentation de la visibilité et des recherches si Yuzu devient plus populaire, en développant des produits innovants et en augmentant sa présence sur les réseaux sociaux.",
+  "recommendation": "Givaudan devrait surveiller de près les tendances de recherche et les médias pour anticiper toute augmentation de la demande potentielle.",
   "key_drivers": [
-    "Marché : 31 produits en rayon, 23 marques, 16 pays",
-    "Types de produits : Boissons (71%), Sauces et condiments (12%)"
+    "Les recherches Google ont diminué de -16 % sur 3 mois.",
+    "Il y a 47 produits en rayon pour l'arôme Yuzu, ce qui est un nombre limité.",
+    "Le buzz score de Yuzu est de 34/100, ce qui signifie qu'il est moins visible que 66 % des autres arômes.",
+    "Le trend score est de 20/100, indiquant que les recherches sont moins dynamiques que 80 % des autres arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -48,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 20.1,
+  "llm_seconds": 93.5,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

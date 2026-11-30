@@ -2,8 +2,8 @@
 
 - **Identifiant** : `pumpkin_spice`
 - **Famille aromatique** : epice
-- **Types de produits** : Biscuits et pâtisseries (30 %), Boissons (27 %), Produits nutritionnels et sportifs (14 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Biscuits et pâtisseries (29 %), Boissons (26 %), Produits nutritionnels et sportifs (14 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -11,24 +11,24 @@
 - Recherches Google (13 dernières semaines vs les 13 précédentes) : n.d.
 - Recherches Google vs la même période l'an dernier : n.d.
 - Irrégularité de la courbe (volatilité sur 26 semaines) : n.d. (0 = régulière)
-- Wikipédia, croissance sur 12 mois relative aux autres arômes : -13 points
-- Produits Open Food Facts citant l'arôme : 56 produits, 43 marques, 11 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 17 dans la presse, 114 sur les réseaux (YouTube, Bluesky) ; 4 502 vues YouTube
+- Wikipédia, croissance sur 12 mois relative aux autres arômes : -14 points
+- Produits Open Food Facts citant l'arôme : 77 produits, 58 marques, 13 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 31 dans la presse, 682 sur les réseaux (YouTube, Bluesky) ; 541 582 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Volume de recherche trop faible pour conclure
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-11 : « Perfect Pumpkin Spice Dessert »
-- [youtube] 2026-11-10 : « Special K Pumpkin Spice Flavor Cereal - The Perfect Taste of Fall In One Bowl of Cereal »
-- [google_news] 2026-11-10 : « Pumpkin Spice Banana Bread »
-- [rss] 2026-11-10 : « Shamrock Farms debuts Santa's Favorite Milk »
-- [google_news] 2026-11-10 : « Tasty Tuesday: pumpkin spice bread pudding »
-- [google_news] 2026-11-10 : « Pumpkin spice latte : même les cafés indépendants de Londres s’y mettent »
+- [youtube] 2026-11-21 : « Healthy Sugar-Free Pumpkin Spice Latte »
+- [youtube] 2026-11-21 : « Pumpkin Spice Pancake Puffs on a Stick | Atlanta Fall Dessert 🍂 »
+- [youtube] 2026-11-21 : « Pumpkin Bread Recipe | Super Moist, Soft & Easy! »
+- [youtube] 2026-11-20 : « Sip N, Review Stewart's Shops Limited Edition Peppermint Mocha Cold Brew Coffee 🍬🎄☃️🎅🥶🍫☕️ »
+- [youtube] 2026-11-20 : « Easy Pumpkin Cake Bars with Cream Cheese Frosting 🎃🍰 »
+- [youtube] 2026-11-20 : « My Coffee EXPLODED With Pumpkin Spice Latte Flavor! 🎃☕ Beach Fall Vibes #myfavoritecoffee »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

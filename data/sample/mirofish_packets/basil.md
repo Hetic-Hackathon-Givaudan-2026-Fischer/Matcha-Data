@@ -2,8 +2,8 @@
 
 - **Identifiant** : `basil`
 - **Famille aromatique** : herbace
-- **Types de produits** : Plats préparés et produits traiteur (48 %), Sauces et condiments (38 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Plats préparés et produits traiteur (48 %), Sauces et condiments (37 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -12,23 +12,23 @@
 - Recherches Google vs la même période l'an dernier : +6 %
 - Irrégularité de la courbe (volatilité sur 26 semaines) : 0.18 (0 = régulière)
 - Wikipédia, croissance sur 12 mois relative aux autres arômes : -7 points
-- Produits Open Food Facts citant l'arôme : 621 produits, 286 marques, 53 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 7 dans la presse, 140 sur les réseaux (YouTube, Bluesky) ; 59 vues YouTube
+- Produits Open Food Facts citant l'arôme : 986 produits, 441 marques, 66 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 19 dans la presse, 902 sur les réseaux (YouTube, Bluesky) ; 571 661 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : En baisse
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-12 : « Basil Zempilas unveils plans to fast-track WA mining projects »
-- [google_news] 2026-11-11 : « Whip Up This Red Sauce Pasta Recipe In Under 15 Minutes Using Ripe Tomatoes And Fresh Basil »
-- [google_news] 2026-11-09 : « Little Orchids in Quakertown Serves a Thai Basil Cheesesteak »
-- [youtube] 2026-11-08 : « Smoked Jalapeño Sausage Stuffing | The PERFECT Thanksgiving Side Dish! »
-- [google_news] 2026-11-07 : « Escaloppe de poulet parmigiana avec une salade tiède de tomate cerise et basilic »
-- [google_news] 2026-11-05 : « Why A Pound Of Basil Can Cost As Much As A Pound Of Wagyu Beef »
+- [youtube] 2026-11-23 : « Seafood Hor Mok in Coconut Shell with Jumbo Prawn #shorts #food #seafood #recipe #thailand #cooking »
+- [youtube] 2026-11-22 : « Tomato Couscous with Lamb Fat, Olives & Fresh Herbs #shorts »
+- [youtube] 2026-11-22 : « Modified Miniboil with coconut Basil bliss flavor and Clawburner spice level »
+- [youtube] 2026-11-22 : « Grilled Chicken Avocado Corn Salad with Chili-Lime Dressing »
+- [google_news] 2026-11-22 : « Dietitians Explain If Adding Basil to Your Water Can Reduce Inflammation »
+- [youtube] 2026-11-21 : « Spicy Thai Chicken Basil Bowl 🌶️ Big Flavor, Easy Dinner! #Shorts »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

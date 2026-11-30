@@ -1,0 +1,538 @@
+{
+  "pays_en_avance": {
+    "JP": 9,
+    "KR": 7,
+    "CA": 4,
+    "US": 4,
+    "GB": 1,
+    "TH": 0,
+    "AU": -1,
+    "FR": -1,
+    "IT": -1,
+    "MX": -2,
+    "BR": -3,
+    "DE": -3,
+    "ES": -4,
+    "IN": -4,
+    "CH": -6
+  },
+  "test_2019_2025": {
+    "suivi_12_mois": 0.073,
+    "taux_de_base": 0.051
+  },
+  "paires": [
+    {
+      "meneur": "BR",
+      "suiveur": "AU",
+      "avance": 7,
+      "n": 31,
+      "suivi": 0.065,
+      "base": 0.019
+    },
+    {
+      "meneur": "AU",
+      "suiveur": "ES",
+      "avance": 4,
+      "n": 13,
+      "suivi": 0.077,
+      "base": 0.055
+    },
+    {
+      "meneur": "AU",
+      "suiveur": "FR",
+      "avance": 2,
+      "n": 13,
+      "suivi": 0.0,
+      "base": 0.06
+    },
+    {
+      "meneur": "AU",
+      "suiveur": "IT",
+      "avance": 4,
+      "n": 13,
+      "suivi": 0.0,
+      "base": 0.055
+    },
+    {
+      "meneur": "KR",
+      "suiveur": "AU",
+      "avance": 1,
+      "n": 43,
+      "suivi": 0.047,
+      "base": 0.019
+    },
+    {
+      "meneur": "MX",
+      "suiveur": "AU",
+      "avance": 2,
+      "n": 40,
+      "suivi": 0.0,
+      "base": 0.019
+    },
+    {
+      "meneur": "TH",
+      "suiveur": "AU",
+      "avance": 1,
+      "n": 35,
+      "suivi": 0.0,
+      "base": 0.019
+    },
+    {
+      "meneur": "CA",
+      "suiveur": "BR",
+      "avance": 1,
+      "n": 20,
+      "suivi": 0.05,
+      "base": 0.045
+    },
+    {
+      "meneur": "BR",
+      "suiveur": "CH",
+      "avance": 1,
+      "n": 31,
+      "suivi": 0.161,
+      "base": 0.066
+    },
+    {
+      "meneur": "BR",
+      "suiveur": "DE",
+      "avance": 1,
+      "n": 31,
+      "suivi": 0.032,
+      "base": 0.063
+    },
+    {
+      "meneur": "BR",
+      "suiveur": "ES",
+      "avance": 2,
+      "n": 31,
+      "suivi": 0.161,
+      "base": 0.055
+    },
+    {
+      "meneur": "FR",
+      "suiveur": "BR",
+      "avance": 1,
+      "n": 41,
+      "suivi": 0.049,
+      "base": 0.045
+    },
+    {
+      "meneur": "IN",
+      "suiveur": "BR",
+      "avance": 7,
+      "n": 41,
+      "suivi": 0.049,
+      "base": 0.045
+    },
+    {
+      "meneur": "JP",
+      "suiveur": "BR",
+      "avance": 1,
+      "n": 36,
+      "suivi": 0.028,
+      "base": 0.045
+    },
+    {
+      "meneur": "KR",
+      "suiveur": "BR",
+      "avance": 2,
+      "n": 43,
+      "suivi": 0.047,
+      "base": 0.045
+    },
+    {
+      "meneur": "TH",
+      "suiveur": "BR",
+      "avance": 3,
+      "n": 35,
+      "suivi": 0.114,
+      "base": 0.045
+    },
+    {
+      "meneur": "US",
+      "suiveur": "BR",
+      "avance": 2,
+      "n": 16,
+      "suivi": 0.062,
+      "base": 0.045
+    },
+    {
+      "meneur": "CA",
+      "suiveur": "CH",
+      "avance": 2,
+      "n": 20,
+      "suivi": 0.05,
+      "base": 0.066
+    },
+    {
+      "meneur": "CA",
+      "suiveur": "DE",
+      "avance": 1,
+      "n": 20,
+      "suivi": 0.05,
+      "base": 0.063
+    },
+    {
+      "meneur": "FR",
+      "suiveur": "CA",
+      "avance": 1,
+      "n": 41,
+      "suivi": 0.098,
+      "base": 0.029
+    },
+    {
+      "meneur": "CA",
+      "suiveur": "IN",
+      "avance": 3,
+      "n": 20,
+      "suivi": 0.1,
+      "base": 0.06
+    },
+    {
+      "meneur": "CA",
+      "suiveur": "IT",
+      "avance": 1,
+      "n": 20,
+      "suivi": 0.0,
+      "base": 0.055
+    },
+    {
+      "meneur": "CA",
+      "suiveur": "MX",
+      "avance": 2,
+      "n": 20,
+      "suivi": 0.1,
+      "base": 0.058
+    },
+    {
+      "meneur": "TH",
+      "suiveur": "CA",
+      "avance": 1,
+      "n": 35,
+      "suivi": 0.057,
+      "base": 0.029
+    },
+    {
+      "meneur": "GB",
+      "suiveur": "CH",
+      "avance": 1,
+      "n": 29,
+      "suivi": 0.103,
+      "base": 0.066
+    },
+    {
+      "meneur": "IT",
+      "suiveur": "CH",
+      "avance": 1,
+      "n": 38,
+      "suivi": 0.158,
+      "base": 0.066
+    },
+    {
+      "meneur": "JP",
+      "suiveur": "CH",
+      "avance": 1,
+      "n": 36,
+      "suivi": 0.056,
+      "base": 0.066
+    },
+    {
+      "meneur": "CH",
+      "suiveur": "KR",
+      "avance": 2,
+      "n": 45,
+      "suivi": 0.044,
+      "base": 0.063
+    },
+    {
+      "meneur": "TH",
+      "suiveur": "CH",
+      "avance": 2,
+      "n": 35,
+      "suivi": 0.029,
+      "base": 0.066
+    },
+    {
+      "meneur": "US",
+      "suiveur": "CH",
+      "avance": 2,
+      "n": 16,
+      "suivi": 0.125,
+      "base": 0.066
+    },
+    {
+      "meneur": "KR",
+      "suiveur": "DE",
+      "avance": 1,
+      "n": 43,
+      "suivi": 0.047,
+      "base": 0.063
+    },
+    {
+      "meneur": "DE",
+      "suiveur": "TH",
+      "avance": 3,
+      "n": 43,
+      "suivi": 0.116,
+      "base": 0.051
+    },
+    {
+      "meneur": "US",
+      "suiveur": "DE",
+      "avance": 2,
+      "n": 16,
+      "suivi": 0.188,
+      "base": 0.063
+    },
+    {
+      "meneur": "ES",
+      "suiveur": "IN",
+      "avance": 2,
+      "n": 38,
+      "suivi": 0.105,
+      "base": 0.06
+    },
+    {
+      "meneur": "JP",
+      "suiveur": "ES",
+      "avance": 1,
+      "n": 36,
+      "suivi": 0.194,
+      "base": 0.055
+    },
+    {
+      "meneur": "KR",
+      "suiveur": "ES",
+      "avance": 2,
+      "n": 43,
+      "suivi": 0.07,
+      "base": 0.055
+    },
+    {
+      "meneur": "TH",
+      "suiveur": "ES",
+      "avance": 1,
+      "n": 35,
+      "suivi": 0.029,
+      "base": 0.055
+    },
+    {
+      "meneur": "FR",
+      "suiveur": "IN",
+      "avance": 1,
+      "n": 41,
+      "suivi": 0.098,
+      "base": 0.06
+    },
+    {
+      "meneur": "JP",
+      "suiveur": "FR",
+      "avance": 1,
+      "n": 36,
+      "suivi": 0.056,
+      "base": 0.06
+    },
+    {
+      "meneur": "KR",
+      "suiveur": "FR",
+      "avance": 3,
+      "n": 43,
+      "suivi": 0.07,
+      "base": 0.06
+    },
+    {
+      "meneur": "US",
+      "suiveur": "FR",
+      "avance": 9,
+      "n": 16,
+      "suivi": 0.0,
+      "base": 0.06
+    },
+    {
+      "meneur": "IN",
+      "suiveur": "GB",
+      "avance": 1,
+      "n": 41,
+      "suivi": 0.073,
+      "base": 0.042
+    },
+    {
+      "meneur": "GB",
+      "suiveur": "IT",
+      "avance": 3,
+      "n": 29,
+      "suivi": 0.0,
+      "base": 0.055
+    },
+    {
+      "meneur": "JP",
+      "suiveur": "GB",
+      "avance": 11,
+      "n": 36,
+      "suivi": 0.056,
+      "base": 0.042
+    },
+    {
+      "meneur": "KR",
+      "suiveur": "GB",
+      "avance": 1,
+      "n": 43,
+      "suivi": 0.07,
+      "base": 0.042
+    },
+    {
+      "meneur": "GB",
+      "suiveur": "MX",
+      "avance": 1,
+      "n": 29,
+      "suivi": 0.103,
+      "base": 0.058
+    },
+    {
+      "meneur": "GB",
+      "suiveur": "TH",
+      "avance": 2,
+      "n": 29,
+      "suivi": 0.103,
+      "base": 0.051
+    },
+    {
+      "meneur": "IT",
+      "suiveur": "IN",
+      "avance": 12,
+      "n": 38,
+      "suivi": 0.184,
+      "base": 0.06
+    },
+    {
+      "meneur": "JP",
+      "suiveur": "IN",
+      "avance": 1,
+      "n": 36,
+      "suivi": 0.083,
+      "base": 0.06
+    },
+    {
+      "meneur": "IN",
+      "suiveur": "KR",
+      "avance": 2,
+      "n": 41,
+      "suivi": 0.0,
+      "base": 0.063
+    },
+    {
+      "meneur": "MX",
+      "suiveur": "IN",
+      "avance": 1,
+      "n": 40,
+      "suivi": 0.125,
+      "base": 0.06
+    },
+    {
+      "meneur": "US",
+      "suiveur": "IN",
+      "avance": 3,
+      "n": 16,
+      "suivi": 0.125,
+      "base": 0.06
+    },
+    {
+      "meneur": "JP",
+      "suiveur": "IT",
+      "avance": 1,
+      "n": 36,
+      "suivi": 0.028,
+      "base": 0.055
+    },
+    {
+      "meneur": "MX",
+      "suiveur": "IT",
+      "avance": 1,
+      "n": 40,
+      "suivi": 0.05,
+      "base": 0.055
+    },
+    {
+      "meneur": "IT",
+      "suiveur": "TH",
+      "avance": 1,
+      "n": 38,
+      "suivi": 0.105,
+      "base": 0.051
+    },
+    {
+      "meneur": "IT",
+      "suiveur": "US",
+      "avance": 6,
+      "n": 38,
+      "suivi": 0.053,
+      "base": 0.023
+    },
+    {
+      "meneur": "KR",
+      "suiveur": "JP",
+      "avance": 1,
+      "n": 43,
+      "suivi": 0.116,
+      "base": 0.052
+    },
+    {
+      "meneur": "JP",
+      "suiveur": "MX",
+      "avance": 1,
+      "n": 36,
+      "suivi": 0.139,
+      "base": 0.058
+    },
+    {
+      "meneur": "JP",
+      "suiveur": "TH",
+      "avance": 1,
+      "n": 36,
+      "suivi": 0.056,
+      "base": 0.051
+    },
+    {
+      "meneur": "JP",
+      "suiveur": "US",
+      "avance": 1,
+      "n": 36,
+      "suivi": 0.0,
+      "base": 0.023
+    },
+    {
+      "meneur": "KR",
+      "suiveur": "MX",
+      "avance": 1,
+      "n": 43,
+      "suivi": 0.07,
+      "base": 0.058
+    },
+    {
+      "meneur": "KR",
+      "suiveur": "TH",
+      "avance": 5,
+      "n": 43,
+      "suivi": 0.07,
+      "base": 0.051
+    },
+    {
+      "meneur": "TH",
+      "suiveur": "MX",
+      "avance": 2,
+      "n": 35,
+      "suivi": 0.114,
+      "base": 0.058
+    },
+    {
+      "meneur": "US",
+      "suiveur": "TH",
+      "avance": 3,
+      "n": 16,
+      "suivi": 0.0,
+      "base": 0.051
+    }
+  ],
+  "methode": "carte des avances sur 2004-2018 (corrélation des croissances vs hasard), test 2019-2025"
+}

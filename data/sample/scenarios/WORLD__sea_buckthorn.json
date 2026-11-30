@@ -1,0 +1,28 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "sea_buckthorn",
+ "aroma_name": "Argousier",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.267382,
+  "central": 0.064625,
+  "bas": -0.138444
+ },
+ "textes": {
+  "haut": "L'intérêt pour l'argousier progresserait de +27 % sur un an ; ce scénario suppose une tendance continue et accélérée des recherches. L'argousier progresserait sûrement dans les trois mois à venir.",
+  "central": "L'intérêt pour l'argousier progresserait de +6 % sur un an ; ce scénario suppose une tendance modérée et constante des recherches. L'argousier progresserait sûrement dans les trois mois à venir.",
+  "bas": "L'intérêt pour l'argousier reculerait de -14 % sur un an ; ce scénario suppose un ralentissement des recherches. L'argousier progresserait sûrement dans les trois mois à venir.",
+  "a_surveiller": "Dans trois mois, les recherches pour l'argousier progresseraient ; ce scénario pencherait vers un scénario central. Le verdict de durabilité est favorable avec une probabilité de 75 %."
+ },
+ "signaux": [
+  "verdict durable"
+ ],
+ "facts": "Arôme : Argousier (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +6 %, scénario haut +27 %, scénario bas -14 % (fourchette à 80 %).\nDans 3 mois : +11 % ; direction hausse, confiance sûre.\nHausse en cours depuis 2026-10 : verdict de durabilité « durable » (probabilité durable 75 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 103.4,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -4,17 +4,18 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -31.2,
-  "buzz_score": 31,
-  "trend_score": 33,
+  "buzz_score": 54,
+  "trend_score": 32,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Concombre : en baisse -31% sur 3 mois, +4% par rapport à l'an dernier",
-  "evolution_explanation": "Cette dynamique est principalement due à une baisse des recherches sur les 3 derniers mois, reflétant une diminution de l'intérêt pour ce produit.",
-  "business_opportunity": "Hypothèse : La hausse de la courbe de recherche pourrait indiquer une reprise future, mais il est préférable de ne pas lancer de nouveaux projets sans signal de reprise.",
-  "recommendation": "Hypothèse : Givaudan devrait réfléchir à la possibilité de revoir les stratégies de marketing pour ce produit, en particulier si la courbe de recherche se stabilise ou s'inverse.",
+  "trend_summary": "Concombre : en baisse — recherches en baisse sur les 3 derniers mois.",
+  "evolution_explanation": "Cette baisse est justifiée par une diminution des recherches de -31 % sur 3 mois, ce qui est une tendance irrégulière mais clairement observée dans les données.",
+  "business_opportunity": "Hypothèse : La diminution des recherches pourrait être temporaire, mais il est préférable de ne pas lancer de nouveau projet sans signal de reprise.",
+  "recommendation": "Ne pas lancer de nouveau projet sur l'arôme concombre sans signal de reprise des recherches.",
   "key_drivers": [
-    "Recherches en baisse sur les 3 derniers mois",
-    "Tendances de recherche plus faibles que 33% des arômes"
+    "Les recherches Google ont diminué de -31 % sur 3 mois, ce qui est un indicateur clé de la baisse.",
+    "Le buzz score de 54/100 indique que l'arôme est moins visible que la moyenne des autres arômes.",
+    "Le trend score de 32/100 montre que les recherches sont moins dynamiques que la moyenne des autres arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -48,11 +49,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 16.2,
+  "llm_seconds": 71.4,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

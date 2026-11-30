@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "vanilla",
+ "aroma_name": "Vanille",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.160662,
+  "central": 0.026533,
+  "bas": -0.063493
+ },
+ "textes": {
+  "haut": "La vanille progresserait de +16 % sur un an ; ce scénario suppose une reprise significative des recherches après une période d'incertitude.",
+  "central": "La vanille progresserait de +3 % sur un an ; ce scénario suppose une stabilité des recherches après une légère augmentation à court terme.",
+  "bas": "La vanille reculerait de -6 % sur un an ; ce scénario suppose que l'intérêt pour la vanille retombe après une augmentation temporaire.",
+  "a_surveiller": "Les recherches pour la vanille progresseraient de [CHIFFRE] dans 3 mois ; ce signal pencherait vers le scénario central. La confiance des chercheurs demeure incertaine, ce qui laisse la porte ouverte à des variations importantes."
+ },
+ "signaux": [],
+ "facts": "Arôme : Vanille (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +3 %, scénario haut +16 %, scénario bas -6 % (fourchette à 80 %).\nDans 3 mois : +4 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 37.0,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

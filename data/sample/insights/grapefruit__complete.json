@@ -4,18 +4,19 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -28.5,
-  "buzz_score": 28,
+  "buzz_score": 38,
   "trend_score": 10,
   "perennity_score_v2": null,
-  "confidence_level": "medium",
-  "trend_summary": "Pamplemousse en baisse : 28% sur 3 mois, -11% par rapport à l'an dernier.",
-  "evolution_explanation": "Cette baisse est due à une réduction des recherches sur les 3 derniers mois, reflétant une diminution de l'intérêt pour le produit.",
-  "business_opportunity": "Hypothèse : La baisse de l'intérêt pour le produit pourrait signifier une réduction de la demande potentielle, nécessitant une réflexion sur la stratégie marketing et le développement de nouveaux produits pour maintenir l'intérêt des consommateurs.",
-  "recommendation": "Hypothèse : Lancer un nouveau projet pourrait être une stratégie potentiellement risquée sans signe de reprise de l'intérêt pour le produit.",
+  "confidence_level": "high",
+  "trend_summary": "Le pamplemousse est en baisse — les recherches sur cet arôme ont diminué de 28 % sur 3 mois et sont moins dynamiques que 10 % des arômes.",
+  "evolution_explanation": "Cette baisse s'explique par une diminution des recherches de -28 % sur 3 mois et une dynamique des recherches plus faible que 10 % des arômes, indiquant une perte d'intérêt.",
+  "business_opportunity": "Hypothèse : La baisse de l'intérêt pour le pamplemousse pourrait offrir une opportunité pour des innovations dans des segments non traditionnels, comme la cuisine ou les produits de soin personnels.",
+  "recommendation": "Ne pas lancer de nouveau projet impliquant le pamplemousse sans signal de reprise des recherches et de l'intérêt des consommateurs.",
   "key_drivers": [
-    "Recherches en baisse : -28% sur 3 mois, -11% par rapport à l'an dernier.",
-    "Buzz score : 28/100, plus visible que 28% des arômes.",
-    "Trend score : 10/100, recherches plus dynamiques que 10% des arômes."
+    "Les recherches Google mondiales ont diminué de 28 % sur 3 mois.",
+    "Le trend score est de 10/100, ce qui signifie que les recherches sont plus dynamiques que seulement 10 % des arômes.",
+    "Les vues Wikipédia baissent globalement de -24 % en un an, ce qui suggère une diminution de l'intérêt général.",
+    "Le pamplemousse est présent dans 84 % des boissons, ce qui pourrait indiquer une baisse de son utilisation dans ce type de produit."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 18.3,
+  "llm_seconds": 92.9,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

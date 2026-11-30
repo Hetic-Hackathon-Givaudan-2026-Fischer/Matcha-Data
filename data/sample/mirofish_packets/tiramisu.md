@@ -3,7 +3,7 @@
 - **Identifiant** : `tiramisu`
 - **Famille aromatique** : gourmand
 - **Types de produits** : Desserts lactés (72 %), Biscuits et pâtisseries (14 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -11,24 +11,24 @@
 - Recherches Google (13 dernières semaines vs les 13 précédentes) : n.d.
 - Recherches Google vs la même période l'an dernier : n.d.
 - Irrégularité de la courbe (volatilité sur 26 semaines) : n.d. (0 = régulière)
-- Wikipédia, croissance sur 12 mois relative aux autres arômes : -12 points
-- Produits Open Food Facts citant l'arôme : 59 produits, 38 marques, 27 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 18 dans la presse, 80 sur les réseaux (YouTube, Bluesky) ; 0 vues YouTube
+- Wikipédia, croissance sur 12 mois relative aux autres arômes : -13 points
+- Produits Open Food Facts citant l'arôme : 124 produits, 79 marques, 37 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 51 dans la presse, 510 sur les réseaux (YouTube, Bluesky) ; 833 423 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Volume de recherche trop faible pour conclure
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-11 : « Trader Joe’s Just Dropped Tiramisu Ravioli and Shoppers Are Divided »
-- [google_news] 2026-11-11 : « Ni tiramisu à l’alcool ni sucette en forme de cochon, Lucciano’s adapte ses glaces au Maroc »
-- [google_news] 2026-11-11 : « One More Tiramisu, New Dessert Concept, to Debut in the Southern Highlands »
-- [google_news] 2026-11-09 : « The creator of tiramisu has died »
-- [google_news] 2026-11-08 : « The Coffee Bean & Tea Leaf Is Bringing Back Its Sold-Out Tiramisu Drinks »
-- [google_news] 2026-11-08 : « La pinsa sucrée s’invite au dessert et ringardise le tiramisu »
+- [youtube] 2026-11-22 : « Tiramisu ASMR 🤎 | The Perfect Little Sweet Treat! »
+- [youtube] 2026-11-22 : « 🔴 LIVE : Creamy Basque Cheesecake! 바스크치즈케이크 #cremebrulee #oreo (20261122) »
+- [google_news] 2026-11-21 : « Red Velvet Cake Was the Most Popular Dessert of 1984, and Tiramisu Took 1989 »
+- [youtube] 2026-11-21 : « 🔴 LIVE : Fresh Creme Brulee! クレームブリュレ #tiramisu #sweets (20261121) »
+- [youtube] 2026-11-21 : « تيراميسو الفستق والتوت الأحمر.. طبقات فاخرة وقوام لا يُقاوم 🍨💚🍓#تودا#shorts »
+- [youtube] 2026-11-21 : « Ele Comeu o Bolo de Aniversário Antes da Festa! 😂🎂 #shorts »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

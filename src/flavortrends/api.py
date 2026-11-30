@@ -39,6 +39,15 @@ Tendances d'arômes calculées sur **données réelles** (Google Trends, Open Fo
 | Calculatrice « et si… » (variables saisies à la main) | `POST /api/v1/simulate` |
 | Indicateurs métier des 102 arômes (buzz score, trend status…) | `GET /api/v1/ai/indicators` |
 | Explication en langage simple d'un arôme (LLM local) | `GET /api/v1/trends/{trend_id}/insight` |
+| Prévision à 3, 6 et 12 mois avec confiance (16 pays) | `GET /api/v1/trends/{trend_id}/forecast?geo=FR` |
+| Classement des arômes d'un pays (ex. directions « très sûres ») | `GET /api/v1/forecasts` |
+| Scénarios haut / central / bas à 12 mois | `GET /api/v1/trends/{trend_id}/scenarios` |
+| Arômes à surveiller (diffusion entre pays) | `GET /api/v1/diffusion/radar` |
+| **Que faire de chaque arôme dans un pays (agir, surveiller, prudence, recul)** | `GET /api/v1/priorities?geo=FR&segment=boissons` |
+| **Que faire dans toute une région (Europe, Amériques, Asie-Pacifique)** | `GET /api/v1/regions/europe/priorities` |
+| Ce mois-ci dans un pays (directions sûres, durable / buzz) | `GET /api/v1/signals?geo=FR` |
+| Un arôme dans tous les pays | `GET /api/v1/trends/{trend_id}/countries` |
+| Fiabilité mesurée de chaque affirmation | `GET /api/v1/reliability` |
 
 ### Erreurs
 Toutes les erreurs renvoient un JSON `{"detail": "..."}`.
@@ -51,12 +60,15 @@ Les données sont recalculées chaque nuit (3 h) ; `generated_at` (UTC) indique 
 app = FastAPI(
     title="FlavorTrends · API Data",
     description=DESCRIPTION,
-    version="1.2.0",
+    version="1.5.0",
     openapi_tags=[
         {"name": "Données", "description": "Arômes, scores et fiches (lecture seule)"},
         {"name": "Modèle", "description": "Validation du modèle V2 et simulation"},
         {"name": "IA", "description": "AI Trend Analyst : explications métier rédigées par un LLM local (Ollama). "
                                       "Les chiffres viennent toujours de la Data, jamais du LLM."},
+        {"name": "Prévisions", "description": "Courbes à 3, 6 et 12 mois, durabilité des hausses (V4), diffusion "
+                                              "entre pays et scénarios. Chaque affirmation porte sa fiabilité "
+                                              "mesurée sur 2019-2025."},
         {"name": "Système", "description": "État de l'API"},
     ],
 )
@@ -207,8 +219,10 @@ ERR_500 = {500: {"model": ErrorResponse, "description": "Erreur inattendue"}}
 async def unexpected_error(request: Request, exc: Exception):
     """Erreur imprévue : JSON lisible au lieu d'un texte brut, et trace complète dans le terminal de l'API."""
     log.exception("Erreur sur %s %s", request.method, request.url.path)
-    return JSONResponse(status_code=500, content={"detail": f"Erreur interne : {exc}",
-                                                  "error": type(exc).__name__})
+    # Message générique : le détail (qui peut contenir un chemin, un hôte ou un nom d'utilisateur de la base)
+    # reste dans le journal de l'API et n'est jamais envoyé au visiteur.
+    return JSONResponse(status_code=500, content={"detail": "Erreur interne de l'API (détail dans le journal du serveur)",
+                                                  "error": "internal_error"})
 
 
 @lru_cache(maxsize=1)
@@ -334,7 +348,7 @@ class Insight(Indicators):
     model: str | None = None
     llm_error: str | None = Field(None, description="Raison du repli, si generated_by = fallback")
     llm_seconds: float | None = None
-    llm_attempts: int = Field(..., description="0 = LLM non appelé ; 2 = la première réponse a été corrigée")
+    llm_attempts: int = Field(..., description="0 = LLM non appelé ; 2 ou 3 = la première réponse a été corrigée")
     warnings: list[str] = Field(..., description="Avertissements éventuels sur la réponse")
     data_generated_at: str
     cached: bool
@@ -350,7 +364,10 @@ def _trend(trend_id: str) -> dict:
 @app.get("/api/v1/ai/health", tags=["IA"], summary="État d'Ollama (LLM local) et modèle utilisé")
 def ai_health():
     from . import analyst
-    return analyst.ollama_status()
+    st = analyst.ollama_status()
+    if st["reachable"] and st["model_installed"]:
+        analyst.warm()             # le site vérifie l'IA à l'ouverture : le modèle se charge avant la 1re question
+    return st
 
 
 @app.get("/api/v1/ai/indicators", tags=["IA"],
@@ -406,3 +423,389 @@ def simulate(req: SimulationRequest):
     return {"v2_probability_perenne": round(prob, 3), "verdict": "durable" if prob >= 0.6 else
             "buzz probable" if prob <= 0.4 else "incertain",
             "note": "Estimation statistique (modèle V2) ; la simulation MiroFish n'est pas exécutée par cette route."}
+
+
+# ---------------------------------------------------------------- jour 5 : prévisions, durabilité, diffusion, scénarios
+# Résultats des modèles des jours 2 à 4, servis tels quels (aucun calcul lourd, aucun appel au LLM).
+
+GeoCode = Literal["WORLD", "FR", "GB", "DE", "ES", "IT", "CH", "US", "CA", "BR", "MX", "JP", "KR", "IN", "TH", "AU"]
+HorizonName = Literal["3 mois", "6 mois", "12 mois"]
+ConfidenceName = Literal["très sûre", "sûre", "incertaine"]
+
+
+class Range80(BaseModel):
+    bas: float | None = Field(None, description="Borne basse (dépassée vers le bas environ 1 fois sur 10)")
+    haut: float | None = Field(None, description="Borne haute (dépassée vers le haut environ 1 fois sur 10)")
+
+
+class HorizonForecast(BaseModel):
+    horizon: HorizonName
+    evolution: float | None = Field(None, description="Recherches prévues vs les mêmes mois un an avant (0.12 = +12 %)",
+                                    examples=[0.12])
+    fourchette_80: Range80
+    direction: Literal["hausse", "baisse"] | None = Field(None, description="null = direction non tranchée")
+    confiance: ConfidenceName
+    justesse_mesuree: float | None = Field(
+        None, description="Part des directions justes sur 2019-2025 pour ce niveau de confiance (null si incertaine)",
+        examples=[0.948])
+    sens_juste_tous_cas: float | None = Field(None, description="Part des directions justes, tous cas confondus")
+    couverture_fourchette_mesuree: float | None = Field(None, description="Part des cas tombés dans la fourchette")
+
+
+class Durability(BaseModel):
+    hausse_depuis: str = Field(..., examples=["2026-07"])
+    avis: str = Field(..., description="Moment du verdict : à l'alerte, à +3 mois ou à +6 mois")
+    verdict: Literal["durable", "buzz", "incertain"]
+    probabilite_durable: float | None = None
+    justesse_mesuree: float | None = Field(None, description="Part des verdicts justes sur 2019-2025 (null : incertain)")
+
+
+class RadarItem(BaseModel):
+    flavor_id: str
+    aroma_name: str
+    decollage_pays: str = Field(..., description="Pays meneur où l'arôme vient de décoller", examples=["JP"])
+    decollage_mois: str = Field(..., examples=["2026-06"])
+    a_surveiller_pays: str = Field(..., description="Pays qui suit souvent ce meneur, pas encore décollé")
+    avance_typique_mois: int
+    suivi_12_mois_mesure: float | None = Field(None, description="Sur 2019-2025 : part des décollages suivis en 12 mois")
+    taux_de_base: float | None = Field(None, description="Même chose au hasard (pour comparer)")
+    gain: float | None = None
+
+
+class Curve(BaseModel):
+    base_100: str = Field(..., description="Indice propre à chaque série : 100 = moyenne des 12 derniers mois réels")
+    debut_historique: str = Field(..., examples=["2023-11"])
+    historique: list[float] = Field(..., description="36 mois réels")
+    debut_prevision: str = Field(..., examples=["2026-11"])
+    prevision: list[float] = Field(..., description="12 mois prévus (combinaison pondérée)")
+    bas: list[float] = Field(..., description="Borne basse de la fourchette à 80 %, mois par mois")
+    haut: list[float] = Field(..., description="Borne haute de la fourchette à 80 %, mois par mois")
+
+
+ActionLevelName = Literal["agir", "surveiller", "prudence", "recul", "neutre"]
+
+
+class ActionLevel(BaseModel):
+    niveau: ActionLevelName = Field(..., description="agir = hausse en cours jugée durable ; surveiller = signal court "
+                                                     "terme ou pays en avance ; prudence = buzz probable ; recul = "
+                                                     "baisse sûre à 3 mois ; neutre = rien de tranché")
+    libelle: str = Field(..., examples=["Agir maintenant"])
+    raison: str = Field(..., description="Phrase-clé calculée (aucun texte inventé), prête à afficher",
+                        examples=["Zaatar (France) : hausse en cours depuis 2026-02, jugée durable (probabilité 75 %)."])
+    fiabilite_mesuree: float | None = Field(None, description="Part des signaux de ce type justes sur 2019-2025",
+                                            examples=[0.901])
+    horizon_fiabilite: str | None = Field(None, examples=["6 mois après l'alerte"])
+    preuve: str | None = Field(None, description="Ce que mesure `fiabilite_mesuree`")
+    score: float | None = Field(None, description="Ordre dans le niveau (probabilité durable, ampleur prévue…)")
+
+
+class ProductContext(BaseModel):
+    nouveaux_produits_12_mois: int = Field(..., description="Nouveaux produits dont le nom cite l'arôme")
+    part_12_mois: float = Field(..., description="Part des nouveaux produits (0.002 = 0,2 %)")
+    part_12_mois_avant: float | None = Field(None, description="Même part sur les 12 mois précédents")
+    periode: str | None = Field(None, examples=["2025-11 à 2026-10"])
+    source: str | None = None
+    usage: str | None = Field(None, description="Contexte descriptif uniquement, jamais une prédiction")
+
+
+SegmentName = Literal["boissons", "laitier", "sucre", "sale", "nutrition"]
+RegionName = Literal["europe", "ameriques", "asie_pacifique"]
+
+
+class SegmentShare(BaseModel):
+    id: SegmentName
+    libelle: str
+    part: float = Field(..., description="Part des produits de l'arôme dans ce segment (Open Food Facts)")
+
+
+class Segment(BaseModel):
+    principal: SegmentName = Field(..., description="Segment du type de produit principal de l'arôme")
+    libelle: str = Field(..., examples=["Boissons"])
+    tous: list[SegmentShare] = Field(..., description="Tous les segments de l'arôme, le principal en premier")
+
+
+class ForecastCard(BaseModel):
+    flavor_id: str = Field(..., examples=["matcha"])
+    aroma_name: str
+    geo: GeoCode
+    geo_label: str
+    donnees_jusqu_a: str = Field(..., description="Dernier mois complet utilisé", examples=["2026-10"])
+    reference: str
+    methode: str
+    horizons: list[HorizonForecast]
+    courbe: Curve | None = Field(None, description="Courbe mois par mois (moyenne de chaque fenêtre = `horizons`)")
+    durabilite_hausse_en_cours: Durability | None = Field(None, description="Verdict V4 si une hausse est en cours")
+    radar_diffusion: list[RadarItem] = Field(..., description="Signaux de diffusion vers ce pays (seulement les paires "
+                                                               "de pays meilleures que le hasard sur 2019-2025)")
+    niveau_action: ActionLevel = Field(..., description="Que faire de cet arôme dans ce pays (radar d'opportunités)")
+    produits_lances: ProductContext | None = Field(None, description="Produits déjà lancés (null : pays trop peu "
+                                                                     "couvert par Open Food Facts)")
+    segment: Segment | None = Field(None, description="Marché(s) de l'arôme : boissons, laitier, sucré, salé, nutrition")
+    region: RegionName | None = Field(None, description="Région du pays (null pour le monde)")
+
+
+class ForecastItem(BaseModel):
+    flavor_id: str
+    aroma_name: str
+    geo: GeoCode
+    horizon: HorizonName
+    evolution: float | None
+    fourchette_80: Range80
+    direction: Literal["hausse", "baisse"] | None
+    confiance: ConfidenceName
+    justesse_mesuree: float | None
+
+
+class ScenarioTexts(BaseModel):
+    haut: str
+    central: str
+    bas: str
+    a_surveiller: str
+
+
+class ScenarioCard(BaseModel):
+    geo: GeoCode
+    flavor_id: str
+    aroma_name: str
+    horizon: Literal["12 mois"]
+    reference: str
+    chiffres: dict[str, float | None] = Field(..., description="haut / central / bas (0.12 = +12 %)")
+    textes: ScenarioTexts
+    signaux: list[str]
+    facts: str = Field(..., description="Faits chiffrés donnés à l'IA (seule source du texte)")
+    generated_by: Literal["llm", "fallback"] = Field(..., description="llm = rédigé par Ollama (contrôlé) ; "
+                                                                      "fallback = texte calculé")
+    model: str | None = None
+    llm_error: str | None = None
+    au_dela_12_mois: str
+    a_jour: bool
+
+
+def _outlook(fn, *args):
+    from . import outlook
+    try:
+        return fn(*args)
+    except outlook.Missing as exc:
+        raise HTTPException(503, f"Résultats absents ({exc}) : lancez flavortrends forecast / v4 / diffusion") from exc
+    except KeyError as exc:
+        raise HTTPException(404, f"Pas de prévision pour {exc.args[0] if exc.args else 'cet arôme'} "
+                                 "(volume de recherche trop faible dans ce pays)") from exc
+
+
+@app.get("/api/v1/trends/{trend_id}/forecast", tags=["Prévisions"],
+         summary="Prévision d'un arôme à 3, 6 et 12 mois, avec sa fiabilité mesurée",
+         description="Évolution des recherches vs les mêmes mois un an avant, fourchette à 80 %, direction et niveau "
+                     "de confiance. `justesse_mesuree` = résultat du test 2019-2025 pour ce niveau de confiance. "
+                     "Ajoute le verdict de durabilité V4 si une hausse est en cours, et le radar de diffusion.",
+         responses={200: {"model": ForecastCard}, **ERR_404, **ERR_503, **ERR_500})
+def trend_forecast(trend_id: str, geo: GeoCode = "WORLD"):
+    from . import outlook
+    return _outlook(outlook.forecast_card, geo, trend_id)
+
+
+@app.get("/api/v1/forecasts", tags=["Prévisions"],
+         summary="Classement des arômes d'un pays par évolution prévue",
+         description="`confidence=très sûre` ne garde que les directions les plus fiables (98 % justes à 3 mois sur "
+                     "2019-2025, environ 7 % des cas). « très sûre » n'existe qu'à 3 mois ; à 12 mois, aucune "
+                     "direction n'est tranchée.",
+         responses={200: {"model": list[ForecastItem]}, **ERR_503, **ERR_500})
+def forecasts(geo: GeoCode = "WORLD", horizon: HorizonName = "3 mois", confidence: ConfidenceName | None = None):
+    from . import outlook
+    return _outlook(outlook.forecast_list, geo, horizon, confidence)
+
+
+@app.get("/api/v1/trends/{trend_id}/scenarios", tags=["Prévisions"],
+         summary="Trois scénarios à 12 mois (haut, central, bas), chiffrés par nos prévisions",
+         description="Chiffres = fourchette à 80 % et prévision centrale. Texte rédigé à l'avance par un LLM local "
+                     "(Ollama, open source) puis contrôlé (aucun chiffre ni cause inventés) ; s'il manque ou n'est "
+                     "plus à jour, texte calculé (`generated_by: fallback`). Réponse immédiate, jamais d'appel au LLM.",
+         responses={200: {"model": ScenarioCard}, **ERR_404, **ERR_503, **ERR_500})
+def trend_scenarios(trend_id: str, geo: GeoCode = "WORLD"):
+    from . import outlook
+    return _outlook(outlook.scenarios_card, geo, trend_id)
+
+
+@app.get("/api/v1/diffusion/radar", tags=["Prévisions"],
+         summary="Radar : arômes qui viennent de décoller dans un pays meneur, pas encore dans ses suiveurs",
+         description="Les paires meneur → suiveur viennent de 2004-2018 ; `suivi_12_mois_mesure` et `taux_de_base` "
+                     "montrent leur fiabilité réelle sur 2019-2025 (signal faible : à croiser avec la prévision). "
+                     "`geo` filtre sur le pays à surveiller.",
+         responses={200: {"model": list[RadarItem]}, **ERR_503, **ERR_500})
+def diffusion_radar(geo: GeoCode | None = None):
+    from . import outlook
+    return _outlook(lambda: outlook.radar_rows(outlook.bundle(), None, geo))
+
+
+class DurabilityItem(Durability):
+    flavor_id: str
+    aroma_name: str
+
+
+class Signals(BaseModel):
+    geo: GeoCode
+    geo_label: str
+    donnees_jusqu_a: str = Field(..., examples=["2026-10"])
+    hausses_sures_3_mois: list[ForecastItem] = Field(..., description="Directions « hausse » sûres ou très sûres")
+    baisses_sures_3_mois: list[ForecastItem] = Field(..., description="Directions « baisse » sûres ou très sûres")
+    hausses_durables: list[DurabilityItem] = Field(..., description="Hausses en cours jugées durables (V4)")
+    buzz_probables: list[DurabilityItem] = Field(..., description="Hausses en cours jugées buzz probable (V4, signal "
+                                                                  "d'alerte moins fiable que « durable »)")
+
+
+class CountryForecast(BaseModel):
+    geo: GeoCode
+    geo_label: str
+    aroma_name: str
+    horizons: list[HorizonForecast]
+    durabilite_hausse_en_cours: Durability | None = None
+    niveau_action: ActionLevel
+
+
+class PriorityItem(ActionLevel):
+    flavor_id: str
+    aroma_name: str
+    evolution_3_mois: float | None = None
+    produits_lances: ProductContext | None = None
+    segment: Segment | None = None
+
+
+class PriorityLevel(BaseModel):
+    niveau: ActionLevelName
+    libelle: str
+    definition: str
+    nombre: int
+    aromes: list[PriorityItem] = Field(..., description="Classés du plus au moins marqué dans ce niveau")
+
+
+class Priorities(BaseModel):
+    geo: GeoCode
+    geo_label: str
+    donnees_jusqu_a: str = Field(..., examples=["2026-10"])
+    segment: SegmentName | None = Field(None, description="Filtre appliqué (null : tous les arômes)")
+    segment_libelle: str | None = None
+    regle: str
+    niveaux: list[PriorityLevel] = Field(..., description="Dans l'ordre : agir, surveiller, prudence, recul, neutre")
+    preuves: dict = Field(..., description="Tests qui justifient (ou ont écarté) chaque règle, résultats négatifs "
+                                           "compris : une hausse sûre à 3 mois ne dit presque rien à 12 mois ; les "
+                                           "hausses durables ne sont presque pas suivies de plus de lancements dans "
+                                           "Open Food Facts")
+
+
+@app.get("/api/v1/priorities", tags=["Prévisions"],
+         summary="Radar d'opportunités d'un pays : chaque arôme dans un niveau d'action",
+         description="Agir maintenant (hausse en cours jugée durable, ≈ 90 % justes à +6 mois sur 2019-2025, contre "
+                     "≈ 76 % au hasard), Surveiller, Prudence (buzz probable), En recul, Rien à signaler. Chaque arôme "
+                     "porte une phrase-clé calculée, la fiabilité mesurée de son signal et, si le pays est couvert, le "
+                     "nombre de produits déjà lancés (contexte, pas prédiction).",
+         responses={200: {"model": Priorities}, **ERR_404, **ERR_503, **ERR_500})
+def priorities(geo: GeoCode = "WORLD", segment: SegmentName | None = None):
+    from . import outlook
+    return _outlook(outlook.priorities, geo, segment)
+
+
+class RegionCountry(BaseModel):
+    geo: GeoCode
+    geo_label: str
+    raison: str
+    fiabilite_mesuree: float | None = None
+
+
+class RegionAroma(BaseModel):
+    flavor_id: str
+    aroma_name: str
+    segment: Segment | None = None
+    pays_suivis: list[GeoCode] = Field(..., description="Pays de la région où l'arôme est assez recherché")
+    agir: list[RegionCountry]
+    surveiller: list[RegionCountry]
+    prudence: list[RegionCountry]
+    recul: list[RegionCountry]
+
+
+class RegionPriorities(BaseModel):
+    region: RegionName
+    region_libelle: str = Field(..., examples=["Europe"])
+    pays: list[GeoCode]
+    segment: SegmentName | None = None
+    regle: str
+    aromes: list[RegionAroma] = Field(..., description="Classés par nombre de pays à « agir », puis à « surveiller » "
+                                                       "(les arômes sans aucun signal sont omis)")
+
+
+@app.get("/api/v1/regions/{region}/priorities", tags=["Prévisions"],
+         summary="Une région d'un coup : pour chaque arôme, les pays où agir, surveiller, être prudent",
+         description="Europe (FR, GB, DE, ES, IT, CH), Amériques (US, CA, BR, MX), Asie-Pacifique (JP, KR, IN, TH, AU). "
+                     "Un arôme à « agir » dans plusieurs pays d'une région est une opportunité plus large. `segment` "
+                     "filtre par marché (boissons, laitier, sucre, sale, nutrition).",
+         responses={200: {"model": RegionPriorities}, **ERR_503, **ERR_500})
+def region_priorities(region: RegionName, segment: SegmentName | None = None):
+    from . import outlook
+    return _outlook(outlook.region_priorities, region, segment)
+
+
+@app.get("/api/v1/signals", tags=["Prévisions"],
+         summary="Ce mois-ci dans un pays : directions sûres et verdicts durable / buzz",
+         description="Résumé prêt à afficher : hausses et baisses sûres à 3 mois (classées par ampleur), hausses en "
+                     "cours jugées durables ou buzz probable. Chaque élément porte sa fiabilité mesurée sur 2019-2025.",
+         responses={200: {"model": Signals}, **ERR_404, **ERR_503, **ERR_500})
+def signals(geo: GeoCode = "WORLD"):
+    from . import outlook
+    return _outlook(outlook.signals, geo)
+
+
+@app.get("/api/v1/trends/{trend_id}/countries", tags=["Prévisions"],
+         summary="Un arôme dans tous les pays : prévisions 3 / 6 / 12 mois et verdict durable / buzz",
+         description="Pays où l'arôme est assez recherché pour être prévu, classés par évolution prévue à 3 mois.",
+         responses={200: {"model": list[CountryForecast]}, **ERR_404, **ERR_503, **ERR_500})
+def trend_countries(trend_id: str):
+    from . import outlook
+    return _outlook(outlook.countries, trend_id)
+
+
+class AskRequest(BaseModel):
+    question: str = Field(..., min_length=3, max_length=300, examples=["Quels arômes lancer en boisson en Europe ?"])
+    use_llm: bool = Field(True, description="false : réponse calculée seulement (immédiate)")
+
+
+class AskFact(BaseModel):
+    id: int
+    texte: str
+    flavor_id: str | None = None
+    geo: str | None = None
+
+
+class AskResponse(BaseModel):
+    question: str
+    interpretation: dict = Field(..., description="arômes, pays, région, marché et intention repérés SANS IA")
+    reponse: str
+    sources: list[int] = Field(..., description="faits cités par la réponse")
+    faits: list[AskFact]
+    generated_by: Literal["llm", "calcul"]
+    model: str | None = None
+    essais: int
+    probleme: str | None = Field(None, description="dernier défaut détecté si la réponse de l'IA a été refusée")
+    secondes: float
+
+
+@app.post("/api/v1/ask", tags=["IA"], response_model=AskResponse,
+          summary="« Demandez à FlavorTrends » : une question en français, une réponse appuyée sur des faits",
+          description="La question est lue sans IA (arômes, pays, régions, marchés), les faits viennent des résultats "
+                      "du projet, numérotés [F1]… Le LLM local (Ollama) rédige en citant ses faits ; la réponse est "
+                      "refusée si elle contient un chiffre absent des faits, une cause inventée ou une direction non "
+                      "annoncée comme sûre. Après 2 refus (ou 22 s), ou si Ollama est absent : réponse calculée. `use_llm=false` : réponse calculée immédiate. Avec l'IA : environ 10 à 25 s sur processeur.",
+          responses={**ERR_503, **ERR_500})
+def ask(req: AskRequest):
+    from . import assistant, outlook
+    try:
+        return assistant.ask(req.question, outlook.bundle(), use_llm=req.use_llm, cache=True)
+    except outlook.Missing as exc:
+        raise HTTPException(503, f"Résultats absents ({exc})") from exc
+
+
+@app.get("/api/v1/reliability", tags=["Prévisions"],
+         summary="Fiabilité mesurée de tout ce que l'API affirme (test unique 2019-2025)",
+         description="Prévision (gain vs « comme l'an dernier », direction juste, couverture de la fourchette, "
+                     "niveaux de confiance), durabilité V4 par moment du verdict, diffusion entre pays.",
+         responses={**ERR_503, **ERR_500})
+def reliability():
+    from . import outlook
+    return _outlook(outlook.reliability_summary)

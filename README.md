@@ -1,74 +1,166 @@
-# FlavorTrends · collecte, stockage brut et nettoyage
+# FlavorTrends · l'observatoire des tendances d'arômes
 
-Ce dépôt couvre les quatre premières étapes du pipeline Data :
+Projet Data HETIC × Givaudan.
 
-```
-Sources ──► Collecte ──► Stockage brut (schéma raw) ──► Nettoyage (schéma core)
-```
+FlavorTrends suit 102 arômes dans 16 zones (15 pays et le monde), mois par mois depuis 2004. Pour chacun, il répond à
+quatre questions :
 
-Les étapes suivantes (extraction des arômes, scoring, API) liront le schéma `core`.
+- **Où vont les recherches** dans 3, 6 et 12 mois ?
+- **Que faire ce mois-ci** : agir, surveiller, être prudent, ou rien ?
+- **Quand lancer** (saison) et **à quelle étape** de son cycle de vie l'arôme se trouve-t-il ?
+- **À quel point peut-on s'y fier ?** Chaque chiffre publié est accompagné de sa fiabilité mesurée.
 
-## Ce que fait chaque étape
+Tout est gratuit et open source. L'IA (Ollama) tourne en local, sur l'ordinateur.
 
-| Étape | Ce qui se passe | Où |
+| Pour… | Voir |
+|---|---|
+| **La documentation détaillée** (architecture, méthodes, exploitation, dépannage) | [`docs/DOCUMENTATION.md`](docs/DOCUMENTATION.md) |
+| **Le guide d'intégration de l'API** (pour l'équipe tech : routes, erreurs, recettes) | [`docs/API.md`](docs/API.md) |
+| Le site public | [`observatoire/`](observatoire/) |
+| Le contrat de l'API (20 routes) | [`api/openapi.json`](api/openapi.json), ou `/docs` une fois l'API lancée |
+| L'étude de cas matcha | [`etudes/matcha.md`](etudes/matcha.md) |
+| La qualité des données | [`data/history/FICHE_QUALITE.md`](data/history/FICHE_QUALITE.md) |
+| Les résultats détaillés | [`LIVRABLE.md`](LIVRABLE.md) |
+
+## Fiabilité mesurée
+
+Règle commune : méthodes et seuils choisis sur **2012-2018**, puis testés **une seule fois** sur **2019-2025** (des
+années jamais vues pendant la mise au point). Depuis 2026, les prévisions sont aussi **vérifiées en conditions
+réelles**, au fur et à mesure que la réalité est connue.
+
+| Ce qui est affirmé | Test 2019-2025 | Vérifié sur 2026 |
 |---|---|---|
-| **Sources** | 9 sources gratuites : Wikipédia, Open Food Facts, Google Trends (automatique), YouTube, Bluesky, Google News, flux RSS, GDELT, Pinterest (veille manuelle) | `src/flavortrends/collectors/` |
-| **Collecte** | Un collecteur par source : respect des quotas, reprises automatiques en cas d'erreur, collecte incrémentale, journal de chaque exécution | `src/flavortrends/collectors/` |
-| **Stockage brut** | La réponse de l'API est gardée telle quelle (JSONB). Chaque version distincte est conservée une seule fois : relancer une collecte n'insère que ce qui a changé | `raw.raw_document`, `raw.collection_run` |
-| **Nettoyage** | HTML retiré, Unicode normalisé, dates en UTC, langue (déclarée ou détectée), auteurs pseudonymisés, contenus sponsorisés repérés, doublons exacts et quasi-doublons marqués, documents inutilisables écartés avec leur raison | `src/flavortrends/cleaning/` → `core.document`, `core.product`, `core.search_interest` |
+| Direction annoncée à 3 mois (« sûre » ou « très sûre ») | juste **95,2 %** (3 873 annonces) | juste **96,8 %** (565 annonces) |
+| … dont « très sûre » | juste 98,5 % | juste 98,8 % |
+| Direction annoncée à 6 mois (« sûre ») | juste **87,3 %** (1 983 annonces) | juste **89,7 %** (116 annonces ; vraie valeur entre 83 et 94 %) |
+| Erreur à 3 mois face à « comme l'an dernier » (en points d'évolution) | −43,9 % | −36,5 % |
+| Fourchette à 80 % (3 mois) | contient la réalité 82,2 % du temps | 79,7 % du temps |
+| « Agir maintenant » : hausse jugée durable | durable 87 à 90 % du temps (75,5 % au hasard) | vérifiable 10 à 12 mois après l'alerte |
+| « Prudence » : hausse jugée passagère | passagère 63 à 66 % du temps | idem |
+| Calendrier : mois de pic d'un arôme très saisonnier | retrouvé à un mois près 84 % des années (25 % au hasard) | |
 
-## Installation
+Ce que le système **ne dit pas**, parce que ce n'est pas assez fiable :
 
-Prérequis : Python 3.11 ou plus, et une base PostgreSQL. **L'équipe utilise Supabase** (base en ligne partagée) : mettez son adresse « Session pooler » (port 5432, pas 6543) dans `DATABASE_URL`.
+- Il ne tranche une direction que dans environ 1 cas sur 4 à 3 mois. Ailleurs, il affiche « non tranchée ».
+- À 12 mois, il n'annonce jamais de direction : sur le passé, aucun réglage ne dépassait 62 %.
+- Au-delà de 12 mois, il ne publie aucun chiffre.
+- Le cycle de vie décrit sans prédire. Il mesure en revanche le risque : chute de plus de 20 % l'année suivante dans
+  14 % des cas en décollage, contre 4 % en maturité.
+
+Testé puis écarté :
+
+- Une hausse sûre à 3 mois ne dit presque rien de la situation un an après.
+- Les hausses durables ne sont presque pas suivies de plus de produits lancés dans Open Food Facts.
+- « Le Japon annonce l'Europe » : sur 2019-2025, la France suit un décollage japonais dans 6 % des cas, autant qu'au
+  hasard.
+
+## Le produit
+
+### L'observatoire (site statique)
+
+Il ne demande ni serveur ni clé, et se publie tel quel (GitHub Pages, Netlify…). Il comprend :
+
+- **Machine à remonter le temps** : on choisit une date de 2019 à 2025, on voit ce que le système annonçait avec les
+  seules données de l'époque, puis on révèle la réalité, pays par pays. Les « grandes vagues » proposées sont choisies
+  sur la réalité, ratés compris.
+- **Demandez à FlavorTrends** : on pose une question en français. L'IA locale répond en citant des faits numérotés,
+  tirés des résultats du projet.
+- **Fiabilité mesurée** : test 2019-2025 et vérification en conditions réelles.
+- **Que faire ce mois-ci** : chaque arôme dans un seul niveau d'action, avec un filtre par marché (boissons, laitier,
+  sucré, salé, nutrition) et par région.
+- **Explorateur** : courbe sur 36 mois réels et 12 mois prévus, fourchette à 80 %, scénarios à 12 mois et comparaison
+  entre pays.
+- **Cycle de vie** : décollage, croissance, maturité, reprise ou déclin, pays par pays depuis 2008.
+- **Calendrier** : le mois de pic de chaque arôme dans chaque pays, tendance de fond retirée.
+- **Étude de cas matcha** et **radar de diffusion**.
+
+### L'API (FastAPI)
+
+Elle expose les mêmes résultats, chacun avec sa fiabilité mesurée. Le guide d'intégration
+([`docs/API.md`](docs/API.md)) détaille chaque route, les valeurs acceptées et toutes les erreurs, avec les réponses
+réelles et la conduite à tenir côté application :
+
+| Route | Ce qu'elle donne |
+|---|---|
+| `GET /api/v1/priorities?geo=FR&segment=boissons` | les niveaux d'action d'un pays |
+| `GET /api/v1/regions/{region}/priorities` | une région d'un coup (Europe, Amériques, Asie-Pacifique) |
+| `GET /api/v1/trends/{id}/forecast?geo=FR` | la fiche prévision d'un arôme |
+| `GET /api/v1/trends/{id}/scenarios?geo=FR` | trois scénarios à 12 mois |
+| `GET /api/v1/reliability` | toute la fiabilité mesurée, vérification 2026 comprise |
+| `POST /api/v1/ask` | l'assistant : une question en français, une réponse appuyée sur des faits |
+
+### L'IA locale (Ollama, modèle open source)
+
+L'IA **ne fait aucune prévision** : les chiffres viennent des modèles de prévision (lissage exponentiel, Theta,
+Chronos-Bolt, « comme l'an dernier »). L'IA rédige seulement les textes : scénarios, explications et réponses de
+l'assistant. Chaque texte est contrôlé, et il est refusé s'il contient :
+
+- un chiffre ou un arôme absent des faits ;
+- une cause inventée ;
+- une hausse ou une baisse qu'aucune prévision sûre n'annonce.
+
+Après trois refus (deux pour l'assistant, qui doit répondre vite), un texte calculé sans IA le remplace. Textes acceptés : 98 % des scénarios monde, 97 % des scénarios
+France, et les 102 explications sur 102.
+
+## Essayer en 5 minutes (sans base ni clé)
+
+Les résultats publiés dans `data/sample/` et `observatoire/data/` suffisent.
 
 ```bash
-# 1. Base de données
-#    Supabase : créer le projet et copier l'adresse « Session pooler » dans DATABASE_URL
-#    ou en local : un PostgreSQL 16 installé sur le PC
-
-# 2. Environnement Python
 python -m venv .venv
-.venv\Scripts\activate            # Windows   (macOS / Linux : source .venv/bin/activate)
-pip install -e ".[dev]"
-
-# 3. Configuration
-copy .env.example .env            # macOS / Linux : cp .env.example .env
-python -c "import secrets; print(secrets.token_hex(32))"
-#   -> collez le résultat dans PSEUDONYMIZATION_SALT du fichier .env
-#   -> optionnel : YOUTUBE_API_KEY, BLUESKY_HANDLE, BLUESKY_APP_PASSWORD
-
-# 4. Création des tables et chargement des 102 arômes
-flavortrends init-db
+.venv\Scripts\activate                 # macOS / Linux : source .venv/bin/activate
+pip install -e ".[spike]"
+flavortrends serve                     # API : http://127.0.0.1:8000/docs
+python -m http.server 8001 --directory observatoire    # site : http://127.0.0.1:8001
 ```
 
-Sans Docker : installez PostgreSQL 16, créez une base `flavors`, puis mettez son adresse dans `DATABASE_URL`.
+Pour l'**assistant en direct** :
 
-## Utilisation
+1. Installez [Ollama](https://ollama.com).
+2. Lancez `ollama pull qwen2.5:7b`.
+3. Mettez `LLM_MODEL=qwen2.5:7b` dans `.env`.
+4. Relancez `flavortrends serve`.
+
+La réponse calculée s'affiche tout de suite, puis la version rédigée par l'IA en 10 à 25 secondes sur processeur (médiane mesurée : 14 s). Sans Ollama, le site affiche des réponses d'exemple,
+déjà rédigées par l'IA et soumises aux mêmes contrôles.
+
+Lien direct vers une fiche : `http://127.0.0.1:8001/#FR/matcha`.
+
+## Mettre à jour chaque mois
+
+Une seule commande, de la collecte au site :
 
 ```bash
-flavortrends collect wikipedia            # 1er passage : historique depuis 2016 (quelques minutes)
-flavortrends import-off-dump              # UNE SEULE FOIS : export complet Open Food Facts (≈4 M produits, 30-60 min)
-flavortrends collect off                  # chaque jour : produits modifiés dans le monde (fichiers delta officiels)
-flavortrends collect rss
-flavortrends collect google_news
-flavortrends collect gdelt                # lent exprès : 8 s entre deux requêtes
-flavortrends collect youtube              # si YOUTUBE_API_KEY est renseignée
-flavortrends collect bluesky              # si le compte Bluesky est renseigné
-flavortrends import-trends                # lit data/manual/google_trends/*.csv
-flavortrends import-pinterest            # lit data/manual/pinterest/*.csv (veille hebdomadaire)
-flavortrends candidats                   # mots-clés en tendance absents de notre liste d'arômes
-flavortrends export-orange               # fichiers CSV pour Orange Data Mining (data/exports/)
-flavortrends collect google_trends       # Google Trends automatique (pytrends), une fois par semaine
-flavortrends spike2-build                # SPIKE-2 : cas de référence réels, modèle V1, fiches MiroFish (data/sample/)
-flavortrends serve                       # API Data pour l'équipe Tech : http://localhost:8000/docs
-
-flavortrends clean                        # nettoie tout ce qui n'a pas encore été traité
-flavortrends status                       # état par source
+pip install -e ".[spike,foundation]"   # une fois : Chronos, lissage exponentiel, Theta
+flavortrends actualiser --llm qwen2.5:7b
 ```
 
-Options utiles : `--flavors yuzu,matcha` pour cibler quelques arômes, `--langs fr`, `--days 3`, `-v` pour un journal détaillé.
+Dans l'ordre, elle :
 
-**Commande quotidienne** (toutes les sources puis nettoyage) : `flavortrends run`.
+1. collecte le nouveau mois Google Trends, puis le contrôle ;
+2. recalcule les verdicts durable / buzz, les prévisions, la diffusion et les niveaux d'action ;
+3. recalcule l'étude de cas, la machine à remonter le temps, la **vérification en conditions réelles**, le cycle de vie
+   et le calendrier ;
+4. fait rédiger les scénarios par l'IA locale ;
+5. régénère le site.
+
+Si une étape échoue, la commande s'arrête et le site garde sa version précédente.
+
+| Commande | Rôle |
+|---|---|
+| `flavortrends forecast` | prévisions à 3, 6 et 12 mois (rejeu du passé et prévisions actuelles) |
+| `flavortrends v4` | durable ou buzz, à l'alerte, à +3 et à +6 mois |
+| `flavortrends niveaux` | niveaux d'action et leurs preuves |
+| `flavortrends machine` | machine à remonter le temps (test 2019-2025 rejoué) |
+| `flavortrends verification` | prévisions faites depuis 2026, comparées à la réalité |
+| `flavortrends cycle` | cycle de vie, pays par pays |
+| `flavortrends calendrier` | calendrier des arômes et sa fiabilité |
+| `flavortrends scenarios --geo FR --all --model qwen2.5:7b` | trois scénarios à 12 mois par arôme |
+| `flavortrends redaction-ia` | tous les textes IA, reprenable après un arrêt du PC |
+| `flavortrends assistant "Le matcha en France ?"` | l'assistant en ligne de commande (`--sans-ia` : réponse calculée) |
+| `flavortrends observatoire` | données du site (`observatoire/data/`) |
+
+Sous Windows, `scripts\windows\install_tasks.ps1` planifie tout cela automatiquement (voir plus bas).
 
 ## Image Docker publiée (GHCR)
 
@@ -82,123 +174,191 @@ Chaque push sur `main` publie l'API Data sur GHCR (workflow `.github/workflows/d
 
 hackathon-app la tire dans son `compose.yml` (service `data`) : `docker compose up` côté app lance aussi cette API, sans cloner ce dépôt.
 Les données servies sont celles de `data/sample` au moment du build : pour mettre à jour l'app, commitez `data/sample` sur `main`.
+Dans l'image, Ollama n'est pas installé : l'assistant (`POST /api/v1/ask`) y donne sa réponse calculée.
 
-## Planification automatique (Windows)
+## Méthode
 
-Une fois la base lancée et le fichier `.env` rempli :
+- **Décider sur le passé, tester une fois.** Choix des méthodes, poids, fourchettes et seuils sur 2012-2018 ; un seul
+  test sur 2019-2025 ; un résultat de test ne sert jamais à changer une règle. Depuis 2026 : vérification en
+  conditions réelles.
+- **Prévision** : combinaison pondérée de quatre méthodes. Chaque évolution compare les mois prévus aux mêmes mois un
+  an avant, pour retirer la saison. La confiance (« sûre », « très sûre ») vient de la fourchette du modèle Chronos.
+- **Niveaux d'action** : construits avec les seuls signaux validés. « Agir » signifie qu'une hausse est en cours et
+  jugée durable : 10 à 12 mois après l'alerte, l'arôme garde au moins la moitié de son gain.
+- **Google Trends** : seule la forme des courbes est utilisée (croissances, rapports, indices 100). Les valeurs brutes
+  ne sont jamais publiées, conformément aux conditions de Google.
+
+## Données et licences
+
+| Source | Mesure | Publication |
+|---|---|---|
+| Google Trends | intérêt de recherche, 16 zones, mensuel depuis 2004 | valeurs brutes non publiées, seulement nos indicateurs |
+| Wikipédia (Pageviews) | vues des articles, 17 langues | CC0 |
+| Open Food Facts | nouveaux produits dont le nom cite l'arôme (4,9 M produits) | ODbL, en citant Open Food Facts |
+| USDA FoodData Central | idem, États-Unis | domaine public |
+| UN Comtrade | importations et exportations mensuelles | redistribution brute interdite : non publié |
+| YouTube, Bluesky, presse, Reddit | comptages seulement | aucun texte publié |
+
+Contrôle principal : deux collectes Google indépendantes (hebdomadaire et mensuelle) donnent les mêmes courbes, avec
+une corrélation médiane de **0,98**. Les anomalies sont détectées automatiquement. Détails :
+[`FICHE_QUALITE.md`](data/history/FICHE_QUALITE.md).
+
+## Organisation du dépôt
+
+| Dossier | Contenu |
+|---|---|
+| `src/flavortrends/` | le code : collecte, nettoyage, modèles, prévisions, IA, API (`api.py`), commande `flavortrends` (`cli.py`) |
+| `observatoire/` | le site statique et ses données (`data/`, régénérées par `flavortrends observatoire`) |
+| `data/sample/` | les résultats publiables : prévisions, métriques, verdicts, scénarios et explications IA |
+| `data/history/` | l'historique brut (non publié, sauf la fiche qualité) |
+| `api/openapi.json` | le contrat de l'API |
+| `taxonomy/` | les 102 arômes et leurs synonymes |
+| `migrations/` | le schéma de la base PostgreSQL |
+| `scripts/windows/` | les tâches planifiées |
+| `reddit_devvit/` | l'application Reddit (comptages de mentions) |
+| `tests/` | les tests (`pytest`) |
+
+## Collecte et base de données (phase 1)
+
+La phase 1 collecte les signaux quotidiens, les conserve bruts, puis les nettoie :
+
+```
+Sources publiques ──► Collecte ──► Brut (raw) ──► Nettoyage (core) ──► Modèles validés ──► API + site public
+```
+
+| Étape | Ce qui se passe | Où |
+|---|---|---|
+| **Sources** | Wikipédia, Open Food Facts, Google Trends (automatique), YouTube, Bluesky, Google News, flux RSS, GDELT, Pinterest (veille manuelle) | `src/flavortrends/collectors/` |
+| **Collecte** | Un collecteur par source : respect des quotas, reprises automatiques en cas d'erreur, collecte incrémentale, journal de chaque exécution | `src/flavortrends/collectors/` |
+| **Stockage brut** | La réponse de l'API est gardée telle quelle (JSONB). Chaque version distincte est conservée une seule fois : relancer une collecte n'insère que ce qui a changé | `raw.raw_document`, `raw.collection_run` |
+| **Nettoyage** | HTML retiré, Unicode normalisé, dates en UTC, langue (déclarée ou détectée), auteurs pseudonymisés, contenus sponsorisés repérés, doublons exacts et quasi-doublons marqués, documents inutilisables écartés avec leur raison | `src/flavortrends/cleaning/` → `core.document`, `core.product`, `core.search_interest` |
+
+### Installation complète
+
+Prérequis : Python 3.11 ou plus, et une base PostgreSQL. **L'équipe utilise Supabase** (base en ligne partagée) :
+mettez son adresse « Session pooler » (port 5432, pas 6543) dans `DATABASE_URL`.
+
+```bash
+# 1. Base de données
+#    Supabase : créer le projet et copier l'adresse « Session pooler » dans DATABASE_URL
+#    ou en local : un PostgreSQL 16 installé sur le PC
+
+# 2. Environnement Python
+python -m venv .venv
+.venv\Scripts\activate            # Windows   (macOS / Linux : source .venv/bin/activate)
+pip install -e ".[dev,spike,foundation]"
+
+# 3. Configuration
+copy .env.example .env            # macOS / Linux : cp .env.example .env
+python -c "import secrets; print(secrets.token_hex(32))"
+#   -> collez le résultat dans PSEUDONYMIZATION_SALT du fichier .env
+#   -> optionnel : YOUTUBE_API_KEY, BLUESKY_HANDLE, BLUESKY_APP_PASSWORD, LLM_MODEL=qwen2.5:7b
+
+# 4. Création des tables et chargement des 102 arômes
+flavortrends init-db
+```
+
+Sans Docker : installez PostgreSQL 16, créez une base `flavors`, puis mettez son adresse dans `DATABASE_URL`.
+
+### Utilisation
+
+```bash
+flavortrends collect wikipedia            # 1er passage : historique depuis 2016 (quelques minutes)
+flavortrends import-off-dump              # UNE SEULE FOIS : export complet Open Food Facts (≈4 M produits, 30-60 min)
+flavortrends collect off                  # chaque jour : produits modifiés dans le monde (fichiers delta officiels)
+flavortrends collect rss
+flavortrends collect google_news
+flavortrends collect gdelt                # lent exprès : 8 s entre deux requêtes
+flavortrends collect youtube              # si YOUTUBE_API_KEY est renseignée
+flavortrends collect bluesky              # si le compte Bluesky est renseigné
+flavortrends import-trends                # lit data/manual/google_trends/*.csv
+flavortrends import-pinterest             # lit data/manual/pinterest/*.csv (veille hebdomadaire)
+flavortrends candidats                    # mots-clés en tendance absents de notre liste d'arômes
+flavortrends export-orange                # fichiers CSV pour Orange Data Mining (data/exports/)
+flavortrends collect google_trends        # Google Trends automatique (pytrends), une fois par semaine
+flavortrends history status               # historique Google Trends (16 zones), Wikipédia, Open Food Facts, USDA, Comtrade
+
+flavortrends clean                        # nettoie tout ce qui n'a pas encore été traité
+flavortrends status                       # état par source
+```
+
+Options utiles : `--flavors yuzu,matcha` pour cibler quelques arômes, `--langs fr`, `--days 3`, `-v` pour un journal
+détaillé.
+
+**Commande quotidienne** (toutes les sources, puis nettoyage) : `flavortrends run`.
+
+### Planification automatique (Windows)
+
+Une fois le fichier `.env` rempli :
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\windows\install_tasks.ps1
 ```
 
-Cela crée trois tâches dans le Planificateur de tâches (dossier « FlavorTrends ») :
+Cela crée cinq tâches dans le Planificateur de tâches (dossier « FlavorTrends ») :
 
 | Tâche | Heures | Ce qu'elle fait |
 |---|---|---|
 | Collecte quotidienne | 03:00 | Toutes les sources, puis nettoyage |
-| Presse toutes les 4 h | 07:00, 11:00, 15:00, 19:00, 23:00 | Flux RSS + Google News, puis nettoyage (les flux ne gardent que leurs 10 à 30 derniers articles) |
+| Presse toutes les 4 h | 07:00, 11:00, 15:00, 19:00, 23:00 | Flux RSS et Google News, puis nettoyage (les flux ne gardent que leurs 10 à 30 derniers articles) |
 | Contrôle de fraîcheur | 08:30 | Écrit le bilan dans `logs\freshness_latest.log` |
+| Actualisation mensuelle | 04:30 | `flavortrends actualiser` ; ne fait rien tant qu'un nouveau mois n'est pas complet |
+| Rédaction IA | 10 min après l'ouverture de session, et 12:30 | Textes IA ; reprend là où le PC s'était arrêté, et ne fait plus rien une fois tout rédigé |
+
+Quelques règles de fonctionnement :
 
 - Si le PC est éteint à l'heure prévue, la tâche se lance dès qu'il redémarre.
 - Les tâches tournent quand vous êtes connecté à votre session Windows.
-- Deux collectes de la même source, ou deux nettoyages, ne tournent jamais en même temps : la seconde est ignorée.
-- Journaux : `logs\` (30 jours conservés). Dans le Planificateur, « Résultat de la dernière exécution » vaut 0x1 si le contrôle de fraîcheur a trouvé une alerte.
-- Supprimer les tâches : ajoutez `-Uninstall` à la commande ci-dessus.
+- Deux exécutions de la même tâche ne tournent jamais en même temps : la seconde est ignorée.
+- Les journaux sont dans `logs\` (30 jours conservés).
+- Pour supprimer les tâches, ajoutez `-Uninstall` à la commande ci-dessus.
 
-Sur macOS ou Linux, planifiez `flavortrends run` avec cron.
+Sur macOS ou Linux, planifiez `flavortrends run` et `flavortrends actualiser` avec cron.
 
-## Contrôle de fraîcheur
+### Contrôle de fraîcheur
 
 ```bash
 flavortrends freshness          # tableau lisible ; code de sortie 1 s'il y a une alerte
-flavortrends freshness --json   # même chose en JSON, pour le dashboard (« Dernière mise à jour »)
-```
-
-```
-OK         wikipedia_pageviews  à jour (il y a 0 h 36 min)  données jusqu'au 2026-11-09
-ATTENTION  gdelt                à jour, mais la dernière collecte était partielle (il y a 0 h 9 min)
-INFO       youtube              non configurée (clé ou compte absent dans .env)
-ALERTE     rss                  en retard : dernière collecte réussie il y a 7 h 2 min (attendu : toutes les 4 h)
+flavortrends freshness --json   # même chose en JSON
 ```
 
 Délais tolérés : 6 h pour RSS et Google News, 30 h pour les sources quotidiennes, 8 jours pour Google Trends.
 
-## Exports Google Trends (à faire une fois, puis chaque semaine)
+### Quotas et espace disque
 
-```bash
-flavortrends trends-plan               # France, en français
-flavortrends trends-plan --geo US --lang en
-```
+- **YouTube** : le budget par défaut (`YOUTUBE_UNIT_BUDGET=9000`) permet 89 recherches par jour. Avec 102 arômes × 2
+  langues, une rotation s'active : chaque arôme est couvert une fois tous les 3 jours.
+- **Supabase** : l'offre gratuite est limitée à 500 Mo. `OFF_ONLY_FLAVOR_MATCHES`, `WIKIPEDIA_START`,
+  `RAW_RETENTION_DAYS`, `BLUESKY_MAX_PAGES` et `DB_SIZE_LIMIT_MB` (dans `.env`) permettent de tenir dans cette limite.
+  `flavortrends freshness` prévient à 80 % et à 95 %.
 
-La commande découpe les 102 arômes en 26 comparaisons de 4 termes, plus « vanille » comme terme d'ancrage commun, et donne le lien de chacune. Ouvrez chaque lien, téléchargez le CSV « Intérêt au fil du temps » dans `data/manual/google_trends/`, puis lancez `flavortrends import-trends`.
-
-## Quota YouTube
-
-Le budget par défaut (`YOUTUBE_UNIT_BUDGET=9000`) permet 89 recherches par jour. Avec 102 arômes × 2 langues = 204 recherches, une rotation quotidienne s'active : chaque arôme est couvert **une fois tous les 3 jours**. Pour couvrir tous les arômes chaque jour, demandez une hausse de quota gratuite à Google (console Google Cloud > YouTube Data API v3 > Quotas), ou ne gardez qu'une langue pour YouTube.
-
-## Espace disque (Supabase)
-
-L'offre gratuite de Supabase est limitée à 500 Mo. Les réglages `OFF_ONLY_FLAVOR_MATCHES`, `WIKIPEDIA_START`, `RAW_RETENTION_DAYS`, `BLUESKY_MAX_PAGES` et `DB_SIZE_LIMIT_MB` du `.env` permettent de tenir dans cette limite. `flavortrends status` affiche la taille de la base, et `flavortrends freshness` prévient à 80 % et 95 %.
-
-## Périmètre
-
-Tous les aliments, monde entier : `OFF_CATEGORIES` et `OFF_COUNTRIES` sont vides dans `.env`. Pour restreindre, mettez par exemple `OFF_CATEGORIES=en:beverages` ou `OFF_COUNTRIES=en:france`. Les vidéos YouTube arrivent dans toutes les langues (coréen, japonais…) : la langue de chaque document est détectée au nettoyage.
-
-### Exemple de `flavortrends status`
-
-```
-source_id            family  raw_rows  pending  skipped  errors  clean_rows duplicates sponsored last_status
-open_food_facts      market  300       0        5        0       295        0          0         success
-gdelt                news    14        0        0        0       14         3          0         partial
-google_news          news    86        0        0        0       86         0          1         success
-rss                  news    250       0        0        0       250        0          0         success
-wikipedia_pageviews  search  32016     0        0        0       32016      0          0         success
-```
-
-- `pending` : lignes brutes pas encore nettoyées.
-- `skipped` : lignes écartées volontairement (raison dans `raw.raw_document.process_error`).
-- `errors` : lignes en erreur. Après correction du code : `flavortrends clean --retry-errors`.
-- `partial` : la collecte a fonctionné, mais certaines requêtes ont échoué ou le quota a été atteint.
-
-## Tables produites (ce que lisent les étapes suivantes)
+### Tables produites
 
 | Table | Une ligne = | Champs clés |
 |---|---|---|
-| `core.document` | une vidéo, un post ou un article | `published_at` (UTC), `lang`, `text_clean`, `engagement`, `flavor_hint` (arôme recherché), `dup_of` (NULL = document de référence), `is_sponsored`, `author_hash` |
+| `core.document` | une vidéo, un post ou un article | `published_at` (UTC), `lang`, `text_clean`, `engagement`, `flavor_hint`, `dup_of` (NULL = document de référence), `is_sponsored`, `author_hash` |
 | `core.product` | un produit Open Food Facts | `name`, `brands`, `ingredients_text`, `ingredients_tags`, `categories`, `added_at` |
 | `core.search_interest` | un point de série (terme × zone × jour) | `source_id`, `term`, `geo`, `day`, `value`, `flavor_id`, `batch_id` |
 | `core.flavor`, `core.flavor_alias` | un arôme et ses synonymes FR/EN | chargés depuis `taxonomy/flavors.csv` |
 
-**Règle pour compter les mentions** : ne gardez que `dup_of IS NULL`, et pondérez `is_sponsored` à la baisse.
+Pour compter les mentions, ne gardez que `dup_of IS NULL` et pondérez `is_sponsored` à la baisse.
 
-```sql
--- Exemple : documents de référence par source et par semaine
-SELECT source_id, date_trunc('week', published_at) AS week, count(*)
-FROM core.document WHERE dup_of IS NULL
-GROUP BY 1, 2 ORDER BY 2 DESC;
-```
-
-## Modifier la liste des arômes
-
-Éditez `taxonomy/flavors.csv` puis lancez `flavortrends load-taxonomy`.
-Le premier alias de chaque langue sert de terme de recherche. Un arôme retiré du fichier passe en statut `retired` sans être supprimé.
+Pour modifier la liste des arômes, éditez `taxonomy/flavors.csv`, puis lancez `flavortrends load-taxonomy`. Un arôme
+retiré du fichier passe en statut `retired` sans être supprimé.
 
 ## Tests
 
 ```bash
-pytest                       # tests unitaires et collecteurs (réponses d'API simulées)
+pytest                       # tests unitaires, collecteurs (API simulées), modèles, IA (réponses simulées)
 ```
 
-Pour inclure le test de bout en bout sur PostgreSQL, créez une base `flavors_test` puis :
-
-```bash
-set TEST_DATABASE_URL=postgresql://data:change-me@localhost:5432/flavors_test   # Windows (cmd)
-pytest
-```
+Pour inclure le test de bout en bout sur PostgreSQL, créez une base `flavors_test`, renseignez `TEST_DATABASE_URL`
+avec son adresse, puis lancez `pytest`.
 
 ## RGPD et bonnes pratiques
 
-- Les auteurs sont pseudonymisés en couche propre (HMAC-SHA256 avec `PSEUDONYMIZATION_SALT`). Ne changez plus ce secret une fois choisi.
+- Les auteurs sont pseudonymisés en couche propre (HMAC-SHA256 avec `PSEUDONYMIZATION_SALT`). Ne changez plus ce
+  secret une fois choisi.
 - Les posts Bluesky n'ont ni URL ni pseudo en couche propre.
 - La couche brute contient des données personnelles (posts sociaux). Purgez-la régulièrement :
   `flavortrends purge-raw --older-than-days 180 --families social`

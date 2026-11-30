@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "lime",
+ "aroma_name": "Citron vert",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.190146,
+  "central": 0.019575,
+  "bas": -0.138672
+ },
+ "textes": {
+  "haut": "Le citron vert progresserait de +19 % sur un an ; ce scénario suppose une reprise significative des recherches après une baisse initiale.",
+  "central": "Le citron vert progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+  "bas": "Le citron vert reculerait de -14 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+  "a_surveiller": "Les recherches pour le citron vert progresseraient de -7 % dans 3 mois ; ce signal pencherait vers le scénario central. La confiance incertaine des chercheurs ne permet pas de prédire une direction claire."
+ },
+ "signaux": [],
+ "facts": "Arôme : Citron vert (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +19 %, scénario bas -14 % (fourchette à 80 %).\nDans 3 mois : -7 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 42.2,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -4,19 +4,19 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -33.3,
-  "buzz_score": 33,
+  "buzz_score": 22,
   "trend_score": 10,
   "perennity_score_v2": null,
   "confidence_level": "medium",
-  "trend_summary": "Camomille en baisse : 10/100 dynamique des recherches",
-  "evolution_explanation": "La baisse des recherches sur les 3 derniers mois justifie l'intérêt reculant de Camomille, reflétant une diminution de l'attention des médias et une faible dynamique des recherches.",
-  "business_opportunity": "Hypothèse : La baisse de l'intérêt pour Camomille pourrait signifier une opportunité pour Givaudan de réfléchir à des projets plus adaptés aux tendances actuelles.",
-  "recommendation": "Lancer un nouveau produit Camomille serait une action à envisager en raison de la baisse de l'intérêt actuelle.",
+  "trend_summary": "Camomille est en baisse — recherches en baisse sur les 3 derniers mois.",
+  "evolution_explanation": "Cette baisse est justifiée par une diminution des recherches de -33 % sur 3 mois, ce qui est une irrégularité de la courbe avec une moyenne.",
+  "business_opportunity": "Hypothèse : La diminution des recherches pourrait être temporaire, il serait intéressant de surveiller la tendance sur un plus long terme pour déterminer si une opportunité se profile.",
+  "recommendation": "Ne lancer de nouveau projet sans signal de reprise des recherches.",
   "key_drivers": [
-    "Recherches en baisse de -33% sur 3 mois",
-    "Médias : 3 articles de presse, 68 posts sur les réseaux, 0 vues YouTube",
-    "Buzz score : 33/100 (plus visible que 33% des arômes)",
-    "Trend score : 10/100 (recherches plus dynamiques que 10% des arômes)"
+    "Les recherches Google ont diminué de -33 % sur 3 mois.",
+    "Le trend score est de 10/100, ce qui signifie que les recherches sont plus dynamiques que seulement 10 % des arômes.",
+    "Les vues Wikipédia baissent globalement de -24 % en un an, ce qui ne permet que d'interpréter la croissance relative.",
+    "Il y a seulement 5 articles de presse sur l'arôme sur 30 jours."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -50,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 19.3,
+  "llm_seconds": 76.0,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

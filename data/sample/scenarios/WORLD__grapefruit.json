@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "grapefruit",
+ "aroma_name": "Pamplemousse",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.11992,
+  "central": -0.035092,
+  "bas": -0.233088
+ },
+ "textes": {
+  "haut": "Le pamplemousse progresserait de +12 % sur un an ; ce scénario suppose une reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait dans 3 mois.",
+  "central": "Le pamplemousse reculerait de -4 % sur un an ; ce scénario suppose un intérêt qui stagnerait. Les recherches progresseraient et la confiance s'améliorerait dans 3 mois.",
+  "bas": "Le pamplemousse reculerait de -23 % sur un an ; ce scénario suppose un intérêt qui continuerait de reculer. Les recherches progresseraient et la confiance s'améliorerait dans 3 mois.",
+  "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait dans 3 mois, penchent vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Pamplemousse (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -4 %, scénario haut +12 %, scénario bas -23 % (fourchette à 80 %).\nDans 3 mois : -1 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 96.4,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

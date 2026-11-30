@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "hojicha",
+ "aroma_name": "Hojicha",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.407324,
+  "central": 0.028283,
+  "bas": -0.266139
+ },
+ "textes": {
+  "haut": "L'intérêt pour l'hojicha progresserait de +41 % sur un an ; ce scénario suppose une forte adoption de l'arôme dans de nouveaux contextes culinaires.",
+  "central": "L'intérêt pour l'hojicha progresserait de +3 % sur un an ; ce scénario suppose une stabilisation progressive des recherches.",
+  "bas": "L'intérêt pour l'hojicha reculerait de -27 % sur un an ; ce scénario suppose un intérêt qui retombe après une période d'augmentation initiale.",
+  "a_surveiller": "Les recherches pour l'hojicha progresseraient de 15 % dans 3 mois, avec une direction non tranchée et une confiance incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Hojicha (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +3 %, scénario haut +41 %, scénario bas -27 % (fourchette à 80 %).\nDans 3 mois : +15 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 35.9,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

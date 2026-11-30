@@ -2,8 +2,8 @@
 
 - **Identifiant** : `chai`
 - **Famille aromatique** : epice
-- **Types de produits** : Boissons (87 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Boissons (85 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -11,24 +11,24 @@
 - Recherches Google (13 dernières semaines vs les 13 précédentes) : +7 %
 - Recherches Google vs la même période l'an dernier : +21 %
 - Irrégularité de la courbe (volatilité sur 26 semaines) : 0.06 (0 = régulière)
-- Wikipédia, croissance sur 12 mois relative aux autres arômes : -22 points
-- Produits Open Food Facts citant l'arôme : 54 produits, 35 marques, 15 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 7 dans la presse, 131 sur les réseaux (YouTube, Bluesky) ; 3 578 vues YouTube
+- Wikipédia, croissance sur 12 mois relative aux autres arômes : -21 points
+- Produits Open Food Facts citant l'arôme : 83 produits, 56 marques, 22 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 21 dans la presse, 929 sur les réseaux (YouTube, Bluesky) ; 638 985 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Stable
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-10 : « Recharging with chai and hot chocolate »
-- [google_news] 2026-11-10 : « Fly Chai Beaverton: Imported Jaggery Sweetens Masala Chai »
-- [youtube] 2026-11-10 : « Mon Flan de folie goût Chai Latte ☕️ | Recette Flan Pâtissier aux Épices, Facile avec Caramel Maison »
-- [google_news] 2026-11-10 : « Fly Chai wants to be Beaverton's coziest 'third place' — one cup of masala chai at a time »
-- [google_news] 2026-11-10 : « National Chai Day 2026: Dunkin’s Fall Chai Lineup You Need to Try »
-- [google_news] 2026-11-06 : « Chai Snowball Cookies »
+- [youtube] 2026-11-23 : « One Cup Is Never Enough | Haizoom Chai – Lazzat Ka Raaz! »
+- [youtube] 2026-11-23 : « Wagh Bakri Premium Masala Tea ☕ | Kadak Chai Mein Masaledar Swad | 500g Tea Box ❤️ »
+- [youtube] 2026-11-23 : « ☕ The Perfect Evening Treat: Traditional Clay Chai »
+- [youtube] 2026-11-23 : « ☕ Authentic Punjabi Chai at Vinash Dhaba #food »
+- [youtube] 2026-11-22 : « ☕ Make Authentic Homemade Chai Masala »
+- [google_news] 2026-11-22 : « First Look at Musafir Chai & Coffee in Gaithersburg »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

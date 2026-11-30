@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "green_apple",
+ "aroma_name": "Pomme verte",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.080664,
+  "central": -0.012215,
+  "bas": -0.115944
+ },
+ "textes": {
+  "haut": "Les recherches pour l'arôme de pomme verte progresseraient de +8 % sur un an ; ce scénario suppose une reprise des intérêts initiaux.",
+  "central": "Les recherches pour l'arôme de pomme verte resteraient stables sur un an, soit exactement -1 % ; ce scénario suppose une stabilisation des tendances actuelles.",
+  "bas": "Les recherches pour l'arôme de pomme verte reculerait de -12 % sur un an ; ce scénario suppose un déclin des intérêts.",
+  "a_surveiller": "Les recherches pour l'arôme de pomme verte progresseraient dans 3 mois ; ce scénario pencherait vers un scénario haut. La confiance reste incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Pomme verte (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -1 %, scénario haut +8 %, scénario bas -12 % (fourchette à 80 %).\nDans 3 mois : -6 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 85.2,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

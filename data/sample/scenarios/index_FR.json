@@ -1,0 +1,1626 @@
+[
+ {
+  "geo": "FR",
+  "flavor_id": "almond",
+  "aroma_name": "Amande",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 1.09973,
+   "central": 0.022234,
+   "bas": -0.447123
+  },
+  "textes": {
+   "haut": "L'intérêt pour l'amande progresserait de +110 % sur un an ; ce scénario suppose une reprise fulgurante des recherches. Les recherches progresseraient et la confiance très sûre à 3 mois indiquent une possible remontée rapide.",
+   "central": "L'intérêt pour l'amande progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches progresseraient et la confiance très sûre à 3 mois suggèrent une tendance positive mais modérée.",
+   "bas": "L'intérêt pour l'amande reculerait de -45 % sur un an ; ce scénario suppose un intérêt qui retombe. Les recherches progresseraient et la confiance très sûre à 3 mois indiquent une possible reprise mais tardive.",
+   "a_surveiller": "Les recherches progresseraient et la confiance très sûre à 3 mois suggèrent une possible remontée rapide."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 157.3,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "apricot",
+  "aroma_name": "Abricot",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.297259,
+   "central": 0.02753,
+   "bas": -0.187829
+  },
+  "textes": {
+   "haut": "Les recherches sur l'abricot progresseraient de +30 % sur un an ; ce scénario suppose un regain d'intérêt soudain.",
+   "central": "Les recherches sur l'abricot progresseraient de +3 % sur un an ; ce scénario suppose une tendance stable.",
+   "bas": "Les recherches sur l'abricot reculeraient de -19 % sur un an ; ce scénario suppose un intérêt qui retombe.",
+   "a_surveiller": "Les recherches sur l'abricot progresseraient de -4 % dans 3 mois ; cette direction non tranchée et confiance incertaine penchent vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 34.9,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "banana",
+  "aroma_name": "Banane",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.163935,
+   "central": 0.003495,
+   "bas": -0.252827
+  },
+  "textes": {
+   "haut": "L'intérêt pour la banane progresserait de +16 % sur un an ; ce scénario suppose une reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait dans 3 mois, penchent vers le scénario central.",
+   "central": "L'intérêt pour la banane resterait stable sur un an, soit +0 %. Ce scénario suppose une stagnation des recherches. Les recherches progresseraient et la confiance s'améliorerait dans 3 mois, penchent vers le scénario haut.",
+   "bas": "L'intérêt pour la banane reculerait de -25 % sur un an ; ce scénario suppose un déclin des recherches. Les recherches progresseraient et la confiance s'améliorerait dans 3 mois, penchent vers le scénario central.",
+   "a_surveiller": "Les recherches pour la banane progresseraient et la confiance s'améliorerait dans 3 mois, penchent vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 148.3,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "basil",
+  "aroma_name": "Basilic",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.235137,
+   "central": 0.049969,
+   "bas": -0.122705
+  },
+  "textes": {
+   "haut": "Le basilic progresserait de +24 % sur un an ; ce scénario suppose une reprise fulgurante des recherches après une période initiale de fléchissement.",
+   "central": "Le basilic progresserait de +5 % sur un an ; ce scénario suppose une stabilisation progressive des recherches après une baisse initiale.",
+   "bas": "Le basilic reculerait de -12 % sur un an ; ce scénario suppose un intérêt qui retombe après une légère baisse initiale.",
+   "a_surveiller": "Les recherches pour le basilic progresseraient de -3 % dans 3 mois ; ce signal pencherait vers le scénario central. La confiance restant incertaine, il faudra surveiller de près l'évolution des tendances."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 38.0,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "black_garlic",
+  "aroma_name": "Ail noir",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.244241,
+   "central": -0.001211,
+   "bas": -0.208565
+  },
+  "textes": {
+   "haut": "L'ail noir progresserait de +24 % sur un an ; ce scénario suppose une reprise des recherches après une période de faiblesse.",
+   "central": "L'ail noir maintiendrait son intérêt sans variation notable sur un an ; ce scénario suppose un maintien des recherches à +0 %.",
+   "bas": "L'ail noir reculerait de -21 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches pour l'ail noir progresseraient dans 3 mois, indiquant une possible reprise de l'intérêt ; cette tendance pencherait vers le scénario haut. Le verdict de durabilité incertain persiste, suggérant une incertitude sur la pérennité de cette reprise."
+  },
+  "signaux": [
+   "verdict incertain"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 88.8,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "black_pepper",
+  "aroma_name": "Poivre noir",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.545572,
+   "central": 0.049645,
+   "bas": -0.247121
+  },
+  "textes": {
+   "haut": "Le poivre noir progresserait de +55 % sur un an ; ce scénario suppose une reprise significative des recherches après une baisse temporaire.",
+   "central": "Le poivre noir progresserait de +5 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+   "bas": "Le poivre noir reculerait de -25 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches pour le poivre noir progresseraient dans 3 mois, indiquant une possible reprise après une baisse temporaire. Cela pencherait vers le scénario central. Le verdict de durabilité durable (61 %) suggère une stabilité à long terme, favorisant le scénario central ou haut."
+  },
+  "signaux": [
+   "verdict durable"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 41.5,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "black_sesame",
+  "aroma_name": "Sésame noir",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.255743,
+   "central": -0.005884,
+   "bas": -0.216437
+  },
+  "textes": {
+   "haut": "Le sésame noir progresserait de +26 % sur un an ; ce scénario suppose une reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait dans 3 mois.",
+   "central": "Le sésame noir reculerait de -1 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches resteraient stables et la confiance hésiterait dans 3 mois.",
+   "bas": "Le sésame noir reculerait de -22 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. Les recherches continueront à reculer et la confiance resterait faible dans 3 mois.",
+   "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait dans 3 mois, penchent vers le scénario haut."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 102.5,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "blueberry",
+  "aroma_name": "Myrtille",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.698805,
+   "central": -0.007696,
+   "bas": -0.361137
+  },
+  "textes": {
+   "haut": "La myrtille progresserait de +70 % sur un an ; ce scénario suppose une croissance soutenue des recherches en ligne.",
+   "central": "La myrtille reculerait de -1 % sur un an ; ce scénario suppose un intérêt qui resterait stable mais légèrement en retrait.",
+   "bas": "La myrtille reculerait de -36 % sur un an ; ce scénario suppose un intérêt qui continuerait de diminuer.",
+   "a_surveiller": "Les recherches progresseraient de +3 % dans 3 mois, ce qui pencherait vers le scénario central. La confiance non tranchée et l'incertitude suggèrent une évolution indécise. Le verdict de durabilité durable (67 %) pourrait favoriser une tendance positive, mais reste à confirmer."
+  },
+  "signaux": [
+   "verdict durable"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 41.4,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "bubble_tea",
+  "aroma_name": "Bubble tea",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.615569,
+   "central": 0.018763,
+   "bas": -0.292135
+  },
+  "textes": {
+   "haut": "Le bubble tea progresserait de +62 % sur un an ; ce scénario suppose une reprise fulgurante des recherches. L'intérêt pour le bubble tea progresseraient dans les trois prochains mois.",
+   "central": "Le bubble tea progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches. L'intérêt pour le bubble tea progresseraient dans les trois prochains mois.",
+   "bas": "Le bubble tea reculerait de -29 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour le bubble tea reculerait dans les trois prochains mois.",
+   "a_surveiller": "Les recherches pour le bubble tea progresseraient dans les trois prochains mois, indiquant une possible reprise. Cela pencherait vers le scénario central. La durabilité de l'arôme est jugée positive, ce qui pourrait soutenir une progression."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 45.3,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "chai",
+  "aroma_name": "Chaï",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.312683,
+   "central": 0.021136,
+   "bas": -0.253847
+  },
+  "textes": {
+   "haut": "Le chaï progresserait de +31 % sur un an ; ce scénario suppose une forte reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+   "central": "Le chaï progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+   "bas": "Le chaï reculerait de -25 % sur un an ; ce scénario suppose une baisse des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+   "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 84.8,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "chamomile",
+  "aroma_name": "Camomille",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.360201,
+   "central": 0.067237,
+   "bas": -0.32216
+  },
+  "textes": {
+   "haut": "La camomille progresserait de +36 % sur un an ; ce scénario suppose une reprise significative des recherches après une période de baisse.",
+   "central": "La camomille progresserait de +7 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse marquée.",
+   "bas": "La camomille reculerait de -32 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches pour la camomille progresseraient dans 3 mois, indiquant une reprise potentielle après une baisse marquée ; ce signal pencherait vers le scénario haut."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 38.6,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "cheesecake",
+  "aroma_name": "Cheesecake",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.30045,
+   "central": 0.018789,
+   "bas": -0.161359
+  },
+  "textes": {
+   "haut": "Le cheesecake progresserait de +30 % sur un an ; ce scénario suppose une reprise significative des recherches après une baisse temporaire.",
+   "central": "Le cheesecake progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+   "bas": "Le cheesecake reculerait de -16 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches progresseraient dans les trois mois à venir, indiquant une possible reprise de l'intérêt. Cependant, la confiance incertaine suggère une vigilance accrue. Le verdict de durabilité incertain pencherait vers le scénario central."
+  },
+  "signaux": [
+   "verdict incertain"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 44.6,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "cherry",
+  "aroma_name": "Cerise",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.30525,
+   "central": 0.053524,
+   "bas": -0.14889
+  },
+  "textes": {
+   "haut": "La cerise progresserait de +31 % sur un an ; ce scénario suppose une reprise des recherches après une période de flottement.",
+   "central": "La cerise progresserait de +5 % sur un an ; ce scénario suppose une continuité des recherches à un rythme similaire à ces derniers mois.",
+   "bas": "La cerise reculerait de -15 % sur un an ; ce scénario suppose une décroissance des recherches après une progression modérée.",
+   "a_surveiller": "Les recherches pour la cerise progresseraient de +5 % dans 3 mois, indiquant une direction non tranchée mais une certaine confiance. Ce scénario pencherait vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 46.0,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "chili",
+  "aroma_name": "Piment",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.219486,
+   "central": 0.006052,
+   "bas": -0.219965
+  },
+  "textes": {
+   "haut": "Le piment progresserait de +22 % sur un an ; ce scénario suppose une reprise des recherches. Les signaux actuels penchent vers une amélioration de l'intérêt pour l'arôme.",
+   "central": "Le piment progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. Les signaux actuels indiquent une stabilité de l'intérêt pour l'arôme.",
+   "bas": "Le piment reculerait de -22 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. Les signaux actuels penchent vers une diminution de l'intérêt pour l'arôme.",
+   "a_surveiller": "Les recherches progresseraient et la confiance serait plus sûre dans 3 mois, penchent vers un scénario plus optimiste."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 98.1,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "chocolate",
+  "aroma_name": "Chocolat",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.159244,
+   "central": 0.025238,
+   "bas": -0.072485
+  },
+  "textes": {
+   "haut": "Le chocolat progresserait de +16 % sur un an ; ce scénario suppose une reprise des recherches. L'intérêt pour le chocolat augmenterait de manière significative, reflétant une possible remontée de l'optimisme. Les recherches pourraient progresser davantage, se rapprochant du scénario central.",
+   "central": "Le chocolat progresserait de +3 % sur un an ; ce scénario suppose une stabilisation des recherches. L'intérêt pour le chocolat resterait stable, sans grandes variations. Les recherches pourraient se stabiliser autour du scénario central ou progresser légèrement vers le haut.",
+   "bas": "Le chocolat reculerait de -7 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour le chocolat diminuerait, reflétant une possible continuité de la tendance baissière. Les recherches pourraient continuer à reculer, se rapprochant du scénario bas.",
+   "a_surveiller": "Les recherches pour le chocolat progresseraient de -4 % dans 3 mois ; cette direction non tranchée et confiance incertaine penchent vers le scénario bas. Un verdict de durabilité positif pourrait voir les recherches se rapprocher du scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 154.2,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "cinnamon",
+  "aroma_name": "Cannelle",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.325277,
+   "central": 0.04477,
+   "bas": -0.199187
+  },
+  "textes": {
+   "haut": "La cannelle progresserait de +33 % sur un an ; ce scénario suppose un intérêt persistant.",
+   "central": "La cannelle progresserait de +4 % sur un an ; ce scénario suppose un intérêt stable.",
+   "bas": "La cannelle reculerait de -20 % sur un an ; ce scénario suppose un intérêt qui retombe.",
+   "a_surveiller": "Les recherches pour la cannelle progresseraient de +35 % dans 3 mois, avec une direction hausse et une confiance sûre, ce qui pencherait vers le scénario haut."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 99.7,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "coconut",
+  "aroma_name": "Noix de coco",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.276155,
+   "central": -0.011361,
+   "bas": -0.299201
+  },
+  "textes": {
+   "haut": "Les recherches sur le noix de coco progresseraient de +28 % sur un an ; ce scénario suppose un regain d'intérêt marqué.",
+   "central": "Les recherches sur le noix de coco reculerait de -1 % sur un an ; ce scénario suppose une stabilisation des recherches.",
+   "bas": "Les recherches sur le noix de coco reculerait de -30 % sur un an ; ce scénario suppose un recul des recherches.",
+   "a_surveiller": "Les recherches sur le noix de coco progresseraient de 3 % dans 3 mois, avec une direction non tranchée et une confiance incertaine, ce qui pencherait vers le scénario central à court terme."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 35.3,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "coffee",
+  "aroma_name": "Café",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.203278,
+   "central": 0.008287,
+   "bas": -0.158453
+  },
+  "textes": {
+   "haut": "Le café progresserait de +20 % sur un an ; ce scénario suppose une reprise des recherches. Les recherches pourraient décoller dans certains pays avancés, portées par une tendance haussière.",
+   "central": "Le café progresserait de +1 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches pourraient se maintenir à un niveau confortable.",
+   "bas": "Le café reculerait de -16 % sur un an ; ce scénario suppose un ralentissement des recherches. Les recherches pourraient se contracter dans certains pays.",
+   "a_surveiller": "Dans 3 mois, les recherches pour le café progresseraient, reflétant une direction haussière et une confiance incertaine. Cela pencherait vers le scénario [haut] ou [central]."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 144.5,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "coriander",
+  "aroma_name": "Coriandre",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.177123,
+   "central": 0.008267,
+   "bas": -0.128705
+  },
+  "textes": {
+   "haut": "La coriandre progresserait de +18 % sur un an ; ce scénario suppose une reprise des recherches. L'intérêt pour la coriandre augmenterait de manière significative, reflétant une reprise positive des tendances. Les recherches pourraient progresser davantage dans les mois à venir, penchent vers le scénario central.",
+   "central": "La coriandre progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. L'intérêt pour la coriandre resterait stable, sans grandes variations. Les recherches pourraient se stabiliser ou progresser légèrement, penchent vers le scénario haut.",
+   "bas": "La coriandre reculerait de -13 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour la coriandre diminuerait, reflétant une tendance baissière persistante. Les recherches pourraient continuer à reculer, penchent vers le scénario central.",
+   "a_surveiller": "Les recherches pour la coriandre progresseraient de -5 % dans 3 mois ; direction non tranchée, confiance incertaine. Le verdict de durabilité reste à confirmer, mais penchent vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 125.7,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "cotton_candy",
+  "aroma_name": "Barbe à papa",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.222291,
+   "central": -0.011435,
+   "bas": -0.226691
+  },
+  "textes": {
+   "haut": "Le barbe à papa progresserait de +22 % sur un an ; ce scénario suppose une reprise des recherches après une période de flottement. Les recherches pour le barbe à papa devraient progresser dans les trois prochains mois, suggérant un scénario haut.",
+   "central": "Le barbe à papa reculerait de -1 % sur un an ; ce scénario suppose un intérêt qui se maintiendrait stable après une baisse initiale. Les recherches pour le barbe à papa devraient rester plate et la confiance incertaine dans les trois prochains mois.",
+   "bas": "Le barbe à papa reculerait de -23 % sur un an ; ce scénario suppose un intérêt qui continuerait à diminuer. Les recherches pour le barbe à papa devraient continuer à reculer et la confiance devrait rester faible dans les trois prochains mois.",
+   "a_surveiller": "Les recherches pour le barbe à papa devraient progresser dans les trois prochains mois, suggérant un scénario haut. La confiance des recherches est incertaine."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 106.6,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "cranberry",
+  "aroma_name": "Canneberge",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.198165,
+   "central": 0.041758,
+   "bas": -0.096045
+  },
+  "textes": {
+   "haut": "Les recherches sur l'arôme de canneberge progresseraient de +20 % sur un an ; ce scénario suppose un regain d'intérêt soudain.",
+   "central": "Les recherches sur l'arôme de canneberge progresseraient de +4 % sur un an ; ce scénario suppose une stabilisation progressive des recherches.",
+   "bas": "Les recherches sur l'arôme de canneberge reculerait de -10 % sur un an ; ce scénario suppose un intérêt qui retombe.",
+   "a_surveiller": "Les recherches sur l'arôme de canneberge progresseraient de -10 % dans 3 mois ; ce signal pencherait vers le scénario central. La confiance incertaine ne permet pas de prédire une direction claire."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 38.1,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "cucumber",
+  "aroma_name": "Concombre",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.309697,
+   "central": 0.085488,
+   "bas": -0.118086
+  },
+  "textes": {
+   "haut": "Le concombre progresserait de +31 % sur un an ; ce scénario suppose une reprise significative des recherches après une période de flottement.",
+   "central": "Le concombre progresserait de +9 % sur un an ; ce scénario suppose une stabilisation des recherches après une petite augmentation initiale.",
+   "bas": "Le concombre reculerait de -12 % sur un an ; ce scénario suppose un intérêt qui retombe après une légère hausse initiale.",
+   "a_surveiller": "Les recherches progresseraient de +3 % dans 3 mois ; ce signal pencherait vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 64.0,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "curry",
+  "aroma_name": "Curry",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.316993,
+   "central": -0.001832,
+   "bas": -0.454354
+  },
+  "textes": {
+   "haut": "Le curry progresserait de +32 % sur un an ; ce scénario suppose une reprise significative des recherches après une baisse préalable.",
+   "central": "Le curry resterait stable sur un an, avec +0 % ; ce scénario suppose une continuité des recherches sans grandes variations.",
+   "bas": "Le curry reculerait de -45 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches pour le curry progresseraient dans 3 mois ; ce signal pencherait vers le scénario haut. La confiance reste incertaine. Le verdict de durabilité 'buzz' suggère une probabilité durable faible mais une attention à l'actualité."
+  },
+  "signaux": [
+   "verdict buzz"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 80.7,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "dragon_fruit",
+  "aroma_name": "Pitaya",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.302476,
+   "central": 0.050618,
+   "bas": -0.159718
+  },
+  "textes": {
+   "haut": "L'intérêt pour l'arôme de pitaya progresserait de +30 % sur un an ; ce scénario suppose une reprise significative des recherches après une période d'incertitude.",
+   "central": "L'intérêt pour l'arôme de pitaya progresserait de +5 % sur un an ; ce scénario suppose une stabilité des recherches après une baisse temporaire.",
+   "bas": "L'intérêt pour l'arôme de pitaya reculerait de -16 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches observée dans les trois prochains mois.",
+   "a_surveiller": "Les recherches pour l'arôme de pitaya progresseraient de -6 % dans les trois prochains mois ; cette direction non tranchée et confiance incertaine penchent vers un scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 39.0,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "fig",
+  "aroma_name": "Figue",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.218653,
+   "central": 0.038269,
+   "bas": -0.143824
+  },
+  "textes": {
+   "haut": "La figue progresserait de +22 % sur un an ; ce scénario suppose une reprise significative des recherches. L'intérêt pour la figue aurait progressé fortement ces derniers mois, reflétant une possible remontée des tendances. L'arôme figue serait à surveiller de près, car les signaux actuels penchent vers ce scénario.",
+   "central": "La figue progresserait de +4 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches pour l'arôme figue auraient progressé modestement ces derniers mois, reflétant une tendance à la hausse mais sans accélération. L'arôme figue serait à surveiller de près, car les signaux actuels penchent vers ce scénario.",
+   "bas": "La figue reculerait de -14 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. Les recherches pour l'arôme figue auraient continué à reculer ces derniers mois, reflétant une tendance baissière persistante. L'arôme figue serait à surveiller de près, car les signaux actuels penchent vers ce scénario.",
+   "a_surveiller": "Les recherches pour l'arôme figue progresseraient de -7 % dans 3 mois ; ce signal incertain penche vers le scénario bas. La figue serait à surveiller de près, car les recherches pour l'arôme figue auraient progressé faiblement ces derniers mois, reflétant une possible remontée des tendances."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 78.7,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "grapefruit",
+  "aroma_name": "Pamplemousse",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.245773,
+   "central": 0.029842,
+   "bas": -0.311205
+  },
+  "textes": {
+   "haut": "Le pamplemousse progresserait de +25 % sur un an ; ce scénario suppose une reprise significative des recherches après une baisse initiale.",
+   "central": "Le pamplemousse progresserait de +3 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+   "bas": "Le pamplemousse reculerait de -31 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches progresseraient dans 3 mois, indiquant une possible reprise de l'intérêt pour l'arôme de pamplemousse. Cependant, la direction non tranchée et la confiance incertaine suggèrent que ce scénario pencherait vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 42.9,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "green_apple",
+  "aroma_name": "Pomme verte",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.279868,
+   "central": 0.060395,
+   "bas": -0.310736
+  },
+  "textes": {
+   "haut": "La pomme verte progresserait de +28 % sur un an ; ce scénario suppose une reprise des recherches après une baisse initiale.",
+   "central": "La pomme verte progresserait de +6 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+   "bas": "La pomme verte reculerait de -31 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches pour la pomme verte progresseraient dans 3 mois, ce qui pencherait vers le scénario central. La durabilité de l'arôme serait jugée positive, ce qui pourrait favoriser une reprise des recherches. La France pourrait être un pays en avance sur cette tendance."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 37.4,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "harissa",
+  "aroma_name": "Harissa",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.293557,
+   "central": 0.034386,
+   "bas": -0.16859
+  },
+  "textes": {
+   "haut": "L'intérêt pour l'arôme harissa progresserait de +29 % sur un an ; ce scénario suppose une reprise rapide des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+   "central": "L'intérêt pour l'arôme harissa progresserait de +3 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+   "bas": "L'intérêt pour l'arôme harissa reculerait de -17 % sur un an ; ce scénario suppose une continuité de la baisse des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+   "a_surveiller": "Les recherches pour l'arôme harissa progresseraient et la confiance s'améliorerait dans les trois prochains mois, penchent vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 112.4,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "hazelnut",
+  "aroma_name": "Noisette",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.208287,
+   "central": 0.036632,
+   "bas": -0.113192
+  },
+  "textes": {
+   "haut": "Les recherches sur le noisette progresseraient de +21 % sur un an ; ce scénario suppose une reprise marquée de l'intérêt. L'intérêt progresseraient dans les trois prochains mois, mais la confiance reste incertaine.",
+   "central": "Les recherches sur le noisette progresseraient de +4 % sur un an ; ce scénario suppose une stabilisation de l'intérêt. L'intérêt reculerait dans les trois prochains mois, reflétant une direction non tranchée.",
+   "bas": "Les recherches sur le noisette reculerait de -11 % sur un an ; ce scénario suppose un intérêt qui retombe. L'intérêt reculerait dans les trois prochains mois, avec une confiance incertaine.",
+   "a_surveiller": "Les recherches sur le noisette reculeront dans les trois prochains mois, mais la direction reste non tranchée. Un verdict de durabilité positif pourrait pencher vers un scénario central. Un décollage dans l'Union européenne pourrait indiquer un scénario haut."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 55.5,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "honey",
+  "aroma_name": "Miel",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.170361,
+   "central": 0.01885,
+   "bas": -0.124922
+  },
+  "textes": {
+   "haut": "Le miel progresserait de +17 % sur un an ; ce scénario suppose une reprise des recherches après une baisse initiale.",
+   "central": "Le miel progresserait de +2 % sur un an ; ce scénario suppose une stabilité des recherches après une baisse initiale.",
+   "bas": "Le miel reculerait de -12 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches progresseraient de -7 % dans 3 mois ; ce signal penche vers le scénario central. La confiance reste incertaine, et le verdict de durabilité est attendu."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 38.8,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "jalapeno",
+  "aroma_name": "Jalapeño",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.285534,
+   "central": 0.060445,
+   "bas": -0.062575
+  },
+  "textes": {
+   "haut": "Le jalapeño progresserait de +29 % sur un an ; ce scénario suppose une reprise des recherches après une baisse marquée. L'intérêt pour l'arôme aurait repris de la vigueur, reflétant une confiance très sûre dans une remontée des recherches. La durabilité de l'arôme serait perçue de manière positive, favorisant une augmentation des recherches.",
+   "central": "Le jalapeño progresserait de +6 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse importante. L'intérêt pour l'arôme aurait maintenu un niveau stable, sans signe de reprise ni de baisse persistante. La durabilité de l'arôme serait perçue de manière neutre, sans signe d'optimisme ni de pessimisme.",
+   "bas": "Le jalapeño reculerait de -6 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour l'arôme aurait continué à diminuer, reflétant une confiance très sûre dans une tendance baissière persistante. La durabilité de l'arôme serait perçue de manière négative, favorisant une diminution des recherches.",
+   "a_surveiller": "Les recherches pour le jalapeño progresseraient de -28 % dans 3 mois ; cette baisse marquée indique une direction clairement baissière. La confiance très sûre dans cette direction pencherait vers le scénario bas. La durabilité de l'arôme serait perçue de manière positive, favorisant une remontée des recherches dans un scénario plus optimiste."
+  },
+  "signaux": [
+   "verdict buzz"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 89.8,
+  "cached": false,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "jasmine",
+  "aroma_name": "Jasmin",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.205994,
+   "central": 0.008865,
+   "bas": -0.152347
+  },
+  "textes": {
+   "haut": "Le jasmin progresserait de +21 % sur un an ; ce scénario suppose une forte reprise des recherches. L'intérêt pour le jasmin progresserait en trois mois, reflétant une augmentation de l'attention. L'intérêt pour la durabilité du jasmin a été favorable, orientant vers ce scénario. A surveiller en France.",
+   "central": "Le jasmin progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. L'intérêt pour le jasmin progresserait en trois mois, indiquant une direction non tranchée. A surveiller en France.",
+   "bas": "Le jasmin reculerait de -15 % sur un an ; ce scénario suppose une régression des recherches. L'intérêt pour le jasmin reculerait en trois mois, marquant une baisse de l'attention. L'intérêt pour la durabilité du jasmin a été mitigé, orientant vers ce scénario. A surveiller en France.",
+   "a_surveiller": "Les recherches pour le jasmin progresseraient en trois mois, avec une direction non tranchée et une confiance incertaine. Le verdict de durabilité du jasmin serait favorable, orientant vers le scénario central. A surveiller en France."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 207.3,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "kimchi",
+  "aroma_name": "Kimchi",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.335265,
+   "central": 0.004751,
+   "bas": -0.181978
+  },
+  "textes": {
+   "haut": "Le kimchi progresserait de +34 % sur un an ; ce scénario suppose une forte reprise des recherches après une période de flottement initial.",
+   "central": "Le kimchi resterait stable sur un an, progressant de +0 % ; ce scénario suppose que l'intérêt restera à un niveau similaire à celui de l'année précédente.",
+   "bas": "Le kimchi reculerait de -18 % sur un an ; ce scénario suppose un intérêt qui retombe après une hausse temporaire.",
+   "a_surveiller": "Les recherches pour le kimchi progresseraient de -6 % dans 3 mois ; ce signal pencherait vers le scénario central. Le verdict de durabilité incertain suggère une vigilance accrue, mais pourrait favoriser le scénario haut si la tendance se confirme."
+  },
+  "signaux": [
+   "verdict incertain"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 83.2,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "kiwi",
+  "aroma_name": "Kiwi",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.193792,
+   "central": 0.012472,
+   "bas": -0.146654
+  },
+  "textes": {
+   "haut": "Le kiwi progresserait de +19 % sur un an ; ce scénario suppose une reprise significative de l'intérêt. L'intérêt progresseraient dans 3 mois, mais la direction reste incertaine.",
+   "central": "Le kiwi progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. L'intérêt reculerait dans 3 mois, reflétant une confiance limitée.",
+   "bas": "Le kiwi reculerait de -15 % sur un an ; ce scénario suppose un intérêt qui retombe. L'intérêt reculerait dans 3 mois, confirmant une tendance baissière.",
+   "a_surveiller": "Les recherches pour le kiwi reculeront dans 3 mois, ce qui pencherait vers le scénario bas. Cependant, il est important de surveiller la direction des recherches à 3 mois pour confirmer cette tendance."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 41.6,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "lavender",
+  "aroma_name": "Lavande",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.232747,
+   "central": 0.050233,
+   "bas": -0.117398
+  },
+  "textes": {
+   "haut": "La lavande progresserait de +23 % sur un an ; ce scénario suppose une reprise des recherches après une baisse initiale.",
+   "central": "La lavande progresserait de +5 % sur un an ; ce scénario suppose une stabilité des recherches après une baisse initiale.",
+   "bas": "La lavande reculerait de -12 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches pour la lavande progresseraient de -3 % dans 3 mois, indiquant une direction non tranchée mais une confiance incertaine. Ce scénario pencherait vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 37.3,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "lemon",
+  "aroma_name": "Citron",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.525137,
+   "central": 0.017636,
+   "bas": -0.350347
+  },
+  "textes": {
+   "haut": "Le citron progresserait de +53 % sur un an ; ce scénario suppose une reprise des recherches après une baisse initiale.",
+   "central": "Le citron progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+   "bas": "Le citron reculerait de -35 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches pour le citron progresseraient dans 3 mois, indiquant une possible reprise. Cela pencherait vers le scénario central. La durabilité incertaine pourrait cependant freiner cette progression."
+  },
+  "signaux": [
+   "verdict incertain"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 37.4,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "lemongrass",
+  "aroma_name": "Citronnelle",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.411291,
+   "central": 0.003067,
+   "bas": -0.335298
+  },
+  "textes": {
+   "haut": "La citronnelle progresserait de +41 % sur un an ; ce scénario suppose une reprise significative des recherches après une période d'incertitude.",
+   "central": "Les recherches sur la citronnelle resteront stables sur un an, progressant de +0 % ; ce scénario suppose une continuité des recherches sans grandes variations.",
+   "bas": "La citronnelle reculerait de -34 % sur un an ; ce scénario suppose un recul des recherches après une période de stabilité.",
+   "a_surveiller": "Les recherches progresseraient dans 3 mois ; ce scénario pencherait vers le scénario haut."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 66.2,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "lime",
+  "aroma_name": "Citron vert",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.190146,
+   "central": 0.019575,
+   "bas": -0.138672
+  },
+  "textes": {
+   "haut": "Le citron vert progresserait de +19 % sur un an ; ce scénario suppose une reprise significative des recherches après une baisse initiale.",
+   "central": "Le citron vert progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+   "bas": "Le citron vert reculerait de -14 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches pour le citron vert progresseraient de -7 % dans 3 mois ; ce signal pencherait vers le scénario central. La confiance incertaine des chercheurs ne permet pas de prédire une direction claire."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 42.2,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "lychee",
+  "aroma_name": "Litchi",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.286785,
+   "central": 0.049805,
+   "bas": -0.150741
+  },
+  "textes": {
+   "haut": "Le litchi progresserait de +29 % sur un an ; ce scénario suppose une reprise significative des recherches après une période d'incertitude.",
+   "central": "Le litchi progresserait de +5 % sur un an ; ce scénario suppose une stabilité des recherches après une baisse temporaire.",
+   "bas": "Le litchi reculerait de -15 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches observée dans les trois premiers mois.",
+   "a_surveiller": "Les recherches pour le litchi progresseraient dans les trois prochains mois, indiquant une possible reprise de l'intérêt. Cela pencherait vers le scénario central. Néanmoins, la confiance non tranchée suggère une incertitude persistante."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 43.7,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "mango",
+  "aroma_name": "Mangue",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.189118,
+   "central": 0.005995,
+   "bas": -0.166496
+  },
+  "textes": {
+   "haut": "Les recherches pour l'arôme de mangue progresseraient de +19 % sur un an ; ce scénario suppose une forte reprise des tendances observées récemment.",
+   "central": "Les recherches pour l'arôme de mangue progresseraient de +1 % sur un an ; ce scénario suppose une tendance stable et constante.",
+   "bas": "Les recherches pour l'arôme de mangue reculerait de -17 % sur un an ; ce scénario suppose un intérêt qui retombe.",
+   "a_surveiller": "Les recherches pour l'arôme de mangue progresseraient de +1 % dans 3 mois, avec une direction non tranchée et une confiance incertaine."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 76.1,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "matcha",
+  "aroma_name": "Matcha",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.495676,
+   "central": 0.032813,
+   "bas": -0.291727
+  },
+  "textes": {
+   "haut": "Le matcha progresserait de +50 % sur un an ; ce scénario suppose une forte reprise des recherches. L'intérêt pour le matcha augmenterait de manière significative, reflétant une croissance rapide des recherches en ligne. L'arôme serait à surveiller de près, car les recherches pourraient décoller rapidement dans les prochains mois.",
+   "central": "Le matcha progresserait de +3 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches en ligne pour l'arôme seraient en hausse, mais à un rythme modéré. L'intérêt pour le matcha continuerait de croître, sans accélération ni décélération marquée.",
+   "bas": "Le matcha reculerait de -29 % sur un an ; ce scénario suppose un intérêt qui retombe. Les recherches en ligne pour l'arôme diminueraient, reflétant une baisse de l'intérêt. L'arôme serait à surveiller de près, car les recherches pourraient continuer à reculer dans les prochains mois.",
+   "a_surveiller": "Les recherches pour le matcha progresseraient de +9 % dans 3 mois ; ce signal pencherait vers un scénario central à long terme. Bien que la direction des recherches ne soit pas tranchée et la confiance incertaine, les recherches pourraient décoller dans un pays avancé, ce qui indiquerait un scénario haut."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 75.7,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "melon",
+  "aroma_name": "Melon",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.830997,
+   "central": 0.061802,
+   "bas": -0.330129
+  },
+  "textes": {
+   "haut": "Le melon progresserait de +83 % sur un an ; ce scénario suppose une forte reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+   "central": "Le melon progresserait de +6 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+   "bas": "Le melon reculerait de -33 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+   "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 72.9,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "miso",
+  "aroma_name": "Miso",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.510105,
+   "central": -0.022766,
+   "bas": -0.415202
+  },
+  "textes": {
+   "haut": "Le miso progresserait de +51 % sur un an ; ce scénario suppose une reprise fulgurante des recherches. L'intérêt pour le miso aurait retrouvé de la vigueur, reflétant une remise en avant de l'arôme dans la cuisine et les médias. Les recherches pourraient progresser davantage dans les mois à venir, penchent vers le scénario central.",
+   "central": "Le miso reculerait de -2 % sur un an ; ce scénario suppose un intérêt qui retombe. Les recherches resteraient stables mais sans véritable dynamisme. La direction des recherches pourrait se raffermir vers le bas ou vers le haut dans les prochains mois.",
+   "bas": "Le miso reculerait de -42 % sur un an ; ce scénario suppose une continuité de la tendance baissière. Les recherches pourraient même se dégrader davantage, reflétant une perte d'intérêt. Les recherches pourraient continuer à reculer, confirmant cette tendance.",
+   "a_surveiller": "Les recherches pour le miso progresseraient de -11 % dans 3 mois ; cette direction non tranchée et confiance incertaine penchent vers le scénario bas."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 128.4,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "mojito",
+  "aroma_name": "Mojito",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.486701,
+   "central": 0.034253,
+   "bas": -0.334519
+  },
+  "textes": {
+   "haut": "Scénario haut : Mojito progresserait de +49 % par rapport aux mêmes mois un an avant, si la dynamique actuelle s'accélère.",
+   "central": "Scénario central : Mojito progresserait de +3 % par rapport aux mêmes mois un an avant, la trajectoire la plus probable selon nos prévisions.",
+   "bas": "Scénario bas : Mojito reculerait de -33 % par rapport aux mêmes mois un an avant, si l'intérêt retombe.",
+   "a_surveiller": "Signal à 3 mois : direction non tranchée."
+  },
+  "signaux": [],
+  "generated_by": "fallback",
+  "model": null,
+  "llm_error": "réponse rejetée : éléments que nos données ne mesurent pas (demande) : remplace par « l'intérêt » ou « les recherches », et parle seulement des recherches et des signaux fournis ; le scénario haut cite le chiffre d'un autre scénario ; le scénario bas cite le chiffre d'un autre scénario",
+  "secondes": 217.4,
+  "cached": false,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "passion_fruit",
+  "aroma_name": "Fruit de la passion",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.568944,
+   "central": -0.007322,
+   "bas": -0.392029
+  },
+  "textes": {
+   "haut": "Le fruit de la passion progresserait de +57 % sur un an ; ce scénario suppose une croissance continue des recherches. L'intérêt pour ce fruit se maintiendrait à un niveau élevé, soutenu par sa durabilité. A surveiller : la direction des recherches dans les prochains mois, qui pourrait confirmer ou remettre en question cette tendance ascendante.",
+   "central": "Le fruit de la passion reculerait de -1 % sur un an ; ce scénario suppose une stabilisation des recherches après une légère progression. L'intérêt pour ce fruit demeurerait stable, sans signes de forte croissance ni de régression notable.",
+   "bas": "Le fruit de la passion reculerait de -39 % sur un an ; ce scénario suppose une régression des recherches. L'intérêt pour ce fruit diminuerait, ce qui pourrait être dû à une perte d'intérêt ou à des facteurs extérieurs non spécifiés.",
+   "a_surveiller": "Dans 3 mois, les recherches pour le fruit de la passion progresseraient, indiquant une direction positive mais incertaine. Ce scénario pencherait vers le scénario central, avec un verdict de durabilité favorable et une croissance en cours depuis février 2026."
+  },
+  "signaux": [
+   "verdict durable"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 58.4,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "peach",
+  "aroma_name": "Pêche",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.517392,
+   "central": -0.016074,
+   "bas": -0.339178
+  },
+  "textes": {
+   "haut": "La pêche progresserait de +52 % sur un an ; ce scénario suppose une reprise des recherches après une baisse temporaire.",
+   "central": "La pêche reculerait de -2 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+   "bas": "La pêche reculerait de -34 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches progresseraient dans 3 mois, indiquant une possible reprise de l'intérêt, mais la confiance reste incertaine. Cette tendance pencherait vers le scénario central."
+  },
+  "signaux": [
+   "verdict incertain"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 33.2,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "peanut_butter",
+  "aroma_name": "Beurre de cacahuète",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.231751,
+   "central": 0.027538,
+   "bas": -0.141781
+  },
+  "textes": {
+   "haut": "Le beurre de cacahuète progresserait de +23 % sur un an ; ce scénario suppose une forte reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+   "central": "Le beurre de cacahuète progresserait de +3 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+   "bas": "Le beurre de cacahuète reculerait de -14 % sur un an ; ce scénario suppose une décroissance des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+   "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois, penchent vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 84.0,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "pickle",
+  "aroma_name": "Cornichon",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.31694,
+   "central": 0.104975,
+   "bas": -0.150836
+  },
+  "textes": {
+   "haut": "Le cornichon progresserait de +32 % sur un an ; ce scénario suppose une reprise des recherches après une période de flottement. Les signaux actuels suggèrent une possible remontée de l'intérêt dans les trois prochains mois.",
+   "central": "Le cornichon progresserait de +10 % sur un an ; ce scénario suppose une stabilité des recherches avec une direction non tranchée à court terme. Les signaux actuels indiquent une direction des recherches incertaine dans les trois prochains mois.",
+   "bas": "Le cornichon reculerait de -15 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. Les signaux actuels suggèrent une tendance baissière persistante dans les trois prochains mois.",
+   "a_surveiller": "Les recherches pour le cornichon devraient progresser, reculer ou rester incertaines, reflétant une direction non tranchée et une confiance incertaine. La direction des recherches devrait progresser dans les trois prochains mois, reflétant une possible remontée de l'intérêt."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 118.9,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "pineapple",
+  "aroma_name": "Ananas",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.16901,
+   "central": 0.006983,
+   "bas": -0.142188
+  },
+  "textes": {
+   "haut": "L'intérêt pour l'ananas progresserait de +17 % sur un an ; ce scénario suppose une reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait dans 3 mois.",
+   "central": "L'intérêt pour l'ananas progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. Les recherches progresseraient mais la confiance resterait incertaine dans 3 mois.",
+   "bas": "L'intérêt pour l'ananas reculerait de -14 % sur un an ; ce scénario suppose un recul des recherches. Les recherches reculeraient et la confiance resterait incertaine dans 3 mois.",
+   "a_surveiller": "Les recherches pour l'ananas progresseraient de -3 % dans 3 mois, direction non tranchée, confiance incertaine."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 87.8,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "pistachio",
+  "aroma_name": "Pistache",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.283525,
+   "central": -0.022986,
+   "bas": -0.479852
+  },
+  "textes": {
+   "haut": "Les recherches pour l'arôme de pistache progresseraient de +28 % sur un an ; ce scénario suppose un regain d'intérêt soudain.",
+   "central": "Les recherches pour l'arôme de pistache reculeraient de -2 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+   "bas": "Les recherches pour l'arôme de pistache reculeraient de -48 % sur un an ; ce scénario suppose un intérêt qui retombe.",
+   "a_surveiller": "Les recherches pour l'arôme de pistache progresseraient de -12 % dans 3 mois ; ce signal pencherait vers le scénario haut. Cependant, la direction non tranchée et la confiance incertaine suggèrent une incertitude persistante."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 45.8,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "praline",
+  "aroma_name": "Praliné",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.598347,
+   "central": 0.050098,
+   "bas": -0.24387
+  },
+  "textes": {
+   "haut": "Le praliné progresserait de +60 % sur un an ; ce scénario suppose une reprise fulgurante des recherches. L'intérêt pour le praliné aurait retrouvé de la vigueur.",
+   "central": "Le praliné progresserait de +5 % sur un an ; ce scénario suppose une stabilisation des recherches. L'intérêt pour le praliné se maintiendrait à un niveau confortable.",
+   "bas": "Le praliné reculerait de -24 % sur un an ; ce scénario suppose un intérêt qui retombe. Les recherches pour le praliné auraient diminué nettement.",
+   "a_surveiller": "Les recherches pour le praliné progresseraient dans 3 mois ; ce signal pencherait vers le scénario central. Néanmoins, la confiance des chercheurs demeure incertaine."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 40.0,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "pumpkin_spice",
+  "aroma_name": "Pumpkin spice",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.912595,
+   "central": 0.233173,
+   "bas": -0.593513
+  },
+  "textes": {
+   "haut": "Le pumpkin spice progresserait de +91 % sur un an ; ce scénario suppose une forte reprise des recherches après une baisse initiale.",
+   "central": "Le pumpkin spice progresserait de +23 % sur un an ; ce scénario suppose une reprise progressive des recherches après une légère baisse initiale.",
+   "bas": "Le pumpkin spice reculerait de -59 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches observée dans les trois premiers mois.",
+   "a_surveiller": "Les recherches pour pumpkin spice progresseraient dans les trois prochains mois, indiquant une possible reprise de l'intérêt. Cela pencherait vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 35.2,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "raspberry",
+  "aroma_name": "Framboise",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.248839,
+   "central": 0.072069,
+   "bas": -0.076202
+  },
+  "textes": {
+   "haut": "La framboise progresserait de +25 % sur un an ; ce scénario suppose une reprise des recherches après une période de faiblesse.",
+   "central": "La framboise progresserait de +7 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse temporaire.",
+   "bas": "La framboise reculerait de -8 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches en ligne pour la framboise progresseraient de -7 % dans 3 mois, indiquant une direction non tranchée mais une confiance incertaine."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 34.7,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "rose",
+  "aroma_name": "Rose",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.350056,
+   "central": 0.062883,
+   "bas": -0.193727
+  },
+  "textes": {
+   "haut": "La rose progresserait de +35 % sur un an ; ce scénario suppose un regain d'intérêt soudain.",
+   "central": "La rose progresserait de +6 % sur un an ; ce scénario suppose une stabilisation des recherches.",
+   "bas": "La rose reculerait de -19 % sur un an ; ce scénario suppose un intérêt qui retombe.",
+   "a_surveiller": "Les recherches pour la rose progresseraient de -16 % dans 3 mois ; ce signal penche vers le scénario bas et suggère une confiance sûre dans une baisse continue."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 29.4,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "rosemary",
+  "aroma_name": "Romarin",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.292923,
+   "central": 0.001248,
+   "bas": -0.213835
+  },
+  "textes": {
+   "haut": "Le romarin progresserait de +29 % sur un an ; ce scénario suppose une reprise des recherches. L'intérêt pour le romarin progresseraient et la confiance dans ces recherches augmenterait. Le verdict de durabilité serait favorable, avec un décollage observé en Italie.",
+   "central": "Le romarin resterait stable sur un an, avec +0 % ; ce scénario suppose une stagnation des recherches. L'intérêt pour le romarin progresseraient, mais la confiance dans ces recherches resterait incertaine. Le verdict de durabilité serait neutre, sans signes d'accélération.",
+   "bas": "Le romarin reculerait de -21 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour le romarin reculerait et la confiance dans ces recherches diminuerait. Le verdict de durabilité serait défavorable, avec une stagnation des recherches en Espagne.",
+   "a_surveiller": "Les signaux actuels penchent vers le scénario central. Les recherches progresseraient et la confiance augmenterait, avec un verdict de durabilité favorable. Cependant, la direction des recherches à 3 mois n'est pas tranchée et la confiance reste incertaine."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 116.2,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "saffron",
+  "aroma_name": "Safran",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.24045,
+   "central": 0.014275,
+   "bas": -0.179238
+  },
+  "textes": {
+   "haut": "Le safran progresserait de +24 % sur un an ; ce scénario suppose une reprise significative de l'intérêt après une période de flottement.",
+   "central": "Le safran progresserait de +1 % sur un an ; ce scénario suppose une stabilisation progressive des recherches.",
+   "bas": "Le safran reculerait de -18 % sur un an ; ce scénario suppose un intérêt qui retombe.",
+   "a_surveiller": "Les recherches progresseraient de +8 % dans 3 mois ; ce signal pencherait vers un scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 71.3,
+  "cached": false,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "shiso",
+  "aroma_name": "Shiso",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.335168,
+   "central": 0.055684,
+   "bas": -0.203337
+  },
+  "textes": {
+   "haut": "Le shiso progresserait de +34 % sur un an ; ce scénario suppose une forte reprise des recherches après une période de flottement initial.",
+   "central": "Le shiso progresserait de +6 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+   "bas": "Le shiso reculerait de -20 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches pour le shiso progresseraient dans 3 mois, indiquant une possible reprise positive. Cela pencherait vers le scénario central. Toutefois, la confiance incertaine suggère une vigilance accrue."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 34.3,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "speculoos",
+  "aroma_name": "Spéculoos",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.280419,
+   "central": 0.017452,
+   "bas": -0.156997
+  },
+  "textes": {
+   "haut": "Le spéculoos progresserait de +28 % sur un an ; ce scénario suppose une reprise fulgurante des recherches. Les signaux actuels indiquent une forte croissance et une confiance renforcée dans les trois mois à venir.",
+   "central": "Le spéculoos progresserait de +2 % sur un an ; ce scénario suppose une stabilité des recherches. Les signaux actuels indiquent une légère augmentation et une confiance incertaine dans les trois mois à venir.",
+   "bas": "Le spéculoos reculerait de -16 % sur un an ; ce scénario suppose une décroissance des recherches. Les signaux actuels indiquent une stagnation et une confiance incertaine dans les trois mois à venir.",
+   "a_surveiller": "Dans trois mois, les recherches progresseraient et la confiance s'améliorerait, penchent vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 94.6,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "sriracha",
+  "aroma_name": "Sriracha",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.371058,
+   "central": 0.044535,
+   "bas": -0.192023
+  },
+  "textes": {
+   "haut": "Le sriracha progresserait de +37 % sur un an ; ce scénario suppose une croissance continue des recherches. L'intérêt pour le sriracha progresserait en trois mois, avec une direction non tranchée mais une confiance accrue.",
+   "central": "Le sriracha progresserait de +4 % sur un an ; ce scénario suppose une stabilisation des recherches. L'intérêt pour le sriracha progresserait en trois mois, avec une direction non tranchée et une confiance incertaine.",
+   "bas": "Le sriracha reculerait de -19 % sur un an ; ce scénario suppose une baisse des recherches. L'intérêt pour le sriracha reculerait en trois mois, avec une direction non tranchée et une confiance incertaine.",
+   "a_surveiller": "Les recherches pour le sriracha progresseraient de +3 % en trois mois, avec une direction non tranchée et une confiance incertaine. Le verdict de durabilité actuel est 'buzz', avec une probabilité durable de 29 %."
+  },
+  "signaux": [
+   "verdict buzz"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 175.4,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "sumac",
+  "aroma_name": "Sumac",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.188611,
+   "central": 0.007522,
+   "bas": -0.14713
+  },
+  "textes": {
+   "haut": "Le sumac progresserait de +19 % sur un an ; ce scénario suppose une forte remontée des recherches après une baisse initiale.",
+   "central": "Le sumac progresserait de +1 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse temporaire.",
+   "bas": "Le sumac reculerait de -15 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+   "a_surveiller": "Les recherches pour le sumac progresseraient dans 3 mois, suggérant une remontée possible après une baisse initiale. Cela pencherait vers le scénario [haut]. Toutefois, la direction non tranchée et la confiance incertaine suggèrent une prudence dans les prévisions."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 37.1,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "tiramisu",
+  "aroma_name": "Tiramisu",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.191633,
+   "central": 0.022495,
+   "bas": -0.07432
+  },
+  "textes": {
+   "haut": "Le tiramisu progresserait de +19 % sur un an ; ce scénario suppose une reprise significative de l'intérêt. L'intérêt progresseraient dans 3 mois, mais la confiance reste incertaine.",
+   "central": "Le tiramisu progresserait de +2 % sur un an ; ce scénario suppose une stabilité des recherches. L'intérêt reculerait dans 3 mois, reflétant une direction non tranchée.",
+   "bas": "Le tiramisu reculerait de -7 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt reculerait dans 3 mois, marquant une direction non tranchée.",
+   "a_surveiller": "Les recherches pour le tiramisu progresseraient dans 3 mois, mais la confiance reste incertaine, penchent vers le scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 42.6,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "truffle",
+  "aroma_name": "Truffe",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.180233,
+   "central": 0.021935,
+   "bas": -0.061621
+  },
+  "textes": {
+   "haut": "La truffe progresserait de +18 % sur un an ; ce scénario suppose une reprise fulgurante des recherches après une période de flottement.",
+   "central": "La truffe progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches après une progression à court terme.",
+   "bas": "La truffe reculerait de -6 % sur un an ; ce scénario suppose un intérêt qui retombe après une hausse temporaire.",
+   "a_surveiller": "Les recherches pour la truffe progresseraient de 18 % dans 3 mois ; cette direction non tranchée et confiance incertaine suggèrent un scénario central."
+  },
+  "signaux": [],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 82.7,
+  "cached": false,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "vanilla",
+  "aroma_name": "Vanille",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.160662,
+   "central": 0.026533,
+   "bas": -0.063493
+  },
+  "textes": {
+   "haut": "Scénario haut : Vanille progresserait de +16 % par rapport aux mêmes mois un an avant, si la dynamique actuelle s'accélère.",
+   "central": "Scénario central : Vanille progresserait de +3 % par rapport aux mêmes mois un an avant, la trajectoire la plus probable selon nos prévisions.",
+   "bas": "Scénario bas : Vanille reculerait de -6 % par rapport aux mêmes mois un an avant, si l'intérêt retombe.",
+   "a_surveiller": "Signal à 3 mois : direction non tranchée."
+  },
+  "signaux": [],
+  "generated_by": "fallback",
+  "model": null,
+  "llm_error": "réponse rejetée : le scénario haut cite le chiffre d'un autre scénario ; le scénario bas cite le chiffre d'un autre scénario",
+  "secondes": 216.1,
+  "cached": false,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ },
+ {
+  "geo": "FR",
+  "flavor_id": "zaatar",
+  "aroma_name": "Zaatar",
+  "horizon": "12 mois",
+  "reference": "mêmes mois un an avant",
+  "chiffres": {
+   "haut": 0.525119,
+   "central": 0.023382,
+   "bas": -0.266943
+  },
+  "textes": {
+   "haut": "Le zaatar progresserait de +53 % sur un an ; ce scénario suppose une forte reprise des recherches après une baisse initiale.",
+   "central": "Le zaatar progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse temporaire.",
+   "bas": "Le zaatar reculerait de -27 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches observée dans les trois premiers mois.",
+   "a_surveiller": "Les recherches pour le zaatar progresseraient dans les trois prochains mois, indiquant une possible reprise après une baisse initiale. Cette tendance pencherait vers le scénario central."
+  },
+  "signaux": [
+   "verdict durable"
+  ],
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "secondes": 34.5,
+  "cached": true,
+  "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+ }
+]

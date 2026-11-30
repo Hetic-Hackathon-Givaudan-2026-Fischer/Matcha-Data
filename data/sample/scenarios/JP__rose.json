@@ -1,0 +1,26 @@
+{
+ "geo": "JP",
+ "flavor_id": "rose",
+ "aroma_name": "Rose",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.511,
+  "central": 0.098,
+  "bas": -0.305
+ },
+ "textes": {
+  "haut": "La rose (Japon) progresserait de +51 % sur un an ; ce scénario suppose une reprise significative des recherches.",
+  "central": "La rose (Japon) progresserait de +10 % sur un an ; ce scénario suppose une stabilisation des recherches.",
+  "bas": "La rose (Japon) reculerait de -30 % sur un an ; ce scénario suppose une continuité de la baisse observée.",
+  "a_surveiller": "Les recherches en ligne pour la rose (Japon) ont baissé de 19 % dans les trois prochains mois, avec une direction clairement baissière et une confiance élevée. Ce scénario pencherait vers le bas."
+ },
+ "signaux": [],
+ "facts": "Arôme : Rose (Japon).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +10 %, scénario haut +51 %, scénario bas -30 % (fourchette à 80 %).\nDans 3 mois : -19 % ; direction baisse, confiance sûre.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 36.8,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

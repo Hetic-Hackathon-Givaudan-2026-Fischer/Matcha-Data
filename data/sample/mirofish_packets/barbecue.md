@@ -2,8 +2,8 @@
 
 - **Identifiant** : `barbecue`
 - **Famille aromatique** : fume
-- **Types de produits** : Sauces et condiments (35 %), Snacks et produits apéritifs (31 %), Plats préparés et produits traiteur (20 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Sauces et condiments (36 %), Snacks et produits apéritifs (29 %), Plats préparés et produits traiteur (22 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -11,24 +11,24 @@
 - Recherches Google (13 dernières semaines vs les 13 précédentes) : -31 %
 - Recherches Google vs la même période l'an dernier : +10 %
 - Irrégularité de la courbe (volatilité sur 26 semaines) : 0.25 (0 = régulière)
-- Wikipédia, croissance sur 12 mois relative aux autres arômes : -9 points
-- Produits Open Food Facts citant l'arôme : 333 produits, 249 marques, 56 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 22 dans la presse, 138 sur les réseaux (YouTube, Bluesky) ; 1 530 vues YouTube
+- Wikipédia, croissance sur 12 mois relative aux autres arômes : -10 points
+- Produits Open Food Facts citant l'arôme : 573 produits, 400 marques, 66 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 87 dans la presse, 1028 sur les réseaux (YouTube, Bluesky) ; 3 903 370 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : En baisse
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-11 : « Three Food Festivals Bring Barbecue, Plant-Based Dining and Wine Tastings to the Coachella Valley This Weekend »
-- [google_news] 2026-11-11 : « SAW’s BBQ brings award-winning flavor to Chelsea’s Valley Post »
-- [google_news] 2026-11-11 : « Barbecue Your Thanksgiving »
-- [google_news] 2026-11-11 : « Forget Fancy Barbecue Equipment — These Chefs Swear by 3 Surprisingly Simple Tools »
-- [google_news] 2026-11-11 : « The Cat Empire is bringing Big Brass Barbecue back to HOTA this summer »
-- [google_news] 2026-11-10 : « Show Up After Lunch At These 7 Ohio Barbecue Joints And The Pulled Pork Is Already Gone »
+- [youtube] 2026-11-23 : « BBQ mutton boti #shorts#trends#food##cooking#everyone »
+- [youtube] 2026-11-23 : « SEO TitleAmerican Wagyu Beef Brisket 🥩 | The Ultimate Luxury BBQ Experience! »
+- [youtube] 2026-11-23 : « Tiny BBQ Steak, Maximum Flavor! #Shorts »
+- [youtube] 2026-11-23 : « This Steak Is Loaded With Flavor! 🤯🥩🔥 »
+- [youtube] 2026-11-23 : « Filipino Barbecue Made Easy. #fypシ #recipe #youtubeshorts »
+- [google_news] 2026-11-23 : « Yunnan-Guizhou Barbecue Boom Surges: High-Stakes Franchise Gamble Heats Up »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

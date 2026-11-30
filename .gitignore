@@ -13,3 +13,51 @@ data/exports/
 data/sample/orange/
 .vscode/
 .ruff_cache/
+# Google Trends : valeurs brutes non redistribuables (on publie seulement nos indicateurs calculés)
+data/history/trends_raw*/
+data/history/trends_*.parquet
+# UN Comtrade : redistribution brute non autorisée
+data/history/comtrade*
+data/history/raw/
+# Découverte : requêtes Google Trends associées (données Google, non redistribuées)
+data/history/discovery.json
+# Table unique : contient Google Trends et Comtrade
+data/history/panel_monthly.parquet
+# Captures originales (contiennent des données personnelles Discord) : jamais publiées
+capturee/
+# Backtest détaillé sur Google Trends : contient des niveaux Google (les résumés *.json restent publiables)
+data/sample/backtest/backtest_episodes_db.csv
+data/sample/backtest/backtest_peaks_db.csv
+data/sample/backtest/backtest_episodes_history.csv
+data/sample/backtest/backtest_peaks_history.csv
+# Cas V3 : contiennent des niveaux Google Trends (les métriques data/sample/v3/*.json restent publiables)
+# (data/sample/v4/v4_hausses_en_cours.csv est publiable : verdicts et probabilités seulement)
+data/history/v3_cases*.parquet
+data/sample/v3/v3_hausses_en_cours.csv
+
+# Application Devvit : dépendances et builds
+reddit_devvit/**/node_modules/
+reddit_devvit/**/dist/
+reddit_devvit/**/.env
+# Jour 3 : rejeu du passé (contient des valeurs Google Trends) ; previsions.json (évolutions en %) reste publiable
+data/history/forecast_backtest_*.parquet
+data/history/diffusion_*
+
+# Fichiers temporaires d entraînement CatBoost
+catboost_info/
+
+# Matières premières de la phase 2 (régénérables avec « flavortrends history … ») : jamais publiées.
+# On publie seulement les résultats (data/sample/) et la fiche qualité.
+data/history/*
+!data/history/FICHE_QUALITE.md
+
+# Collecte dans le cloud GitHub Actions : à publier seulement APRÈS avoir créé les secrets du dépôt
+# (sinon échec chaque nuit). Pour l'activer : retirer cette ligne, puis git add .github/workflows/collecte.yml
+.github/workflows/collecte.yml
+# Publication du site sur GitHub Pages : facultative, décidée par le propriétaire du dépôt.
+# Pour l'activer : retirer cette ligne, puis git add .github/workflows/observatoire.yml
+.github/workflows/observatoire.yml
+
+# Fichiers du modèle d'application Reddit inutiles au projet
+reddit_devvit/flavortrends-rd/AGENTS.md
+reddit_devvit/flavortrends-rd/.github/

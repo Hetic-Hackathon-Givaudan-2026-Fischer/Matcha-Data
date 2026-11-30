@@ -2,8 +2,8 @@
 
 - **Identifiant** : `jalapeno`
 - **Famille aromatique** : epice
-- **Types de produits** : Sauces et condiments (30 %), Plats préparés et produits traiteur (21 %), Produits laitiers (19 %), Snacks et produits apéritifs (16 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Sauces et condiments (33 %), Snacks et produits apéritifs (21 %), Produits laitiers (18 %), Plats préparés et produits traiteur (16 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -12,23 +12,23 @@
 - Recherches Google vs la même période l'an dernier : n.d.
 - Irrégularité de la courbe (volatilité sur 26 semaines) : n.d. (0 = régulière)
 - Wikipédia, croissance sur 12 mois relative aux autres arômes : +2 points
-- Produits Open Food Facts citant l'arôme : 225 produits, 175 marques, 29 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 3 dans la presse, 136 sur les réseaux (YouTube, Bluesky) ; 10 453 vues YouTube
+- Produits Open Food Facts citant l'arôme : 427 produits, 306 marques, 46 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 10 dans la presse, 683 sur les réseaux (YouTube, Bluesky) ; 455 076 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Volume de recherche trop faible pour conclure
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-11 : « Sweet and Spicy Jalapeño Cornbread Cookies »
-- [youtube] 2026-11-09 : « How to Make Extra Spicy Buffalo Wings With Jalapeño Cheese | Virgin Voyages »
-- [youtube] 2026-11-09 : « Cranberry Jalapeño Redbull, the hottest flavor of the season 🤣 »
-- [youtube] 2026-11-08 : « Smoked Jalapeño Sausage Stuffing | The PERFECT Thanksgiving Side Dish! »
-- [google_news] 2026-11-07 : « Shoppers Say Costco’s $9 Cranberry Jalapeño Dip Is the Perfect Combo of Smooth, Sweet and Spicy »
-- [youtube] 2026-11-07 : « French Cancan Popcorn Sweet N Heat at Costco Canada »
+- [youtube] 2026-11-22 : « Thanksgiving Cranberry Sauce Just Got WICKED! 🌶️🦃#shorts #thanksgivingrecipes #cranberrysauce »
+- [youtube] 2026-11-22 : « This is winter Chili I make every week! Recipe Chili in 30 minutes! »
+- [youtube] 2026-11-22 : « Franks Rainy Day Chili Video »
+- [youtube] 2026-11-22 : « This Chili Wins First Place Every Time! Unlocking a delicious recipe: just like in a restaurant! »
+- [youtube] 2026-11-22 : « RED JALAPENO Hot Sauce at HOTHOUSE PEPPERS on Facebook! »
+- [google_news] 2026-11-22 : « Pizza, truffle mac and cheese and jalapeño cheese – the savory oliebol is on the rise: ‘Perfect if you’re hungover on New Year’s Day’ »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

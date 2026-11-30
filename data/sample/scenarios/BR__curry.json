@@ -1,0 +1,29 @@
+{
+ "geo": "BR",
+ "flavor_id": "curry",
+ "aroma_name": "Curry",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.086,
+  "central": -0.349,
+  "bas": -0.453
+ },
+ "textes": {
+  "haut": "Le curry du Brésil progresserait de +9 % sur un an ; ce scénario suppose une reprise des recherches après une baisse préalable.",
+  "central": "Le curry du Brésil reculerait de -35 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse importante.",
+  "bas": "Le curry du Brésil reculerait de -45 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+  "a_surveiller": "Les recherches pour le curry du Brésil ont progressé de +29 % dans les trois prochains mois, mais la direction n'est pas tranchée et la confiance est incertaine. La diffusion de l'arôme a décollé en TH, un pays qui précède souvent ce marché, et le verdict de durabilité est favorable avec une probabilité durable de 73 %."
+ },
+ "signaux": [
+  "verdict durable",
+  "décollé en TH"
+ ],
+ "facts": "Arôme : Curry (Brésil).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -35 %, scénario haut +9 %, scénario bas -45 % (fourchette à 80 %).\nDans 3 mois : +29 % ; direction non tranchée, confiance incertaine.\nHausse en cours depuis 2025-12 : verdict de durabilité « durable » (probabilité durable 73 %).\nDiffusion : l'arôme a décollé en TH (2026-08), un pays qui précède souvent ce marché.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 50.3,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

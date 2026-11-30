@@ -1,0 +1,28 @@
+{
+ "geo": "FR",
+ "flavor_id": "jalapeno",
+ "aroma_name": "Jalapeño",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.285534,
+  "central": 0.060445,
+  "bas": -0.062575
+ },
+ "textes": {
+  "haut": "Le jalapeño progresserait de +29 % sur un an ; ce scénario suppose une reprise des recherches après une baisse marquée. L'intérêt pour l'arôme aurait repris de la vigueur, reflétant une confiance très sûre dans une remontée des recherches. La durabilité de l'arôme serait perçue de manière positive, favorisant une augmentation des recherches.",
+  "central": "Le jalapeño progresserait de +6 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse importante. L'intérêt pour l'arôme aurait maintenu un niveau stable, sans signe de reprise ni de baisse persistante. La durabilité de l'arôme serait perçue de manière neutre, sans signe d'optimisme ni de pessimisme.",
+  "bas": "Le jalapeño reculerait de -6 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour l'arôme aurait continué à diminuer, reflétant une confiance très sûre dans une tendance baissière persistante. La durabilité de l'arôme serait perçue de manière négative, favorisant une diminution des recherches.",
+  "a_surveiller": "Les recherches pour le jalapeño progresseraient de -28 % dans 3 mois ; cette baisse marquée indique une direction clairement baissière. La confiance très sûre dans cette direction pencherait vers le scénario bas. La durabilité de l'arôme serait perçue de manière positive, favorisant une remontée des recherches dans un scénario plus optimiste."
+ },
+ "signaux": [
+  "verdict buzz"
+ ],
+ "facts": "Arôme : Jalapeño (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +6 %, scénario haut +29 %, scénario bas -6 % (fourchette à 80 %).\nDans 3 mois : -28 % ; direction baisse, confiance très sûre.\nHausse en cours depuis 2025-12 : verdict de durabilité « buzz » (probabilité durable 15 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 89.8,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

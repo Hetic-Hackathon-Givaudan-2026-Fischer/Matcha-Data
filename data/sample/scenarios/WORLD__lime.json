@@ -1,0 +1,28 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "lime",
+ "aroma_name": "Citron vert",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.234617,
+  "central": 0.012929,
+  "bas": -0.192966
+ },
+ "textes": {
+  "haut": "Le citron vert progresserait de +23 % sur un an ; ce scénario suppose une augmentation continue des recherches. L'intérêt pour le citron vert progresserait en trois mois, avec une direction non tranchée mais une confiance en hausse.",
+  "central": "Le citron vert progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. L'intérêt pour le citron vert progresserait en trois mois, avec une direction non tranchée et une confiance incertaine.",
+  "bas": "Le citron vert reculerait de -19 % sur un an ; ce scénario suppose une diminution des recherches. L'intérêt pour le citron vert reculerait en trois mois, avec une direction non tranchée et une confiance incertaine.",
+  "a_surveiller": "Les recherches pour le citron vert progresseraient en trois mois, ce qui pencherait vers le scénario central. Le verdict de durabilité incertain suggère une vigilance accrue, mais penche vers une stabilité des recherches."
+ },
+ "signaux": [
+  "verdict incertain"
+ ],
+ "facts": "Arôme : Citron vert (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +23 %, scénario bas -19 % (fourchette à 80 %).\nDans 3 mois : +2 % ; direction non tranchée, confiance incertaine.\nHausse en cours depuis 2026-05 : verdict de durabilité « incertain » (probabilité durable 46 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 169.2,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

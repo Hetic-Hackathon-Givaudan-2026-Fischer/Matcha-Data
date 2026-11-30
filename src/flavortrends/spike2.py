@@ -27,6 +27,7 @@ import csv
 import json
 import logging
 import math
+import re
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -85,7 +86,7 @@ def load_trends(conn: psycopg.Connection) -> tuple[dict, dict]:
         fid = sub["flavor_id"].dropna().iloc[0] if sub["flavor_id"].notna().any() else None
         if fid:
             series[(r.geo, fid)] = (s, r.batch_id)
-    for (geo, term, batch), sub in df.groupby(["geo", "term", "batch_id"]):
+    for (_geo, term, batch), sub in df.groupby(["geo", "term", "batch_id"]):
         if term in ("vanilla", "vanille"):
             anchors[batch] = sub.set_index("day")["value"].sort_index()
     return series, anchors
@@ -288,7 +289,7 @@ def build_packet(f, cur, prob, status, ind, evidence, model_info) -> str:
         "",
         f"- **Identifiant** : `{f.flavor_id}`",
         f"- **Famille aromatique** : {f.family}",
-        f"- **Types de produits** : " + ", ".join(
+        "- **Types de produits** : " + ", ".join(
             t["label"] + (f" ({round(t['share'] * 100)} %)" if t["share"] is not None else " (d'après la famille)")
             for t in ind["types"]),
         f"- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; "
@@ -334,6 +335,16 @@ def build_packet(f, cur, prob, status, ind, evidence, model_info) -> str:
     return "\n".join(lines)
 
 
+_HANDLE_RE = re.compile(r"(?<![\w.])@[\w.]{2,}")
+_EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+
+
+def mask_handles(title: str) -> str:
+    """Masque les pseudos (« @GregLaVecchia ») et e-mails des titres cités en preuve : ces titres sont publiés
+    (dépôt public, API) et ne doivent pas exposer de comptes personnels."""
+    return _HANDLE_RE.sub("@…", _EMAIL_RE.sub("[e-mail]", title or ""))
+
+
 def check_packet(text: str) -> list[str]:
     """Contrôles qualité avant injection dans MiroFish. Liste vide = fiche valide."""
     issues = []
@@ -342,8 +353,8 @@ def check_packet(text: str) -> list[str]:
     for s in ("## 1.", "## 2.", "## 3.", "## 4.", "## 5."):
         if s not in text:
             issues.append(f"section manquante : {s}")
-    if "@" in text:
-        issues.append("présence d'un « @ » (pseudo ou e-mail possible)")
+    if _HANDLE_RE.search(text) or _EMAIL_RE.search(text):
+        issues.append("présence d'un pseudo « @… » ou d'un e-mail")
     if "bsky.app/profile" in text:
         issues.append("lien vers un compte personnel")
     if "Points de vigilance" not in text or text.count("\n- ", text.find("## 4.")) < 1:
@@ -396,8 +407,8 @@ def build(conn: psycopg.Connection, out_dir: Path = OUT_DIR) -> dict:
             continue   # pas de posts de particuliers dans les fiches (RGPD)
         for fid in filter(None, d["mS#aromes_detectes"].split(",")):
             if len(evidence[fid]) < 8 and d["S#titre"]:
-                evidence[fid].append({"source": d["D#source"], "date": d["mS#date"], "title": d["S#titre"][:200],
-                                      "url": d["mS#url"] or None})
+                evidence[fid].append({"source": d["D#source"], "date": d["mS#date"],
+                                      "title": mask_handles(d["S#titre"])[:200], "url": d["mS#url"] or None})
 
     def num(r, k):
         v = r.get(k, "")

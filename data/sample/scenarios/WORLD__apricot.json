@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "apricot",
+ "aroma_name": "Abricot",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.139177,
+  "central": 0.008739,
+  "bas": -0.108885
+ },
+ "textes": {
+  "haut": "L'intérêt pour l'abricot progresserait de +14 % sur un an ; ce scénario suppose une reprise significative des recherches après une période initiale de recul.",
+  "central": "L'intérêt pour l'abricot progresserait de +1 % sur un an ; ce scénario suppose une stabilisation des recherches après un recul initial.",
+  "bas": "L'intérêt pour l'abricot reculerait de -11 % sur un an ; ce scénario suppose une poursuite du recul des recherches après une baisse initiale.",
+  "a_surveiller": "Les recherches pour l'abricot progresseraient dans les trois mois à venir, mais la direction n'est pas tranchée et la confiance est incertaine. Cela pencherait vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Abricot (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +14 %, scénario bas -11 % (fourchette à 80 %).\nDans 3 mois : -4 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 63.6,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

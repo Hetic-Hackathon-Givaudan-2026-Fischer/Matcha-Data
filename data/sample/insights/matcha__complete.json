@@ -4,17 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -11.0,
-  "buzz_score": 82,
-  "trend_score": 48,
+  "buzz_score": 86,
+  "trend_score": 47,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Matcha est stable, installé dans le portefeuille.",
-  "evolution_explanation": "Matcha a une tendance faible de -11% sur les 3 derniers mois, indiquant une stabilité continue.",
-  "business_opportunity": "Hypothèse : Matcha pourrait potentiellement être une tendance future si sa popularité continue à augmenter.",
-  "recommendation": "Maintenir Matcha dans le portefeuille, en continuant de l'installer dans les produits de boissons.",
+  "trend_summary": "Matcha est stable, avec des recherches stables sur les 3 derniers mois.",
+  "evolution_explanation": "La dynamique des recherches est faible, avec une baisse de -11 % sur 3 mois, mais reste plus dynamique que 47 % des arômes. Les médias et les réseaux sociaux montrent une attention modérée, avec 78 articles de presse et 737 posts sur les réseaux, ce qui justifie son maintien dans le portefeuille.",
+  "business_opportunity": "Hypothèse : Matcha pourrait bénéficier d'une stratégie de communication accrue dans les pays où il est moins présent, comme dans 57 % des produits qui sont des boissons.",
+  "recommendation": "Maintenir Matcha dans le portefeuille et surveiller attentivement les tendances de recherche et les médias pour ajuster la stratégie si nécessaire.",
   "key_drivers": [
-    "Matcha est présent dans 60% des produits de boissons.",
-    "Matcha a une courbe de recherche plus dynamique que 48% des arômes."
+    "Les recherches Google montrant une baisse de -11 % sur 3 mois, mais une augmentation de +1 % par rapport à l'an dernier.",
+    "Le marché de l'arôme Matcha compte 219 produits en rayon, 139 marques et est présent dans 43 pays.",
+    "Le buzz score de 86/100 montre que Matcha est plus visible que 86 % des arômes.",
+    "Le trend score de 47/100 indique que les recherches sont plus dynamiques que 47 % des arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -48,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 11.2,
+  "llm_seconds": 84.4,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

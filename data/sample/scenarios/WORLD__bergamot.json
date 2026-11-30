@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "bergamot",
+ "aroma_name": "Bergamote",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.213894,
+  "central": 0.006879,
+  "bas": -0.184347
+ },
+ "textes": {
+  "haut": "Les recherches sur l'arôme de bergamote progresseraient de +21 % sur un an ; ce scénario suppose une forte croissance continue.",
+  "central": "Les recherches sur l'arôme de bergamote progresseraient de +1 % sur un an ; ce scénario suppose une stabilisation des recherches.",
+  "bas": "Les recherches sur l'arôme de bergamote reculerait de -18 % sur un an ; ce scénario suppose une baisse des intérêts.",
+  "a_surveiller": "Les recherches sur l'arôme de bergamote progresseraient de +3 % dans 3 mois, avec une direction non tranchée et une confiance incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Bergamote (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +21 %, scénario bas -18 % (fourchette à 80 %).\nDans 3 mois : +3 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 34.8,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "speculoos",
+ "aroma_name": "Spéculoos",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.280419,
+  "central": 0.017452,
+  "bas": -0.156997
+ },
+ "textes": {
+  "haut": "Le spéculoos progresserait de +28 % sur un an ; ce scénario suppose une reprise fulgurante des recherches. Les signaux actuels indiquent une forte croissance et une confiance renforcée dans les trois mois à venir.",
+  "central": "Le spéculoos progresserait de +2 % sur un an ; ce scénario suppose une stabilité des recherches. Les signaux actuels indiquent une légère augmentation et une confiance incertaine dans les trois mois à venir.",
+  "bas": "Le spéculoos reculerait de -16 % sur un an ; ce scénario suppose une décroissance des recherches. Les signaux actuels indiquent une stagnation et une confiance incertaine dans les trois mois à venir.",
+  "a_surveiller": "Dans trois mois, les recherches progresseraient et la confiance s'améliorerait, penchent vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Spéculoos (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +28 %, scénario bas -16 % (fourchette à 80 %).\nDans 3 mois : +1 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 94.6,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

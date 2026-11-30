@@ -1,0 +1,510 @@
+{
+ "genere_le": "2026-11-30",
+ "donnees_jusqu_a": "2026-10",
+ "pays": [
+  {
+   "code": "WORLD",
+   "label": "monde",
+   "aromes": 85,
+   "textes_ia": 83
+  },
+  {
+   "code": "FR",
+   "label": "France",
+   "aromes": 64,
+   "textes_ia": 62
+  },
+  {
+   "code": "GB",
+   "label": "Royaume-Uni",
+   "aromes": 74,
+   "textes_ia": 0
+  },
+  {
+   "code": "DE",
+   "label": "Allemagne",
+   "aromes": 79,
+   "textes_ia": 0
+  },
+  {
+   "code": "ES",
+   "label": "Espagne",
+   "aromes": 71,
+   "textes_ia": 0
+  },
+  {
+   "code": "IT",
+   "label": "Italie",
+   "aromes": 62,
+   "textes_ia": 0
+  },
+  {
+   "code": "CH",
+   "label": "Suisse",
+   "aromes": 80,
+   "textes_ia": 0
+  },
+  {
+   "code": "US",
+   "label": "États-Unis",
+   "aromes": 74,
+   "textes_ia": 0
+  },
+  {
+   "code": "CA",
+   "label": "Canada",
+   "aromes": 80,
+   "textes_ia": 0
+  },
+  {
+   "code": "BR",
+   "label": "Brésil",
+   "aromes": 59,
+   "textes_ia": 0
+  },
+  {
+   "code": "MX",
+   "label": "Mexique",
+   "aromes": 71,
+   "textes_ia": 0
+  },
+  {
+   "code": "JP",
+   "label": "Japon",
+   "aromes": 65,
+   "textes_ia": 0
+  },
+  {
+   "code": "KR",
+   "label": "Corée du Sud",
+   "aromes": 53,
+   "textes_ia": 0
+  },
+  {
+   "code": "IN",
+   "label": "Inde",
+   "aromes": 56,
+   "textes_ia": 0
+  },
+  {
+   "code": "TH",
+   "label": "Thaïlande",
+   "aromes": 53,
+   "textes_ia": 0
+  },
+  {
+   "code": "AU",
+   "label": "Australie",
+   "aromes": 80,
+   "textes_ia": 0
+  }
+ ],
+ "etudes": [
+  "matcha"
+ ],
+ "machine": true,
+ "cycle": true,
+ "calendrier": true,
+ "assistant_exemples": true,
+ "segments": {
+  "boissons": "Boissons",
+  "laitier": "Produits laitiers et glaces",
+  "sucre": "Sucré : confiserie, chocolat, biscuits, petit-déjeuner",
+  "sale": "Salé : snacks, sauces, plats",
+  "nutrition": "Nutrition et santé"
+ },
+ "regions": {
+  "europe": {
+   "libelle": "Europe",
+   "pays": [
+    "FR",
+    "GB",
+    "DE",
+    "ES",
+    "IT",
+    "CH"
+   ]
+  },
+  "ameriques": {
+   "libelle": "Amériques",
+   "pays": [
+    "US",
+    "CA",
+    "BR",
+    "MX"
+   ]
+  },
+  "asie_pacifique": {
+   "libelle": "Asie-Pacifique",
+   "pays": [
+    "JP",
+    "KR",
+    "IN",
+    "TH",
+    "AU"
+   ]
+  }
+ },
+ "fiabilite": {
+  "regle": "choix des méthodes et des seuils sur 2012-2018, test unique sur 2019-2025 (jamais vu avant)",
+  "prevision": {
+   "methode": "combinaison pondérée",
+   "gain_vs_comme_l_an_dernier": {
+    "3 mois": 0.384,
+    "6 mois": 0.183,
+    "12 mois": 0.047
+   },
+   "sens_juste_tous_cas": {
+    "3 mois": 0.893,
+    "6 mois": 0.789,
+    "12 mois": 0.677
+   },
+   "couverture_fourchette_80": {
+    "3 mois": 0.822,
+    "6 mois": 0.817,
+    "12 mois": 0.817
+   },
+   "confiance_direction": {
+    "3 mois": [
+     {
+      "niveau": "très sûre",
+      "marge": 0.15,
+      "justesse_test_2019_2025": 0.983
+     },
+     {
+      "niveau": "sûre",
+      "marge": 0.0,
+      "justesse_test_2019_2025": 0.948
+     }
+    ],
+    "6 mois": [
+     {
+      "niveau": "sûre",
+      "marge": 0.0,
+      "justesse_test_2019_2025": 0.866
+     }
+    ]
+   }
+  },
+  "durabilite_v4": {
+   "0": {
+    "auc": 0.645,
+    "durable": {
+     "couverture": 0.334,
+     "cas": 976,
+     "justes": 0.869,
+     "justes_ic95": [
+      0.842,
+      0.895
+     ]
+    },
+    "buzz": {
+     "couverture": 0.0,
+     "cas": 0,
+     "justes": null
+    },
+    "taux_durables_reference": 0.755
+   },
+   "3": {
+    "auc": 0.737,
+    "durable": {
+     "couverture": 0.404,
+     "cas": 1204,
+     "justes": 0.895,
+     "justes_ic95": [
+      0.873,
+      0.916
+     ]
+    },
+    "buzz": {
+     "couverture": 0.082,
+     "cas": 243,
+     "justes": 0.663,
+     "justes_ic95": [
+      0.59,
+      0.727
+     ]
+    },
+    "taux_durables_reference": 0.753
+   },
+   "6": {
+    "auc": 0.801,
+    "durable": {
+     "couverture": 0.584,
+     "cas": 1777,
+     "justes": 0.901,
+     "justes_ic95": [
+      0.885,
+      0.918
+     ]
+    },
+    "buzz": {
+     "couverture": 0.138,
+     "cas": 420,
+     "justes": 0.629,
+     "justes_ic95": [
+      0.58,
+      0.673
+     ]
+    },
+    "taux_durables_reference": 0.756
+   }
+  },
+  "diffusion": {
+   "pays_en_avance_mois": {
+    "JP": 9,
+    "KR": 7,
+    "CA": 4,
+    "US": 4,
+    "GB": 1,
+    "TH": 0,
+    "AU": -1,
+    "FR": -1,
+    "IT": -1,
+    "MX": -2,
+    "BR": -3,
+    "DE": -3,
+    "ES": -4,
+    "IN": -4,
+    "CH": -6
+   },
+   "test_2019_2025": {
+    "suivi_12_mois": 0.073,
+    "taux_de_base": 0.051
+   }
+  },
+  "niveaux_action": {
+   "hausse_3_mois_vers_12_mois": {
+    "cas": 14360,
+    "plus_haut_a_12_mois_au_hasard": 0.615,
+    "apres_hausse_sûre_3_mois": {
+     "cas": 2187,
+     "plus_haut_a_12_mois": 0.585
+    },
+    "apres_hausse_très_sûre_3_mois": {
+     "cas": 597,
+     "plus_haut_a_12_mois": 0.501
+    }
+   },
+   "hausses_durables_vers_lancements": {
+    "off": {
+     "hausses_durables": {
+      "cas": 1142,
+      "plus_de_lancements": 0.511
+     },
+     "hausses_buzz": {
+      "cas": 334,
+      "plus_de_lancements": 0.47
+     },
+     "temoin_hasard": {
+      "cas": 1508,
+      "plus_de_lancements": 0.493
+     }
+    },
+    "usda": {
+     "hausses_durables": {
+      "cas": 80,
+      "plus_de_lancements": 0.625
+     },
+     "hausses_buzz": {
+      "cas": 17,
+      "plus_de_lancements": 0.588
+     },
+     "temoin_hasard": {
+      "cas": 77,
+      "plus_de_lancements": 0.494
+     }
+    }
+   }
+  },
+  "verification_apres_test": {
+   "regle": "prévisions faites après le test (fin janvier et fin juillet), avec la règle publiée et les seules données connues à chaque date ; une fenêtre n'est comptée qu'une fois entièrement observée",
+   "donnees_jusqu_a": "2026-10",
+   "origines": [
+    "2026-01",
+    "2026-07"
+   ],
+   "mois_verifies": [
+    "2026-02",
+    "2026-10"
+   ],
+   "apres_test": {
+    "3 mois": {
+     "previsions": 2202,
+     "annoncees": 565,
+     "justes": 547,
+     "taux": 0.968,
+     "ic95": [
+      0.95,
+      0.98
+     ],
+     "par_confiance": {
+      "sûre": {
+       "annoncees": 481,
+       "justes": 464,
+       "taux": 0.965
+      },
+      "très sûre": {
+       "annoncees": 84,
+       "justes": 83,
+       "taux": 0.988
+      }
+     },
+     "dans_fourchette_80": 0.797,
+     "erreur_points": 12.7,
+     "erreur_comme_l_an_dernier_points": 20.0,
+     "erreur_en_moins": 0.365
+    },
+    "6 mois": {
+     "previsions": 1097,
+     "annoncees": 116,
+     "justes": 104,
+     "taux": 0.897,
+     "ic95": [
+      0.828,
+      0.94
+     ],
+     "par_confiance": {
+      "sûre": {
+       "annoncees": 116,
+       "justes": 104,
+       "taux": 0.897
+      }
+     },
+     "dans_fourchette_80": 0.845,
+     "erreur_points": 13.4,
+     "erreur_comme_l_an_dernier_points": 15.6,
+     "erreur_en_moins": 0.138
+    }
+   },
+   "par_origine": {
+    "2026-01": {
+     "3 mois": {
+      "previsions": 1097,
+      "annoncees": 264,
+      "justes": 259,
+      "taux": 0.981,
+      "ic95": [
+       0.956,
+       0.992
+      ],
+      "par_confiance": {
+       "sûre": {
+        "annoncees": 221,
+        "justes": 217,
+        "taux": 0.982
+       },
+       "très sûre": {
+        "annoncees": 43,
+        "justes": 42,
+        "taux": 0.977
+       }
+      },
+      "dans_fourchette_80": 0.77,
+      "erreur_points": 13.2,
+      "erreur_comme_l_an_dernier_points": 21.7,
+      "erreur_en_moins": 0.394
+     },
+     "6 mois": {
+      "previsions": 1097,
+      "annoncees": 116,
+      "justes": 104,
+      "taux": 0.897,
+      "ic95": [
+       0.828,
+       0.94
+      ],
+      "par_confiance": {
+       "sûre": {
+        "annoncees": 116,
+        "justes": 104,
+        "taux": 0.897
+       }
+      },
+      "dans_fourchette_80": 0.845,
+      "erreur_points": 13.4,
+      "erreur_comme_l_an_dernier_points": 15.6,
+      "erreur_en_moins": 0.138
+     }
+    },
+    "2026-07": {
+     "3 mois": {
+      "previsions": 1105,
+      "annoncees": 301,
+      "justes": 288,
+      "taux": 0.957,
+      "ic95": [
+       0.928,
+       0.975
+      ],
+      "par_confiance": {
+       "sûre": {
+        "annoncees": 260,
+        "justes": 247,
+        "taux": 0.95
+       },
+       "très sûre": {
+        "annoncees": 41,
+        "justes": 41,
+        "taux": 1.0
+       }
+      },
+      "dans_fourchette_80": 0.824,
+      "erreur_points": 12.2,
+      "erreur_comme_l_an_dernier_points": 18.3,
+      "erreur_en_moins": 0.33
+     }
+    }
+   },
+   "test_2019_2025": {
+    "3 mois": {
+     "previsions": 14447,
+     "annoncees": 3873,
+     "justes": 3688,
+     "taux": 0.952,
+     "ic95": [
+      0.945,
+      0.959
+     ],
+     "par_confiance": {
+      "sûre": {
+       "annoncees": 2896,
+       "justes": 2726,
+       "taux": 0.941
+      },
+      "très sûre": {
+       "annoncees": 977,
+       "justes": 962,
+       "taux": 0.985
+      }
+     },
+     "dans_fourchette_80": 0.822,
+     "erreur_points": 12.2,
+     "erreur_comme_l_an_dernier_points": 21.8,
+     "erreur_en_moins": 0.439
+    },
+    "6 mois": {
+     "previsions": 14423,
+     "annoncees": 1983,
+     "justes": 1732,
+     "taux": 0.873,
+     "ic95": [
+      0.858,
+      0.887
+     ],
+     "par_confiance": {
+      "sûre": {
+       "annoncees": 1983,
+       "justes": 1732,
+       "taux": 0.873
+      }
+     },
+     "dans_fourchette_80": 0.817,
+     "erreur_points": 17.5,
+     "erreur_comme_l_an_dernier_points": 22.5,
+     "erreur_en_moins": 0.224
+    }
+   }
+  }
+ }
+}

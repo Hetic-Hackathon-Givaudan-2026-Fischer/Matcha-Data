@@ -4,17 +4,18 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 84,
+  "buzz_score": 88,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Pomme verte : difficile à évaluer (trop peu de recherches)",
-  "evolution_explanation": "La dynamique actuelle de Pomme verte est difficile à évaluer car il n'y a pas suffisamment de données pour conclure. Les chiffres fournis ne permettent pas de déterminer si la tendance est en hausse ou en baisse.",
-  "business_opportunity": "Hypothèse : La dynamique actuelle de Pomme verte pourrait être significative pour Givaudan si des recherches approfondies sont effectuées et si des produits associés à ce arôme sont développés.",
-  "recommendation": "Hypothèse : Givaudan devrait compléter sa veille en observant les tendances et les recherches actuelles sur Pomme verte pour mieux comprendre la dynamique actuelle et potentiellement développer des produits associés à ce arôme.",
+  "trend_summary": "Pomme verte, difficile à évaluer (trop peu de recherches) — volume de recherche trop faible pour conclure.",
+  "evolution_explanation": "Actuellement, il est difficile d'évaluer la dynamique de l'arôme Pomme verte. Nous n'avons pas assez de données pour déterminer s'il y a une tendance claire ou une augmentation durable.",
+  "business_opportunity": "Hypothèse : si les recherches Google Trends augmentent, cela pourrait indiquer un potentiel de croissance pour l'arôme Pomme verte.",
+  "recommendation": "Compléter la veille avant toute décision sur l'arôme Pomme verte.",
   "key_drivers": [
-    "Boissons (29%)",
-    "Plats préparés et produits traiteur (24%)"
+    "2 737 produits en rayon, 1 150 marques, 86 pays : l'arôme est présent dans un grand nombre de produits et de marques à l'échelle mondiale.",
+    "51 articles de presse, 891 posts sur les réseaux, 1 095 737 vues YouTube : l'arôme est relativement visible dans les médias et sur les réseaux sociaux.",
+    "Buzz score = 88/100 : l'arôme est plus visible que 88 % des autres arômes."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 15.9,
-  "llm_attempts": 1,
+  "llm_seconds": 164.2,
+  "llm_attempts": 2,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

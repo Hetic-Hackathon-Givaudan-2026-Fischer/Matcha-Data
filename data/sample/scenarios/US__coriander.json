@@ -1,0 +1,26 @@
+{
+ "geo": "US",
+ "flavor_id": "coriander",
+ "aroma_name": "Coriandre",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.151,
+  "central": 0.02,
+  "bas": -0.1
+ },
+ "textes": {
+  "haut": "Le coriandre progresserait de +15 % sur un an ; ce scénario suppose une forte reprise des recherches après une période de croissance modérée.",
+  "central": "Le coriandre progresserait de +2 % sur un an ; ce scénario suppose une poursuite de la tendance de croissance observée ces derniers mois.",
+  "bas": "Le coriandre reculerait de -10 % sur un an ; ce scénario suppose un ralentissement des recherches après une augmentation modérée.",
+  "a_surveiller": "Les recherches pour le coriandre progresseraient de +6 % dans les 3 mois à venir, avec une direction non tranchée et une confiance incertaine. Ce signal pencherait vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Coriandre (États-Unis).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +15 %, scénario bas -10 % (fourchette à 80 %).\nDans 3 mois : +6 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 43.6,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

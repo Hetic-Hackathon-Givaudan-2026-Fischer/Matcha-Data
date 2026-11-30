@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "cheesecake",
+ "aroma_name": "Cheesecake",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.072723,
+  "central": -0.009587,
+  "bas": -0.069092
+ },
+ "textes": {
+  "haut": "Les recherches pour l'arôme cheesecake progresseraient de +7 % sur un an ; ce scénario suppose un regain d'intérêt. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "central": "Les recherches pour l'arôme cheesecake reculerait de -1 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "bas": "Les recherches pour l'arôme cheesecake reculerait de -7 % sur un an ; ce scénario suppose un déclin des recherches. Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois.",
+  "a_surveiller": "Dans trois mois, les recherches pour l'arôme cheesecake progresseraient et la confiance s'améliorerait, penchent vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Cheesecake (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -1 %, scénario haut +7 %, scénario bas -7 % (fourchette à 80 %).\nDans 3 mois : +4 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 95.1,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

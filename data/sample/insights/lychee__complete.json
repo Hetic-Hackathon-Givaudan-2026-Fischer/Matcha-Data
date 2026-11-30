@@ -4,19 +4,19 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 43,
+  "buzz_score": 35,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "L'arôme Litchi est inconnu sur les données de recherche Google, avec une courbe irrégulière. La dynamique de recherche est inconnue.",
-  "evolution_explanation": "La dynamique actuelle de l'arôme Litchi est difficile à évaluer car il n'y a pas suffisamment de données pour conclure. Les médias ont une attention modérée, mais les vues sur YouTube et les articles de presse sont faibles.",
-  "business_opportunity": "Hypothèse : La dynamique actuelle de l'arôme Litchi pourrait être influencée par la croissance des produits à base de fruits exotiques dans le marché.",
-  "recommendation": "Hypothèse : Givaudan pourrait envisager de développer des produits à base de fruits exotiques pour s'adapter à la dynamique actuelle de l'arôme Litchi.",
+  "trend_summary": "Litchi, fruits_exotiques, difficile à évaluer (trop peu de recherches).",
+  "evolution_explanation": "Les données sur le litchi sont limitées, avec un volume de recherche Google Trends insuffisant pour identifier une tendance claire. Les médias et les réseaux sociaux montrent une certaine attention, mais les vues YouTube et les recherches Google Trends ne permettent pas de conclure sur une hausse durable.",
+  "business_opportunity": "Hypothèse : Le litchi pourrait devenir un arôme populaire dans les boissons, d'après la présence dans 75 % des produits.",
+  "recommendation": "Compléter la veille sur le litchi avant toute décision stratégique.",
   "key_drivers": [
-    "Volume de recherche Google Trends : 3 mois : inconnu ; 1 an : inconnu",
-    "Vues Wikipédia : 24 % : ≈ -24 % en un an",
-    "Buzz score : 43/100 : plus visible que 43 % des arômes",
-    "Trend score : inconnu : dynamique des recherches comparée aux 102 arômes"
+    "67 produits en rayon, 49 marques, 21 pays",
+    "75 % des produits sont des boissons",
+    "8 articles de presse, 121 posts sur les réseaux, 155 216 vues YouTube",
+    "Buzz score = 35/100 (plus visible que 35 % des arômes)"
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -51,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 20.7,
+  "llm_seconds": 68.8,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

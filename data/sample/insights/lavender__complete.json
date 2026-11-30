@@ -4,19 +4,19 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -29.6,
-  "buzz_score": 36,
+  "buzz_score": 42,
   "trend_score": 29,
   "perennity_score_v2": null,
   "confidence_level": "medium",
-  "trend_summary": "Lavande en baisse : 13% sur 3 mois, +1% par rapport à l'an dernier",
-  "evolution_explanation": "Cette baisse est due à la recherche en baisse sur les 3 derniers mois, reflétant une diminution de l'intérêt pour ce produit.",
-  "business_opportunity": "Hypothèse : L'intérêt recule, il est recommandé de ne pas lancer de nouveau projet sans signal de reprise.",
-  "recommendation": "Ne pas lancer de nouveau projet sans signal de reprise.",
+  "trend_summary": "Lavande : en baisse — recherches en baisse sur les 3 derniers mois.",
+  "evolution_explanation": "Cette baisse est justifiée par une diminution des recherches sur Google de -30 % sur les 3 derniers mois, ce qui suggère une perte d'intérêt pour cet arôme.",
+  "business_opportunity": "Hypothèse : Une nouvelle campagne marketing pourrait augmenter la visibilité de l'arôme et attirer de nouveaux consommateurs.",
+  "recommendation": "Ne lancer de nouveau projet sans signal de reprise avant une analyse plus approfondie des tendances.",
   "key_drivers": [
-    "Recherches en baisse : -30% sur 3 mois",
-    "Médias : 3 articles de presse, 99 posts sur les réseaux, 0 vues YouTube",
-    "Buzz score : 36/100 (plus visible que 36% des arômes)",
-    "Trend score : 29/100 (recherches plus dynamiques que 29% des arômes)"
+    "Les recherches sur Google ont diminué de -30 % sur 3 mois.",
+    "Le buzz score de l'arôme est de 42/100, ce qui est inférieur à la moyenne des 102 arômes.",
+    "Les vues Wikipédia baissent globalement de -24 % en un an, ce qui indique une diminution de la visibilité de l'arôme.",
+    "Le nombre de produits où l'arôme est présent est limité, avec seulement 35 % de boissons, 30 % de céréales et produits du petit-déjeuner, et 10 % de produits laitiers."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -50,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 17.1,
+  "llm_seconds": 82.6,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

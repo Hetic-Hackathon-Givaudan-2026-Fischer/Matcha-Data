@@ -4,24 +4,23 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 7,
+  "buzz_score": 10,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Le Calamansi, une variété d'arôme de famille agrumes, est difficile à évaluer en termes de tendance actuelle. Le volume de recherche sur le Calamansi est trop faible pour conclure sur une dynamique claire.",
-  "evolution_explanation": "La dynamique actuelle du Calamansi est difficile à évaluer en raison du faible volume de recherche disponible. Cela signifie que nous ne pouvons pas déterminer avec certitude si la tendance actuelle est positive ou négative.",
-  "business_opportunity": "Hypothèse : La tendance actuelle du Calamansi pourrait être influencée par la niche du marché actuel. Avec une présence limitée dans les rayons et une faible attention médiatique, il pourrait être intéressant pour Givaudan de se concentrer sur l'élargissement du marché et la création de nouveaux produits pour attirer plus de consommateurs.",
-  "recommendation": "Hypothèse : Givaudan pourrait envisager de développer des produits similaires ou de créer un nouveau produit en fonction de la tendance actuelle du Calamansi, en particulier dans les marchés où le produit est encore sous-exploité.",
+  "trend_summary": "Calamansi, difficile à évaluer (trop peu de recherches) — volume de recherche trop faible pour conclure.",
+  "evolution_explanation": "Le volume de recherche Google Trends pour Calamansi est inconnu, ce qui rend difficile l'évaluation de sa dynamique actuelle. Les recherches sont irrégulières et peu nombreuses, ce qui ne permet pas de déterminer s'il s'agit d'une tendance croissante ou décroissante.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait profiter de l'attention accrue de l'arôme Calamansi dans les médias pour développer des produits innovants et s'implanter dans de nouveaux segments de marché.",
+  "recommendation": "Hypothèse : Compléter la veille sur Calamansi avant toute décision stratégique pour disposer de données plus solides.",
   "key_drivers": [
-    "Volume de recherche Google Trends : 3 mois : inconnu ; 1 an : inconnu",
-    "Marché : 5 produits en rayon, 4 marques, 3 pays",
-    "Types de produits : Plats préparés et produits traiteur (50 %), Boissons (50 %)",
-    "Médias : 0 articles de presse, 2 posts sur les réseaux, 0 vues YouTube"
+    "Trop peu de produits en rayon (7 produits) dans l'échantillon Open Food Facts, ce qui indique que le marché est encore étroit ou que l'arôme est de niche.",
+    "Le buzz score de Calamansi est plus élevé que 10 % des arômes, ce qui signifie qu'il est plus visible dans les médias.",
+    "Les vues YouTube sont de 10 520, ce qui montre une certaine attention de la part des consommateurs.",
+    "Les médias ont couvert l'arôme avec 2 articles de presse et 17 posts sur les réseaux sociaux en 30 jours."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
-    "Peu de mentions médias et réseaux sur 30 jours : signal faible.",
     "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
   ],
   "indicator_definitions": {
@@ -52,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 22.6,
+  "llm_seconds": 96.2,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

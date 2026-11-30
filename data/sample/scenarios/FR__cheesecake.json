@@ -1,0 +1,28 @@
+{
+ "geo": "FR",
+ "flavor_id": "cheesecake",
+ "aroma_name": "Cheesecake",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.30045,
+  "central": 0.018789,
+  "bas": -0.161359
+ },
+ "textes": {
+  "haut": "Le cheesecake progresserait de +30 % sur un an ; ce scénario suppose une reprise significative des recherches après une baisse temporaire.",
+  "central": "Le cheesecake progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+  "bas": "Le cheesecake reculerait de -16 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+  "a_surveiller": "Les recherches progresseraient dans les trois mois à venir, indiquant une possible reprise de l'intérêt. Cependant, la confiance incertaine suggère une vigilance accrue. Le verdict de durabilité incertain pencherait vers le scénario central."
+ },
+ "signaux": [
+  "verdict incertain"
+ ],
+ "facts": "Arôme : Cheesecake (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +30 %, scénario bas -16 % (fourchette à 80 %).\nDans 3 mois : -14 % ; direction non tranchée, confiance incertaine.\nHausse en cours depuis 2026-02 : verdict de durabilité « incertain » (probabilité durable 33 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 44.6,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -1,0 +1,28 @@
+{
+ "geo": "FR",
+ "flavor_id": "black_pepper",
+ "aroma_name": "Poivre noir",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.545572,
+  "central": 0.049645,
+  "bas": -0.247121
+ },
+ "textes": {
+  "haut": "Le poivre noir progresserait de +55 % sur un an ; ce scénario suppose une reprise significative des recherches après une baisse temporaire.",
+  "central": "Le poivre noir progresserait de +5 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse initiale.",
+  "bas": "Le poivre noir reculerait de -25 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+  "a_surveiller": "Les recherches pour le poivre noir progresseraient dans 3 mois, indiquant une possible reprise après une baisse temporaire. Cela pencherait vers le scénario central. Le verdict de durabilité durable (61 %) suggère une stabilité à long terme, favorisant le scénario central ou haut."
+ },
+ "signaux": [
+  "verdict durable"
+ ],
+ "facts": "Arôme : Poivre noir (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +5 %, scénario haut +55 %, scénario bas -25 % (fourchette à 80 %).\nDans 3 mois : -11 % ; direction non tranchée, confiance incertaine.\nHausse en cours depuis 2025-12 : verdict de durabilité « durable » (probabilité durable 61 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 41.5,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

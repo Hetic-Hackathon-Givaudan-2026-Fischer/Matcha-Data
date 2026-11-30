@@ -4,17 +4,19 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 40,
+  "buzz_score": 47,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Tamarin, un arôme de fruits exotiques, est difficile à évaluer avec les données actuelles.",
-  "evolution_explanation": "La dynamique actuelle de Tamarin est difficile à évaluer car il n'y a pas suffisamment de recherches disponibles. Les données actuelles ne permettent pas de conclure sur une hausse ou une baisse.",
-  "business_opportunity": "Hypothèse : La présence de Tamarin dans les produits traiteur pourrait potentiellement augmenter la visibilité de l'arôme, en particulier auprès des consommateurs qui sont déjà familiers avec les produits traiteur.",
-  "recommendation": "Hypothèse : Givaudan pourrait envisager de développer des produits traiteur contenant Tamarin pour augmenter la visibilité de l'arôme et augmenter la croissance de la marque.",
+  "trend_summary": "Tamarin : difficile à évaluer (trop peu de recherches)",
+  "evolution_explanation": "Le volume de recherche Google Trends est trop faible pour justifier une tendance fiable. Les médias et les réseaux sociaux montrent une certaine attention, mais sans données solides, il est difficile de déterminer l'évolution réelle de l'arôme.",
+  "business_opportunity": "Hypothèse : l'arôme pourrait avoir du potentiel dans les produits de cuisines exotiques et les plats préparés, basé sur sa présence dans 26 % de ces types de produits.",
+  "recommendation": "Compléter la veille sur l'arôme avant toute décision stratégique.",
   "key_drivers": [
-    "82 produits en rayon",
-    "23 % dans les plats préparés et produits traiteur"
+    "Types de produits : 57 % de sauces et condiments, 26 % de plats préparés et produits traiteur",
+    "Médias : 7 articles de presse, 93 posts sur les réseaux, 777 096 vues YouTube",
+    "Buzz score : 47/100 (plus visible que 47 % des arômes)",
+    "Marché : 114 produits en rayon, 85 marques, 27 pays"
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -49,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 16.2,
+  "llm_seconds": 86.2,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

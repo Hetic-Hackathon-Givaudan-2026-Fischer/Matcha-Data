@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "coffee",
+ "aroma_name": "Café",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.157446,
+  "central": -0.028716,
+  "bas": -0.162726
+ },
+ "textes": {
+  "haut": "Le café progresserait de +16 % sur un an ; ce scénario suppose une reprise des recherches après une période de flottement.",
+  "central": "Le café reculerait de -3 % sur un an ; ce scénario suppose un intérêt qui se stabilise après une augmentation à court terme.",
+  "bas": "Le café reculerait de -16 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+  "a_surveiller": "Les recherches pour le café progresseraient de +1 % dans 3 mois, indiquant une direction non tranchée mais penchante vers un scénario central. Cependant, la confiance dans cette direction reste incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Café (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -3 %, scénario haut +16 %, scénario bas -16 % (fourchette à 80 %).\nDans 3 mois : +1 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 33.0,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

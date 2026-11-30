@@ -4,17 +4,19 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 52,
+  "buzz_score": 71,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Tiramisu, famille gourmand, est actuellement difficile à évaluer avec peu de recherches disponibles.",
-  "evolution_explanation": "La dynamique actuelle de Tiramisu est difficile à évaluer car il n'y a pas suffisamment de données pour conclure.",
-  "business_opportunity": "Hypothèse : Les données actuelles indiquent une tendance positive pour Tiramisu, mais il est nécessaire de compléter la veille pour une meilleure évaluation.",
-  "recommendation": "Recommandation : Il est recommandé de compléter la veille sur Tiramisu pour une meilleure évaluation de la dynamique actuelle et de la possibilité de croissance future.",
+  "trend_summary": "Tiramisu est un arôme gourmand dont la dynamique actuelle est difficile à évaluer en raison du volume de recherche Google Trends trop faible pour mesurer une tendance fiable.",
+  "evolution_explanation": "Le volume de recherche Google Trends pour Tiramisu est inconnu, ce qui limite notre capacité à identifier une tendance claire. Les médias et les réseaux sociaux montrent une certaine attention, mais cela ne suffit pas à confirmer une augmentation durable du intérêt pour cet arôme.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait profiter de la présence de l'arôme dans 71 % des desserts lactés et 15 % des biscuits et pâtisseries pour développer des stratégies de marketing ciblées sur ces segments.",
+  "recommendation": "Hypothèse : Il est recommandé de compléter la veille sur Tiramisu avant de prendre toute décision stratégique, en augmentant le volume de recherche et en surveillant de près les tendances futures.",
   "key_drivers": [
-    "Desserts lactés : 72%",
-    "Biscuits et pâtisseries : 14%"
+    "99 produits en rayon et 68 marques utilisent l'arôme Tiramisu, ce qui indique une certaine présence dans le marché des desserts et des pâtisseries.",
+    "41 articles de presse, 375 posts sur les réseaux sociaux et 579 165 vues sur YouTube montrent une certaine visibilité de l'arôme, mais ce n'est pas suffisant pour établir une tendance claire.",
+    "Le Buzz score de 71/100 indique que Tiramisu est plus visible que 71 % des autres arômes, ce qui peut être positif, mais ne garantit pas une croissance durable.",
+    "Les vues Wikipédia baissent globalement de -24 % en un an, ce qui soulève des questions sur la popularité récente de l'arôme."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -49,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 14.7,
+  "llm_seconds": 120.0,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

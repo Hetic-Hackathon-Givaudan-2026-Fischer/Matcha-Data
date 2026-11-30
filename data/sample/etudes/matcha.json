@@ -1,0 +1,958 @@
+{
+ "arome": "matcha",
+ "aroma_name": "Matcha",
+ "regle": "test 2019-2025 rejoué avec la règle publiée (poids, fourchette, confiance) ; données jusqu'à chaque origine seulement",
+ "resume_test": {
+  "12 mois": {
+   "previsions": 65,
+   "avec_direction": 0,
+   "directions_justes": 0,
+   "erreur_moyenne_points": 37.9,
+   "erreur_comme_l_an_dernier_points": 40.8,
+   "dans_fourchette": 0.692,
+   "sous_estimation_des_hausses": 0.6
+  },
+  "3 mois": {
+   "previsions": 65,
+   "avec_direction": 26,
+   "directions_justes": 25,
+   "erreur_moyenne_points": 17.9,
+   "erreur_comme_l_an_dernier_points": 41.6,
+   "dans_fourchette": 0.646,
+   "sous_estimation_des_hausses": 0.492
+  },
+  "6 mois": {
+   "previsions": 65,
+   "avec_direction": 16,
+   "directions_justes": 16,
+   "erreur_moyenne_points": 26.9,
+   "erreur_comme_l_an_dernier_points": 41.6,
+   "dans_fourchette": 0.708,
+   "sous_estimation_des_hausses": 0.554
+  }
+ },
+ "previsions_avec_direction": [
+  {
+   "geo": "FR",
+   "flavor_id": "matcha",
+   "origine": "2020-01",
+   "fenetre": "3 mois",
+   "prevu": 0.201,
+   "reel": 0.439,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "FR",
+   "flavor_id": "matcha",
+   "origine": "2020-01",
+   "fenetre": "6 mois",
+   "prevu": 0.167,
+   "reel": 0.225,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "CH",
+   "flavor_id": "matcha",
+   "origine": "2021-01",
+   "fenetre": "3 mois",
+   "prevu": 0.275,
+   "reel": 0.667,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2021-01",
+   "fenetre": "3 mois",
+   "prevu": 0.371,
+   "reel": 0.625,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2021-01",
+   "fenetre": "6 mois",
+   "prevu": 0.178,
+   "reel": 0.333,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "FR",
+   "flavor_id": "matcha",
+   "origine": "2021-01",
+   "fenetre": "6 mois",
+   "prevu": 0.236,
+   "reel": 0.224,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "CH",
+   "flavor_id": "matcha",
+   "origine": "2021-07",
+   "fenetre": "3 mois",
+   "prevu": 0.257,
+   "reel": 0.718,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2021-07",
+   "fenetre": "3 mois",
+   "prevu": 0.241,
+   "reel": 0.179,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2021-07",
+   "fenetre": "6 mois",
+   "prevu": 0.186,
+   "reel": 0.097,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "FR",
+   "flavor_id": "matcha",
+   "origine": "2021-07",
+   "fenetre": "3 mois",
+   "prevu": 0.2,
+   "reel": 0.367,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "FR",
+   "flavor_id": "matcha",
+   "origine": "2022-07",
+   "fenetre": "6 mois",
+   "prevu": 0.209,
+   "reel": 0.627,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "JP",
+   "flavor_id": "matcha",
+   "origine": "2022-07",
+   "fenetre": "3 mois",
+   "prevu": 0.186,
+   "reel": 0.0,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": false,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "JP",
+   "flavor_id": "matcha",
+   "origine": "2022-07",
+   "fenetre": "6 mois",
+   "prevu": 0.292,
+   "reel": 0.118,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "CH",
+   "flavor_id": "matcha",
+   "origine": "2023-01",
+   "fenetre": "3 mois",
+   "prevu": 0.342,
+   "reel": 0.308,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2023-01",
+   "fenetre": "3 mois",
+   "prevu": 0.235,
+   "reel": 0.417,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2023-01",
+   "fenetre": "6 mois",
+   "prevu": 0.168,
+   "reel": 0.361,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "FR",
+   "flavor_id": "matcha",
+   "origine": "2023-01",
+   "fenetre": "3 mois",
+   "prevu": 0.466,
+   "reel": 0.6,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "FR",
+   "flavor_id": "matcha",
+   "origine": "2023-01",
+   "fenetre": "6 mois",
+   "prevu": 0.402,
+   "reel": 0.662,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2023-07",
+   "fenetre": "3 mois",
+   "prevu": 0.22,
+   "reel": 0.425,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2023-07",
+   "fenetre": "6 mois",
+   "prevu": 0.218,
+   "reel": 0.244,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "FR",
+   "flavor_id": "matcha",
+   "origine": "2023-07",
+   "fenetre": "3 mois",
+   "prevu": 0.23,
+   "reel": 0.178,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "TH",
+   "flavor_id": "matcha",
+   "origine": "2023-07",
+   "fenetre": "3 mois",
+   "prevu": 0.334,
+   "reel": 0.588,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "TH",
+   "flavor_id": "matcha",
+   "origine": "2024-01",
+   "fenetre": "3 mois",
+   "prevu": 0.33,
+   "reel": 0.65,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2024-07",
+   "fenetre": "3 mois",
+   "prevu": 0.402,
+   "reel": 0.965,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2024-07",
+   "fenetre": "6 mois",
+   "prevu": 0.546,
+   "reel": 1.078,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "CH",
+   "flavor_id": "matcha",
+   "origine": "2025-01",
+   "fenetre": "3 mois",
+   "prevu": 0.65,
+   "reel": 1.052,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "CH",
+   "flavor_id": "matcha",
+   "origine": "2025-01",
+   "fenetre": "6 mois",
+   "prevu": 0.442,
+   "reel": 1.177,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2025-01",
+   "fenetre": "3 mois",
+   "prevu": 0.662,
+   "reel": 1.471,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2025-01",
+   "fenetre": "6 mois",
+   "prevu": 0.396,
+   "reel": 2.57,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "FR",
+   "flavor_id": "matcha",
+   "origine": "2025-01",
+   "fenetre": "3 mois",
+   "prevu": 0.482,
+   "reel": 1.0,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "FR",
+   "flavor_id": "matcha",
+   "origine": "2025-01",
+   "fenetre": "6 mois",
+   "prevu": 0.419,
+   "reel": 0.938,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "TH",
+   "flavor_id": "matcha",
+   "origine": "2025-01",
+   "fenetre": "3 mois",
+   "prevu": 2.091,
+   "reel": 3.091,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "TH",
+   "flavor_id": "matcha",
+   "origine": "2025-01",
+   "fenetre": "6 mois",
+   "prevu": 1.668,
+   "reel": 3.125,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "AU",
+   "flavor_id": "matcha",
+   "origine": "2025-07",
+   "fenetre": "3 mois",
+   "prevu": 0.693,
+   "reel": 0.524,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "CA",
+   "flavor_id": "matcha",
+   "origine": "2025-07",
+   "fenetre": "3 mois",
+   "prevu": 0.92,
+   "reel": 0.75,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "CH",
+   "flavor_id": "matcha",
+   "origine": "2025-07",
+   "fenetre": "3 mois",
+   "prevu": 0.717,
+   "reel": 0.675,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "CH",
+   "flavor_id": "matcha",
+   "origine": "2025-07",
+   "fenetre": "6 mois",
+   "prevu": 0.578,
+   "reel": 0.317,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2025-07",
+   "fenetre": "3 mois",
+   "prevu": 1.502,
+   "reel": 1.304,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "DE",
+   "flavor_id": "matcha",
+   "origine": "2025-07",
+   "fenetre": "6 mois",
+   "prevu": 1.48,
+   "reel": 0.802,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "FR",
+   "flavor_id": "matcha",
+   "origine": "2025-07",
+   "fenetre": "3 mois",
+   "prevu": 0.466,
+   "reel": 0.482,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": true
+  },
+  {
+   "geo": "JP",
+   "flavor_id": "matcha",
+   "origine": "2025-07",
+   "fenetre": "3 mois",
+   "prevu": 0.189,
+   "reel": 0.378,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "sûre",
+   "juste": true,
+   "dans_fourchette": false
+  },
+  {
+   "geo": "TH",
+   "flavor_id": "matcha",
+   "origine": "2025-07",
+   "fenetre": "3 mois",
+   "prevu": 2.566,
+   "reel": 2.571,
+   "comme_l_an_dernier": 0.0,
+   "direction": "hausse",
+   "confiance": "très sûre",
+   "juste": true,
+   "dans_fourchette": true
+  }
+ ],
+ "couverture_tous_aromes": {
+  "3 mois": 0.822,
+  "6 mois": 0.817,
+  "12 mois": 0.817
+ },
+ "pays_testes": [
+  "AU",
+  "CA",
+  "CH",
+  "DE",
+  "FR",
+  "JP",
+  "TH"
+ ],
+ "profil": [
+  {
+   "geo": "AU",
+   "x_2015_2020": 1.8,
+   "x_2020_2025": 6.2
+  },
+  {
+   "geo": "BR",
+   "x_2015_2020": 0.4,
+   "x_2020_2025": 3.3
+  },
+  {
+   "geo": "CA",
+   "x_2015_2020": 2.2,
+   "x_2020_2025": 3.1
+  },
+  {
+   "geo": "CH",
+   "x_2015_2020": 1.5,
+   "x_2020_2025": 6.1
+  },
+  {
+   "geo": "DE",
+   "x_2015_2020": 0.8,
+   "x_2020_2025": 8.2
+  },
+  {
+   "geo": "ES",
+   "x_2015_2020": null,
+   "x_2020_2025": 3.7
+  },
+  {
+   "geo": "FR",
+   "x_2015_2020": 3.4,
+   "x_2020_2025": 4.6
+  },
+  {
+   "geo": "GB",
+   "x_2015_2020": null,
+   "x_2020_2025": 6.8
+  },
+  {
+   "geo": "IN",
+   "x_2015_2020": null,
+   "x_2020_2025": 3.2
+  },
+  {
+   "geo": "IT",
+   "x_2015_2020": 1.9,
+   "x_2020_2025": 2.7
+  },
+  {
+   "geo": "JP",
+   "x_2015_2020": 1.4,
+   "x_2020_2025": 1.6
+  },
+  {
+   "geo": "KR",
+   "x_2015_2020": null,
+   "x_2020_2025": 5.0
+  },
+  {
+   "geo": "MX",
+   "x_2015_2020": null,
+   "x_2020_2025": 2.6
+  },
+  {
+   "geo": "TH",
+   "x_2015_2020": 3.9,
+   "x_2020_2025": 9.5
+  },
+  {
+   "geo": "US",
+   "x_2015_2020": 2.3,
+   "x_2020_2025": 3.2
+  },
+  {
+   "geo": "WORLD",
+   "x_2015_2020": 2.0,
+   "x_2020_2025": 3.5
+  }
+ ],
+ "decollages": [
+  {
+   "geo": "CH",
+   "mois": "2013-02"
+  },
+  {
+   "geo": "DE",
+   "mois": "2013-02"
+  },
+  {
+   "geo": "DE",
+   "mois": "2015-05"
+  },
+  {
+   "geo": "FR",
+   "mois": "2016-02"
+  },
+  {
+   "geo": "CH",
+   "mois": "2021-03"
+  },
+  {
+   "geo": "FR",
+   "mois": "2022-11"
+  },
+  {
+   "geo": "DE",
+   "mois": "2024-07"
+  },
+  {
+   "geo": "CH",
+   "mois": "2024-11"
+  },
+  {
+   "geo": "FR",
+   "mois": "2025-02"
+  }
+ ],
+ "aujourd_hui": [
+  {
+   "geo": "WORLD",
+   "geo_label": "monde",
+   "3 mois": {
+    "evolution": 0.029,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "6 mois": {
+    "evolution": 0.036,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": 0.013,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": null
+  },
+  {
+   "geo": "FR",
+   "geo_label": "France",
+   "3 mois": {
+    "evolution": 0.088,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "6 mois": {
+    "evolution": 0.072,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": 0.033,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": null
+  },
+  {
+   "geo": "GB",
+   "geo_label": "Royaume-Uni",
+   "3 mois": {
+    "evolution": -0.068,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "6 mois": {
+    "evolution": -0.283,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": -0.121,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": "durable"
+  },
+  {
+   "geo": "DE",
+   "geo_label": "Allemagne",
+   "3 mois": {
+    "evolution": -0.145,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "6 mois": {
+    "evolution": -0.218,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": -0.027,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": "buzz"
+  },
+  {
+   "geo": "ES",
+   "geo_label": "Espagne",
+   "3 mois": {
+    "evolution": -0.011,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "6 mois": {
+    "evolution": 0.014,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": 0.005,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": null
+  },
+  {
+   "geo": "IT",
+   "geo_label": "Italie",
+   "3 mois": {
+    "evolution": 0.313,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "6 mois": {
+    "evolution": 0.12,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": -0.019,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": "incertain"
+  },
+  {
+   "geo": "CH",
+   "geo_label": "Suisse",
+   "3 mois": {
+    "evolution": -0.036,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "6 mois": {
+    "evolution": -0.091,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": 0.034,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": null
+  },
+  {
+   "geo": "US",
+   "geo_label": "États-Unis",
+   "3 mois": {
+    "evolution": 0.021,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "6 mois": {
+    "evolution": 0.048,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": 0.009,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": "durable"
+  },
+  {
+   "geo": "CA",
+   "geo_label": "Canada",
+   "3 mois": {
+    "evolution": 0.206,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "6 mois": {
+    "evolution": 0.136,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": -0.022,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": null
+  },
+  {
+   "geo": "JP",
+   "geo_label": "Japon",
+   "3 mois": {
+    "evolution": -0.056,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "6 mois": {
+    "evolution": 0.054,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": 0.059,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": null
+  },
+  {
+   "geo": "TH",
+   "geo_label": "Thaïlande",
+   "3 mois": {
+    "evolution": -0.15,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "6 mois": {
+    "evolution": 0.097,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": -0.003,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": "incertain"
+  },
+  {
+   "geo": "AU",
+   "geo_label": "Australie",
+   "3 mois": {
+    "evolution": -0.281,
+    "direction": "baisse",
+    "confiance": "très sûre"
+   },
+   "6 mois": {
+    "evolution": -0.195,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "12 mois": {
+    "evolution": -0.107,
+    "direction": null,
+    "confiance": "incertaine"
+   },
+   "verdict_v4": null
+  }
+ ]
+}

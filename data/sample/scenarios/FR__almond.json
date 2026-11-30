@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "almond",
+ "aroma_name": "Amande",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 1.09973,
+  "central": 0.022234,
+  "bas": -0.447123
+ },
+ "textes": {
+  "haut": "L'intérêt pour l'amande progresserait de +110 % sur un an ; ce scénario suppose une reprise fulgurante des recherches. Les recherches progresseraient et la confiance très sûre à 3 mois indiquent une possible remontée rapide.",
+  "central": "L'intérêt pour l'amande progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches progresseraient et la confiance très sûre à 3 mois suggèrent une tendance positive mais modérée.",
+  "bas": "L'intérêt pour l'amande reculerait de -45 % sur un an ; ce scénario suppose un intérêt qui retombe. Les recherches progresseraient et la confiance très sûre à 3 mois indiquent une possible reprise mais tardive.",
+  "a_surveiller": "Les recherches progresseraient et la confiance très sûre à 3 mois suggèrent une possible remontée rapide."
+ },
+ "signaux": [],
+ "facts": "Arôme : Amande (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +110 %, scénario bas -45 % (fourchette à 80 %).\nDans 3 mois : -47 % ; direction baisse, confiance très sûre.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 157.3,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

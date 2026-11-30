@@ -71,6 +71,19 @@ def purge_raw(conn: psycopg.Connection, older_than_days: int, families: list[str
             return deleted
 
 
+def purge_reddit(conn: psycopg.Connection, days: int) -> int:
+    """Supprime les posts Reddit (couche propre) publiés il y a plus de `days` jours.
+
+    Engagement de minimisation pris dans la demande d'accès à l'API Reddit : un post supprimé sur Reddit
+    disparaît aussi de notre base au plus tard après ce délai. La couche brute, elle, est purgée après 3 jours.
+    """
+    n = conn.execute(
+        "DELETE FROM core.document WHERE source_id = 'reddit' AND published_at < now() - make_interval(days => %s)",
+        (days,)).rowcount
+    conn.commit()
+    return n
+
+
 def compact_raw(database_url: str, connect_options: dict) -> None:
     """Rend au disque la place libérée par une purge (VACUUM FULL).
 

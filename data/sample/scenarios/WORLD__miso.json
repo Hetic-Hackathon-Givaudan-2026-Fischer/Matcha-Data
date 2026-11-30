@@ -1,0 +1,28 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "miso",
+ "aroma_name": "Miso",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.226551,
+  "central": -0.002421,
+  "bas": -0.180246
+ },
+ "textes": {
+  "haut": "Le miso progresserait de +23 % sur un an ; ce scénario suppose une reprise de l'intérêt après une période de flottement.",
+  "central": "Le miso resterait stable sur un an, avec un +0 % ; ce scénario suppose que l'intérêt resterait à un niveau similaire à l'année précédente.",
+  "bas": "Le miso reculerait de -18 % sur un an ; ce scénario suppose un intérêt qui retombe après une hausse temporaire.",
+  "a_surveiller": "Les recherches pour le miso progresseraient de -2 % dans 3 mois ; ce signal pencherait vers le scénario central. Le verdict de durabilité incertain suggère une vigilance accrue, mais la direction des recherches reste non tranchée pour l'instant."
+ },
+ "signaux": [
+  "verdict incertain"
+ ],
+ "facts": "Arôme : Miso (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +0 %, scénario haut +23 %, scénario bas -18 % (fourchette à 80 %).\nDans 3 mois : -2 % ; direction non tranchée, confiance incertaine.\nHausse en cours depuis 2026-02 : verdict de durabilité « incertain » (probabilité durable 51 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 84.1,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -4,19 +4,18 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 59,
+  "buzz_score": 49,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Le safran, en famille épice, n'a pas été observé dans les tendances de recherche de l'arôme.",
-  "evolution_explanation": "La dynamique actuelle du safran est difficile à évaluer car il n'y a pas suffisamment de données pour conclure. Les recherches sont trop limitées pour déterminer une tendance.",
-  "business_opportunity": "Hypothèse : La présence du safran dans les produits de rayon pourrait potentiellement augmenter la visibilité de l'arôme, en particulier dans les produits de confiserie et de préparation de plats. Cela pourrait également favoriser la croissance des ventes de produits contenant ce safran.",
-  "recommendation": "Hypothèse : Givaudan pourrait envisager une campagne marketing spécifique autour de l'arôme safran, en particulier dans les produits de confiserie et de préparation de plats, pour maximiser sa visibilité et sa rentabilité.",
+  "trend_summary": "Safran : difficile à évaluer (trop peu de recherches)",
+  "evolution_explanation": "Le volume de recherche Google Trends est trop faible pour justifier une tendance fiable. De plus, les vues Wikipédia baissent globalement, ce qui ne permet pas de conclure sur une évolution positive.",
+  "business_opportunity": "Hypothèse : la présence de l'arôme dans divers types de produits et la visibilité médiatique suggèrent qu'il pourrait devenir plus populaire dans le futur, offrant à Givaudan des opportunités de développement.",
+  "recommendation": "Compléter la veille sur l'arôme safran avant toute décision stratégique.",
   "key_drivers": [
-    "28% de présence dans les sauces et condiments",
-    "20% dans les confiseries",
-    "20% dans les plats préparés et produits traiteur",
-    "20% dans les boissons"
+    "51 produits en rayon, 36 marques et 15 pays indiquent une présence limitée mais diversifiée de l'arôme.",
+    "28 articles de presse, 399 posts sur les réseaux et 31 710 vues YouTube montrent une certaine attention médiatique, mais insuffisante pour établir une tendance claire.",
+    "Le buzz score de 49/100 signale que l'arôme est plus visible que 49 % des autres arômes, ce qui pourrait suggérer un potentiel de croissance."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -51,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 18.9,
+  "llm_seconds": 80.3,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

@@ -4,18 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -7.4,
-  "buzz_score": 85,
+  "buzz_score": 81,
   "trend_score": 55,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Gingembre est stable, installé dans le portefeuille.",
-  "evolution_explanation": "Les données montrent une tendance stable, avec une irrégularité faible. La croissance des recherches et les médias favorables indiquent une installation continue du produit.",
-  "business_opportunity": "Hypothèse : L'augmentation des médias et les recherches favorables pourraient potentiellement signifier une augmentation future des ventes.",
-  "recommendation": "Maintenir l'arôme dans le portefeuille pour une installation continue et une croissance future.",
+  "trend_summary": "Gingembre, arôme stable, ne montre ni hausse ni baisse marquée sur les trois derniers mois.",
+  "evolution_explanation": "La dynamique actuelle du gingembre est stable, ce qui est justifié par une recherche Google en baisse de -7 % sur 3 mois, sans signe de nouvelle tendance.",
+  "business_opportunity": "Hypothèse : Le gingembre reste un arôme installé, mais il pourrait être intéressant de surveiller sa présence dans les plats préparés et les boissons, où il est respectivement le 1er et le 2e type de produits concernés.",
+  "recommendation": "Maintenir le gingembre dans le portefeuille et surveiller sa présence dans les plats préparés et les boissons.",
   "key_drivers": [
-    "Recherches stables sur les 3 derniers mois",
-    "Attention des médias comparée aux 102 arômes",
-    "Buzz score élevé (85/100)"
+    "Les recherches Google ont diminué de -7 % sur 3 mois, indiquant une irrégularité dans la dynamique du gingembre.",
+    "Le marché du gingembre compte 1 081 produits en rayon, 578 marques et 59 pays, ce qui suggère une présence établie mais pas explosive.",
+    "Le buzz score du gingembre est de 81/100, ce qui le rend plus visible que 81 % des autres arômes.",
+    "Le trend score est de 55/100, ce qui signifie que les recherches sont plus dynamiques que 55 % des autres arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 15.0,
+  "llm_seconds": 87.9,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

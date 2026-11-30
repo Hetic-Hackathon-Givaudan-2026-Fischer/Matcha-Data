@@ -43,6 +43,15 @@ class Settings:
     pinterest_interests: tuple = ("food_and_drinks",)
     # Google Trends automatique (pytrends) : zones « ZONE:langue » ; WORLD = monde entier
     google_trends_zones: tuple = (("WORLD", "en"), ("FR", "fr"))
+    # Sources désactivées (ni collectées, ni signalées en alerte), ex. « gdelt » si l'adresse IP est bloquée
+    disabled_sources: tuple = ()
+    # Reddit : application gratuite de type « script » (https://www.reddit.com/prefs/apps)
+    reddit_client_id: str = ""
+    reddit_client_secret: str = ""
+    # Engagement pris auprès de Reddit : aucun post gardé plus de N jours (les indicateurs n'utilisent que 30 jours)
+    reddit_retention_days: int = 30
+    reddit_username: str = ""        # compte Reddit du projet (format d'identification exigé par Reddit)
+    reddit_via_devvit: bool = False  # comptages envoyés par l'application Devvit (pas d'identifiants API)
 
     @property
     def user_agent(self) -> str:
@@ -82,4 +91,10 @@ def load_settings(env_file: Path | None = None) -> Settings:
         pinterest_trend_types=tuple(_list(os.getenv("PINTEREST_TREND_TYPES", "growing"))),
         pinterest_interests=tuple(_list(os.getenv("PINTEREST_INTERESTS", "food_and_drinks"))),
         google_trends_zones=tuple(tuple(z.split(":", 1)) for z in _list(os.getenv("GOOGLE_TRENDS_ZONES", "WORLD:en,FR:fr"))),
+        disabled_sources=tuple(x.lower() for x in _list(os.getenv("DISABLED_SOURCES", ""))),
+        reddit_client_id=os.getenv("REDDIT_CLIENT_ID", ""),
+        reddit_client_secret=os.getenv("REDDIT_CLIENT_SECRET", ""),
+        reddit_retention_days=int(os.getenv("REDDIT_RETENTION_DAYS", "30") or 30),
+        reddit_username=os.getenv("REDDIT_USERNAME", ""),
+        reddit_via_devvit=os.getenv("REDDIT_VIA_DEVVIT", "false").strip().lower() in ("1", "true", "oui", "yes"),
     )

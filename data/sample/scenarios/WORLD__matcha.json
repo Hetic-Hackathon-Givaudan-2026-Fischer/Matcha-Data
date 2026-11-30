@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "matcha",
+ "aroma_name": "Matcha",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.32613,
+  "central": 0.013207,
+  "bas": -0.296405
+ },
+ "textes": {
+  "haut": "Le matcha progresserait de +33 % sur un an ; ce scénario suppose une forte reprise des recherches.",
+  "central": "Le matcha progresserait de +1 % sur un an ; ce scénario suppose une stabilisation des recherches.",
+  "bas": "Le matcha reculerait de -30 % sur un an ; ce scénario suppose une dégradation des recherches.",
+  "a_surveiller": "Les recherches progresseraient de +3 % dans 3 mois, avec une direction non tranchée et une confiance incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Matcha (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +33 %, scénario bas -30 % (fourchette à 80 %).\nDans 3 mois : +3 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 101.9,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

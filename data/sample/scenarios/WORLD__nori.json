@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "nori",
+ "aroma_name": "Nori",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.170794,
+  "central": 0.003073,
+  "bas": -0.157141
+ },
+ "textes": {
+  "haut": "Le nori progresserait de +17 % sur un an ; ce scénario suppose une augmentation continue des recherches.",
+  "central": "Le nori maintiendrait son intérêt stable sur un an, avec +0 % ; ce scénario suppose une stagnation des recherches.",
+  "bas": "Le nori reculerait de -16 % sur un an ; ce scénario suppose un recul des recherches.",
+  "a_surveiller": "Les recherches progresseraient de +3 % dans 3 mois, mais la direction n'est pas tranchée et la confiance est incertaine, penchent vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Nori (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +0 %, scénario haut +17 %, scénario bas -16 % (fourchette à 80 %).\nDans 3 mois : +3 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 76.0,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

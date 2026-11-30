@@ -16,11 +16,17 @@ dependencies = [
     "langdetect>=1.0.9",
     "datasketch>=2.0,<3",
     "pytrends>=4.9",            # Google Trends, bibliothèque non officielle
+    "psutil>=5.9",              # rédaction IA : ne pas lancer deux générations en même temps
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "respx>=0.21"]
-spike = ["scikit-learn>=1.5", "fastapi>=0.110", "uvicorn[standard]>=0.29", "pandas>=2"]
+spike = ["scikit-learn>=1.5", "fastapi>=0.110", "uvicorn[standard]>=0.29", "pandas>=2", "pyarrow>=15"]
+# benchmark V3 (facultatif : sans eux, le benchmark compare les modèles scikit-learn seulement)
+benchmark = ["lightgbm>=4", "xgboost>=2", "catboost>=1.2"]
+# V4 et prévision (flavortrends v4 / forecast) : Chronos (modèle de fondation open source, sur processeur),
+# lissage exponentiel et Theta ; facultatif pour l'API et le site, qui lisent les résultats publiés
+foundation = ["torch>=2.4", "chronos-forecasting>=1.5", "statsmodels>=0.14"]
 
 [project.scripts]
 flavortrends = "flavortrends.cli:main"
@@ -31,3 +37,8 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "B", "PLE"]
+# B905 : zip() tronque volontairement (lignes CSV plus courtes que l en-tete) ; strict=True y creerait des plantages
+ignore = ["E501", "B905"]

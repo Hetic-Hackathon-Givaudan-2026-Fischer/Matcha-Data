@@ -2,8 +2,8 @@
 
 - **Identifiant** : `kimchi`
 - **Famille aromatique** : fermente
-- **Types de produits** : Plats préparés et produits traiteur (75 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Plats préparés et produits traiteur (80 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -12,23 +12,23 @@
 - Recherches Google vs la même période l'an dernier : n.d.
 - Irrégularité de la courbe (volatilité sur 26 semaines) : n.d. (0 = régulière)
 - Wikipédia, croissance sur 12 mois relative aux autres arômes : -18 points
-- Produits Open Food Facts citant l'arôme : 69 produits, 48 marques, 24 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 14 dans la presse, 91 sur les réseaux (YouTube, Bluesky) ; 2 904 vues YouTube
+- Produits Open Food Facts citant l'arôme : 100 produits, 66 marques, 29 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 42 dans la presse, 618 sur les réseaux (YouTube, Bluesky) ; 717 288 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Volume de recherche trop faible pour conclure
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-12 : « Why Koreans eat boiled pork with fresh kimchi — and what it does to the body »
-- [google_news] 2026-11-11 : « Chew This!: Kimchi Fried Rice with Fried Egg »
-- [google_news] 2026-11-10 : « Daesang launches Jongga ‘Bossam Geotjeori’ kimchi for meat pairings »
-- [google_news] 2026-11-10 : « ABS-CBN News. . Kimchi is more than a Korean staple. Find out how fermented foods may support gut health and influence the immune system. #Sciencewise »
-- [youtube] 2026-11-10 : « Kimchi Instant Ramen with Pork & Egg | Easy Korean Ramen Recipe »
-- [google_news] 2026-11-10 : « Kimchi vs. Sauerkraut: Which Is Better for Your Gut Health? »
+- [google_news] 2026-11-23 : « Kimchi, Eggs, and Leftover Potatoes Make an Unexpected Breakfast - but the Flavor Combination Has an Advantage »
+- [google_news] 2026-11-23 : « In Maine, Making Kimchi Builds Community Resilience Ahead of Winter »
+- [google_news] 2026-11-23 : « You Can Now Get Fresh Kimchi, Kimchi Balls and Ice-Cream-Topped Hotteok at Prahran Market »
+- [google_news] 2026-11-23 : « Big Mama Lee Hye-jung shares low-carb green onion kimchi recipe »
+- [google_news] 2026-11-22 : « Kimchi Day marked in Los Angeles after City Council proclamation »
+- [youtube] 2026-11-22 : « Gochujang Pork Belly Recipe | Easy Samgyupsal at Home #cooking #food #recipe »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

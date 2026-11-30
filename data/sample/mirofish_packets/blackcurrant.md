@@ -2,8 +2,8 @@
 
 - **Identifiant** : `blackcurrant`
 - **Famille aromatique** : fruits_rouges
-- **Types de produits** : Boissons (40 %), Confiseries (24 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Boissons (37 %), Confiseries (24 %), Céréales et produits du petit-déjeuner (14 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -11,20 +11,24 @@
 - Recherches Google (13 dernières semaines vs les 13 précédentes) : n.d.
 - Recherches Google vs la même période l'an dernier : n.d.
 - Irrégularité de la courbe (volatilité sur 26 semaines) : n.d. (0 = régulière)
-- Wikipédia, croissance sur 12 mois relative aux autres arômes : +2 points
-- Produits Open Food Facts citant l'arôme : 243 produits, 135 marques, 33 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 1 dans la presse, 14 sur les réseaux (YouTube, Bluesky) ; 1 201 vues YouTube
+- Wikipédia, croissance sur 12 mois relative aux autres arômes : +1 points
+- Produits Open Food Facts citant l'arôme : 429 produits, 231 marques, 47 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 6 dans la presse, 94 sur les réseaux (YouTube, Bluesky) ; 33 080 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Volume de recherche trop faible pour conclure
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-10 : « Hotel owner’s blackcurrant preserve scores perfect 30 at World Jam Festival »
-- [youtube] 2026-11-07 : « Les premiers gestes de la transformation du cassis | Saveurs Équatoriales »
+- [youtube] 2026-11-23 : « Expensive but worth it helped my throat quickly »
+- [youtube] 2026-11-21 : « 🍦 Dairy Day Blackcurrant Ice Cream Cone | Crispy Waffle Cone ✨ »
+- [youtube] 2026-11-21 : « Blackcurrant flavored Okky Jelly Candy fell into the mud. #shorts #fypシ #fypシ゚ #trending #viral »
+- [youtube] 2026-11-20 : « On goûte le cassis : une saveur légère et surprenante #shorts »
+- [youtube] 2026-11-19 : « Skittle challenge!!! #skittles #orange #yellow #lemon #purple #blackcurrant #flavor #squishies »
+- [youtube] 2026-11-18 : « KOPI BLACKCURRANT JUICEEE »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

@@ -40,6 +40,20 @@ def test_indicateurs_rangs_relatifs():
     assert analyst.compute_indicators(faible, pop + [faible])["trend_score"] is None
 
 
+def test_faits_sans_etiquette_recopiable_et_complements_ecrits():
+    # ce que le contrôle refuse dans un texte client ne doit pas figurer dans les faits (sinon le LLM le recopie)
+    pop = [trend("a", press=0, social=0, yt=0, growth=-10), trend("b", press=5, social=5, yt=5, growth=0),
+           trend("c", press=50, social=500, yt=10**6, growth=40)]
+    for t in pop:
+        ind = analyst.compute_indicators(t, pop)
+        facts = analyst.facts_text(t, ind)
+        assert not analyst.PROMPT_LEAK.search(facts), analyst.PROMPT_LEAK.search(facts).group(0)
+        # « moins visible que X % » est juste : X doit être dans les faits pour ne pas passer pour une invention
+        assert analyst.unsupported_numbers(f"moins visible que {100 - ind['buzz_score']} %", facts) == []
+    msgs = analyst.build_messages("faits", "complete")
+    assert "statut calculé" not in msgs[1]["content"].lower()
+
+
 def test_controle_anti_invention():
     facts = "Recherches : +27 % sur 3 mois ; 50 327 vues YouTube ; pic 3.8 fois"
     assert analyst.unsupported_numbers("Hausse de 27 %, 50 327 vues, pic de 3,8.", facts) == []
@@ -60,6 +74,11 @@ def test_controles_qualite():
                "business_opportunity": "Given the stable trend there is an opportunity.",
                "recommendation": "Givaudan should continue to focus on developing new products."}
     assert any("français" in p for p in analyst.quality_problems(anglais, ind, facts))
+    # cause extérieure inventée (cas réel, basilic, 12/11) ; une explication tirée des données reste permise
+    recession = {**ok, "evolution_explanation": "La baisse reflète une récession des projets en cours."}
+    assert any("extérieures" in p for p in analyst.quality_problems(dict(recession), ind, facts))
+    volume = {**ok, "evolution_explanation": "La dynamique est difficile à évaluer en raison du faible volume."}
+    assert analyst.quality_problems(dict(volume), ind, facts) == []
     invente = {**ok, "key_drivers": ["45 % de hausse"]}
     assert any("45" in p for p in analyst.quality_problems(invente, ind, facts))
     # fuite de prompt réelle (thym, 12/11) et étiquettes internes recopiées
@@ -105,3 +124,38 @@ def test_routes_api_sans_llm(monkeypatch):
     assert r["generated_by"] == "fallback" and r["trend_status"] == "exploding"
     assert c.get("/api/v1/trends/inconnu/insight").status_code == 404
     assert c.get("/api/v1/trends/curry/insight?focus=nimporte").status_code == 422
+
+
+def test_refresh_repete_ne_relance_pas_l_ia(monkeypatch, tmp_path):
+    """Protection de l'API publique : refresh=true répété ne doit pas relancer Ollama avant 10 minutes."""
+    monkeypatch.setattr(analyst, "CACHE_DIR", tmp_path)
+    t = trend("curry", status="En hausse : probablement passager (buzz)", spike=3.8, v2=13)
+    (tmp_path / "curry__complete.json").write_text(
+        '{"trend_id": "curry", "data_generated_at": "2026-11-12", "model": "%s", "trend_summary": "cache"}'
+        % analyst.LLM_MODEL, encoding="utf-8")
+    appels = []
+    monkeypatch.setattr(analyst, "call_llm", lambda m: appels.append(1) or ({}, ""))
+    r = analyst.insight(t, [t], "2026-11-12", refresh=True)
+    assert r["cached"] and r["refresh_ignored"] and not appels
+
+
+def test_ia_occupee_repli_immediat(monkeypatch):
+    monkeypatch.setattr(analyst, "LLM_BUSY_WAIT", 0.01)
+    analyst._llm_lock.acquire()
+    try:
+        with pytest.raises(analyst.LLMError, match="occupé"):
+            analyst.call_llm([{"role": "user", "content": "x"}])
+    finally:
+        analyst._llm_lock.release()
+
+
+def test_erreur_interne_sans_detail(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from flavortrends import api
+
+    def boom():
+        raise RuntimeError("postgresql://utilisateur@hote-secret:5432")
+    monkeypatch.setattr(api, "_data", boom)
+    r = TestClient(api.app, raise_server_exceptions=False).get("/api/v1/trends")
+    assert r.status_code == 500 and "hote-secret" not in r.text

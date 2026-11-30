@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "marshmallow",
+ "aroma_name": "Guimauve",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.105275,
+  "central": 0.009866,
+  "bas": -0.058603
+ },
+ "textes": {
+  "haut": "Le guimauve progresserait de +11 % sur un an ; ce scénario suppose une reprise des recherches. Les signaux actuels indiquent une possible reprise, mais la direction reste incertaine.",
+  "central": "Le guimauve progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. Les signaux actuels ne montrent pas de direction claire.",
+  "bas": "Le guimauve reculerait de -6 % sur un an ; ce scénario suppose une décroissance des recherches. Les signaux actuels suggèrent une possible décroissance, mais la direction reste incertaine.",
+  "a_surveiller": "Dans 3 mois, les recherches progresseraient, mais la direction reste incertaine. Le verdict de durabilité serait positif, favorisant un scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Guimauve (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +11 %, scénario bas -6 % (fourchette à 80 %).\nDans 3 mois : +0 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 81.8,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

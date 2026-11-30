@@ -4,22 +4,22 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 12,
+  "buzz_score": 9,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Argousier, famille fruits rouges, est difficile à évaluer.",
-  "evolution_explanation": "Trop peu de données pour conclure. La dynamique actuelle est inconnue.",
-  "business_opportunity": "Hypothèse : La dynamique actuelle de l'arôme pourrait être influencée par la présence de produits nutritionnels et sportifs dans le marché.",
-  "recommendation": "Hypothèse : La présence de produits nutritionnels et sportifs dans le marché pourrait influencer la dynamique actuelle de l'arôme Argousier.",
+  "trend_summary": "Argousier : difficile à évaluer (trop peu de recherches).",
+  "evolution_explanation": "L'absence de données suffisantes sur les recherches Google et les vues YouTube rend difficile toute évaluation de la dynamique actuelle de l'arôme argousier.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait profiter de la relative visibilité de l'arôme argousier pour développer des produits innovants dans des segments tels que les produits nutritionnels et sportifs.",
+  "recommendation": "Compléter la veille sur l'arôme argousier avant toute décision stratégique.",
   "key_drivers": [
-    "Produits nutritionnels et sportifs : 50%",
-    "Marché : 4 produits en rayon, 3 marques, 5 pays"
+    "Trop peu de produits en rayon (5) dans notre échantillon Open Food Facts, indiquant un marché encore étroit ou un arôme de niche.",
+    "La baisse globale des vues Wikipédia (-24 % en un an) suggère une relative stabilité, mais ne permet pas de conclure.",
+    "Le buzz score élevé (9/100) par rapport aux autres arômes montre une certaine visibilité, mais pas de forte dynamique."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
-    "Peu de mentions médias et réseaux sur 30 jours : signal faible.",
     "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
   ],
   "indicator_definitions": {
@@ -50,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 13.5,
+  "llm_seconds": 73.2,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

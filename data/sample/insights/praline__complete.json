@@ -4,16 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": 6.6,
-  "buzz_score": 12,
-  "trend_score": 51,
+  "buzz_score": 17,
+  "trend_score": 52,
   "perennity_score_v2": null,
-  "confidence_level": "medium",
-  "trend_summary": "Praliné est stable, installé dans le portefeuille.",
-  "evolution_explanation": "Dynamique de la recherche stable, tendance positive mais pas de nouvelle tendance.",
-  "business_opportunity": "Hypothèse : Praliné pourrait bénéficier d'une nouvelle tendance en raison de sa présence dans les produits chocolatés.",
-  "recommendation": "Maintien de Praliné dans le portefeuille.",
+  "confidence_level": "high",
+  "trend_summary": "Le praliné maintient une dynamique stable sur le marché, avec des recherches stables sur les 3 derniers mois.",
+  "evolution_explanation": "Cette stabilité est justifiée par une recherche Google stable et une présence constante dans les produits chocolatés, représentant 74 % des types de produits où l'arôme est présent.",
+  "business_opportunity": "Hypothèse : La stabilité de la recherche et la présence constante dans les produits chocolatés suggèrent que le praliné pourrait être un arôme à maintenir dans le portefeuille, mais il pourrait être intéressant d'explorer des applications innovantes pour atténuer l'irrégularité des recherches.",
+  "recommendation": "Il est recommandé de maintenir le praliné dans le portefeuille et de surveiller attentivement les tendances pour identifier des opportunités d'innovation.",
   "key_drivers": [
-    "Chocolats et produits chocolatés représentent 76% des produits où l'arôme est présent."
+    "152 produits en rayon dans 24 pays, indiquant une large diffusion de l'arôme.",
+    "70 marques utilisant l'arôme praliné, ce qui suggère une forte adoption par les fabricants.",
+    "Une augmentation des recherches Google de 7 % sur 3 mois, malgré une baisse de 9 % par rapport à l'an dernier, soulignant une irrégularité dans la tendance.",
+    "Une présence médiatique modérée avec 5 articles de presse, 73 posts sur les réseaux et 2 463 vues YouTube sur 30 jours."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -47,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 12.0,
+  "llm_seconds": 98.6,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

@@ -4,22 +4,22 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -10.3,
-  "buzz_score": 34,
+  "buzz_score": 19,
   "trend_score": 75,
   "perennity_score_v2": null,
-  "confidence_level": "low",
-  "trend_summary": "Ail noir est stable, avec des recherches stables sur les 3 derniers mois.",
-  "evolution_explanation": "Cette stabilité est due à la faible irrégularité de la courbe des recherches, indiquant une tendance stable.",
-  "business_opportunity": "Hypothèse : L'arôme Ail noir pourrait potentiellement être un produit de niche avec une forte visibilité sur les médias.",
-  "recommendation": "Givaudan pourrait envisager une campagne de communication plus forte autour de l'arôme Ail noir, en particulier sur les médias et les réseaux sociaux, pour renforcer sa visibilité et sa présence en rayon.",
+  "confidence_level": "medium",
+  "trend_summary": "L'ail noir, arôme de la famille umami, est actuellement en stabilité, sans hausse ni baisse marquée. Les recherches sur ce produit restent stables sur les trois derniers mois.",
+  "evolution_explanation": "Cette stabilité est justifiée par la faible dynamique des recherches Google, avec une baisse de -10 % sur 3 mois, et par le faible buzz sur les médias. Les recherches Google montrent également une croissance par rapport à l'an dernier (+35 %), mais cette courbe est irrégulière.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait profiter de la croissance relative des recherches Google (+35 % par rapport à l'an dernier) pour développer des produits innovants en lien avec l'ail noir.",
+  "recommendation": "Givaudan devrait maintenir une vigilance sur les recherches Google et les médias pour anticiper toute nouvelle tendance potentielle.",
   "key_drivers": [
-    "Marché : 9 produits en rayon, 4 marques, 4 pays",
-    "Types de produits : Sauces et condiments (67%)",
-    "Médias : 4 articles de presse, 5 posts sur les réseaux, 1 940 vues YouTube"
+    "Pas de hausse marquée des recherches Google (-10 % sur 3 mois).",
+    "19 produits en rayon dans notre échantillon Open Food Facts, ce qui indique un marché encore étroit.",
+    "Le trend score de l'ail noir est de 75/100, ce qui signifie que les recherches sont plus dynamiques que 75 % des arômes.",
+    "Les vues YouTube sont de 11 884, ce qui indique une certaine visibilité du produit."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
-    "Peu de mentions médias et réseaux sur 30 jours : signal faible.",
     "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
   ],
   "indicator_definitions": {
@@ -50,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 17.4,
-  "llm_attempts": 1,
+  "llm_seconds": 164.3,
+  "llm_attempts": 2,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

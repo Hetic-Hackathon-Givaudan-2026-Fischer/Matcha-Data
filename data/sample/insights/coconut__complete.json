@@ -4,19 +4,18 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -21.2,
-  "buzz_score": 85,
-  "trend_score": 42,
+  "buzz_score": 81,
+  "trend_score": 41,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Noix de coco en baisse : 21% sur 3 mois, +4% par rapport à l'an dernier, irrégularité de la courbe : faible.",
-  "evolution_explanation": "La baisse de l'intérêt pour Noix de coco est due à la diminution des recherches sur les 3 derniers mois, reflétant une réduction des projets liés à ce produit.",
-  "business_opportunity": "Hypothèse : La hausse de l'intérêt pour Noix de coco pourrait encore durer dans les 1 ans à venir.",
-  "recommendation": "Aucun nouveau projet n'est à l'heure actuelle à l'heure de lancer sans signal de reprise.",
+  "trend_summary": "Noix de coco : en baisse — recherches en baisse sur les 3 derniers mois.",
+  "evolution_explanation": "Cette baisse est justifiée par une diminution des recherches de -21 % sur 3 mois, ce qui est une tendance significative. Les médias et les réseaux sociaux ont également réduit leur attention sur l'arôme, avec 48 articles de presse et 893 posts sur les réseaux, comparativement à d'autres arômes.",
+  "business_opportunity": "Hypothèse : La reprise de l'intérêt pour la noix de coco pourrait se produire, mais il est préférable de ne pas lancer de nouveau projet sans signal de reprise clair.",
+  "recommendation": "Il est recommandé de surveiller de près les tendances et de ne pas lancer de nouveau projet sans signal de reprise.",
   "key_drivers": [
-    "Marché : 1 801 produits en rayon, 995 marques, 89 pays",
-    "Types de produits : Biscuits et pâtisseries (15%), Glaces et desserts glacés (14%), Céréales et produits du petit-déjeuner (12%), Boissons (10%)",
-    "Médias : 19 articles de presse, 158 posts sur les réseaux, 20 641 vues YouTube",
-    "Buzz score : 85/100 (plus visible que 85% des arômes)"
+    "Les recherches Google ont diminué de -21 % sur 3 mois.",
+    "Le buzz score de 81/100 indique une attention des médias inférieure à la moyenne des arômes.",
+    "Le trend score de 41/100 montre que les recherches sont moins dynamiques que la plupart des arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -50,11 +49,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 20.0,
+  "llm_seconds": 86.4,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

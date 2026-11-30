@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "elderflower",
+ "aroma_name": "Fleur de sureau",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.321768,
+  "central": -3.3e-05,
+  "bas": -0.242043
+ },
+ "textes": {
+  "haut": "La fleur de sureau progresserait de +32 % sur un an ; ce scénario suppose une reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "central": "La fleur de sureau resterait stable sur un an, avec +0 % exactement ; ce scénario suppose une stagnation des recherches.",
+  "bas": "La fleur de sureau reculerait de -24 % sur un an ; ce scénario suppose un recul des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait."
+ },
+ "signaux": [],
+ "facts": "Arôme : Fleur de sureau (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +0 %, scénario haut +32 %, scénario bas -24 % (fourchette à 80 %).\nDans 3 mois : +8 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 112.0,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -4,17 +4,17 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 46,
+  "buzz_score": 22,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Hausse inconnue pour Sumac, avec une attention médiatique élevée mais peu de données disponibles pour évaluer la tendance.",
-  "evolution_explanation": "La hausse de Sumac semble être un phénomène médiatique, mais l'absence de données scientifiques et de recherche pertinente rend difficile l'évaluation de la tendance.",
-  "business_opportunity": "Hypothèse : La présence de Sumac dans les produits traiteur et les plats préparés pourrait potentiellement ouvrir de nouvelles opportunités de marché, notamment dans les produits de santé et les produits pour les personnes allergiques.",
-  "recommendation": "Hypothèse : Il serait utile de compléter la veille sur Sumac pour mieux comprendre sa tendance et ses implications pour le marché.",
+  "trend_summary": "Sumac, bien que présent dans 86% des produits traiteurs et plats préparés, n'a pas encore de tendance clairement établie en termes de recherches en ligne.",
+  "evolution_explanation": "Le faible volume de recherches Google et l'absence de données fiables sur les recherches en ligne rendent difficile l'évaluation de la dynamique de l'arôme. De plus, le marché est encore étroit, avec seulement 9 produits en rayon dans l'échantillon Open Food Facts.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait profiter de l'augmentation de la visibilité de l'arôme sur les réseaux sociaux pour développer des innovations et des partenariats avec des fabricants de plats préparés et produits traiteurs.",
+  "recommendation": "Compléter la veille sur l'arôme Sumac et surveiller de près les tendances de recherche en ligne et les publications médiatiques pour évaluer sa dynamique à l'avenir.",
   "key_drivers": [
-    "Volume de recherche Google Trends faible : 3 mois inconnu, 1 an inconnu, irrégularité de la courbe inconnue.",
-    "Vues YouTube en baisse : 24 % en 1 an, seule croissance relative interprétable."
+    "Le buzz sur les réseaux sociaux est élevé avec 81 posts sur les réseaux en 30 jours, mais cela ne reflète pas nécessairement une tendance forte en termes de recherches en ligne.",
+    "La présence dans 6 marques suggère une adoption progressive de l'arôme par les fabricants."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -49,11 +49,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 19.4,
+  "llm_seconds": 100.9,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

@@ -4,18 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": 3.8,
-  "buzz_score": 50,
+  "buzz_score": 43,
   "trend_score": 92,
   "perennity_score_v2": null,
   "confidence_level": "medium",
-  "trend_summary": "Ube est stable, avec une irrégularité de la courbe faible.",
-  "evolution_explanation": "Cette stabilité est due à la recherche stables sur les 3 derniers mois, indiquant une tendance continue.",
-  "business_opportunity": "Hypothèse : L'arôme Ube pourrait potentiellement s'exporter vers d'autres pays, car il est particulièrement visible et attractif.",
-  "recommendation": "Givaudan pourrait envisager de développer des produits similaires pour diversifier ses ventes et tirer profit de l'attraction de l'arôme Ube.",
+  "trend_summary": "Ube, l'arôme de la famille fruits_exotiques, maintient une tendance stable sur les trois derniers mois.",
+  "evolution_explanation": "Cette stabilité est justifiée par une recherche Google stable et peu de produits en rayon, indiquant que l'arôme reste une niche avec peu de mouvements significatifs.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait identifier de nouvelles applications pour l'arôme ube, notamment dans les produits à forte visibilité comme les boissons, pour augmenter sa présence sur le marché.",
+  "recommendation": "Givaudan devrait surveiller les tendances de recherche et les médias pour identifier des opportunités de croissance potentielle pour l'arôme ube.",
   "key_drivers": [
-    "Recherche : +4 % sur 3 mois et +42 % par rapport à l'an dernier",
-    "Buzz score : 50/100 (plus visible que 50 % des arômes)",
-    "Trend score : 92/100 (recherches plus dynamiques que 92 % des arômes)"
+    "Les recherches Google ont augmenté de 4 % sur 3 mois, mais sont restées stables par rapport à l'an dernier.",
+    "Il y a 35 produits en rayon dans 12 pays, avec 25 marques distinctes, ce qui montre une présence limitée sur le marché.",
+    "Les médias ont couvert l'arôme dans 21 articles de presse et 204 posts sur les réseaux sociaux au cours des 30 derniers jours.",
+    "Le buzz score de l'arôme est de 43/100, ce qui signifie qu'il est moins visible que 57 % des autres arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 16.6,
+  "llm_seconds": 91.2,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

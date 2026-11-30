@@ -1,0 +1,327 @@
+[
+ {
+  "question": "Quels arômes lancer en boisson en Europe ?",
+  "interpretation": {
+   "aromes": [],
+   "pays": [],
+   "region": "europe",
+   "segment": "boissons",
+   "intention": "opportunite"
+  },
+  "faits": [
+   {
+    "texte": "Fruit de la passion, Europe : « Agir maintenant » dans 4 pays (France, Royaume-Uni, Italie, Suisse) ; « Surveiller » dans 1 pays (Espagne)",
+    "flavor_id": "passion_fruit",
+    "nom": "Fruit de la passion",
+    "geo": "FR",
+    "id": 1
+   },
+   {
+    "texte": "Cerise, Europe : « Agir maintenant » dans 4 pays (Allemagne, Espagne, Italie, Suisse)",
+    "flavor_id": "cherry",
+    "nom": "Cerise",
+    "geo": "DE",
+    "id": 2
+   },
+   {
+    "texte": "Myrtille, Europe : « Agir maintenant » dans 4 pays (France, Espagne, Italie, Suisse)",
+    "flavor_id": "blueberry",
+    "nom": "Myrtille",
+    "geo": "FR",
+    "id": 3
+   },
+   {
+    "texte": "Pastèque, Europe : « Agir maintenant » dans 3 pays (Allemagne, Espagne, Italie)",
+    "flavor_id": "watermelon",
+    "nom": "Pastèque",
+    "geo": "DE",
+    "id": 4
+   },
+   {
+    "texte": "Ube, Europe : « Agir maintenant » dans 3 pays (Allemagne, Italie, Suisse)",
+    "flavor_id": "ube",
+    "nom": "Ube",
+    "geo": "DE",
+    "id": 5
+   },
+   {
+    "texte": "Jasmin, Europe : « Agir maintenant » dans 3 pays (Royaume-Uni, Italie, Suisse) ; « En recul » dans 1 pays (Allemagne)",
+    "flavor_id": "jasmine",
+    "nom": "Jasmin",
+    "geo": "GB",
+    "id": 6
+   }
+  ],
+  "reponse": "Fruit de la passion, cerise et myrtille sont recommandés pour être lancés en boisson en Europe, car ils sont classés 'Agir maintenant' dans 4 pays. La pastèque et l'ube le sont dans 3 pays, tandis que le jasmin, bien que recommandé dans 3 pays, montre une légère baisse en Allemagne.",
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "essais": 1,
+  "probleme": null,
+  "sources": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "secondes": 28.2
+ },
+ {
+  "question": "Le matcha, c'est encore le moment en France ?",
+  "interpretation": {
+   "aromes": [
+    "matcha"
+   ],
+   "pays": [
+    "FR"
+   ],
+   "region": null,
+   "segment": null,
+   "intention": "opportunite"
+  },
+  "faits": [
+   {
+    "texte": "Matcha (France) : niveau « Rien à signaler » (rien de tranché ce mois-ci)",
+    "flavor_id": "matcha",
+    "geo": "FR",
+    "nom": "Matcha",
+    "id": 1
+   },
+   {
+    "texte": "Matcha (France) : dans 3 mois, prévision +9 % par rapport aux mêmes mois un an avant, mais sans direction tranchée : le système ne peut pas dire si les recherches monteront ou baisseront (fourchette de −9 % à +31 %)",
+    "flavor_id": "matcha",
+    "geo": "FR",
+    "nom": "Matcha",
+    "id": 2
+   },
+   {
+    "texte": "Matcha (France) : dans 6 mois, prévision +7 % par rapport aux mêmes mois un an avant, mais sans direction tranchée : le système ne peut pas dire si les recherches monteront ou baisseront (fourchette de −16 % à +40 %)",
+    "flavor_id": "matcha",
+    "geo": "FR",
+    "nom": "Matcha",
+    "id": 3
+   },
+   {
+    "texte": "Matcha (France) : étape du cycle de vie « croissance » ; pour cette étape, chute de plus de 20 % des recherches l'année suivante dans 6 % des cas sur 2019-2025",
+    "flavor_id": "matcha",
+    "geo": "FR",
+    "nom": "Matcha",
+    "id": 4
+   }
+  ],
+  "reponse": "Le matcha semble encore en phase de croissance en France, mais la direction future des recherches n'est pas tranchée. Dans 3 mois, on prévoit une augmentation de 9 %, et dans 6 mois, une hausse de 7 %. Cependant, le système ne peut pas prédire s'il s'agira d'une montée ou d'une baisse. Il est également à noter que selon l'étape du cycle de vie, une chute importante des recherches est possible l'année suivante dans 6 % des cas.",
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "essais": 1,
+  "probleme": null,
+  "sources": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "secondes": 27.4
+ },
+ {
+  "question": "Quels arômes éviter aux États-Unis en ce moment ?",
+  "interpretation": {
+   "aromes": [],
+   "pays": [
+    "US"
+   ],
+   "region": null,
+   "segment": null,
+   "intention": "risque"
+  },
+  "faits": [
+   {
+    "texte": "Niveau « En recul » : Piment (États-Unis) : baisse sûre des recherches à 3 mois (-19 %) ; signal juste dans 95 % des cas sur 2019-2025",
+    "flavor_id": "chili",
+    "nom": "Piment",
+    "geo": "US",
+    "id": 1
+   },
+   {
+    "texte": "Niveau « En recul » : Rose (États-Unis) : baisse sûre des recherches à 3 mois (-19 %) ; signal juste dans 95 % des cas sur 2019-2025",
+    "flavor_id": "rose",
+    "nom": "Rose",
+    "geo": "US",
+    "id": 2
+   },
+   {
+    "texte": "Niveau « En recul » : Abricot (États-Unis) : baisse sûre des recherches à 3 mois (-18 %) ; signal juste dans 95 % des cas sur 2019-2025",
+    "flavor_id": "apricot",
+    "nom": "Abricot",
+    "geo": "US",
+    "id": 3
+   },
+   {
+    "texte": "Niveau « En recul » : Poivre noir (États-Unis) : baisse sûre des recherches à 3 mois (-13 %) ; signal juste dans 95 % des cas sur 2019-2025",
+    "flavor_id": "black_pepper",
+    "nom": "Poivre noir",
+    "geo": "US",
+    "id": 4
+   },
+   {
+    "texte": "Niveau « Prudence : buzz probable » : Ube (États-Unis) : hausse en cours depuis 2026-03, probablement passagère (probabilité d'être durable 31 %) ; signal juste dans 63 % des cas sur 2019-2025",
+    "flavor_id": "ube",
+    "nom": "Ube",
+    "geo": "US",
+    "id": 5
+   },
+   {
+    "texte": "Niveau « Agir maintenant » : Matcha (États-Unis) : hausse en cours depuis 2026-03, jugée durable (probabilité 83 %) ; signal juste dans 90 % des cas sur 2019-2025",
+    "flavor_id": "matcha",
+    "nom": "Matcha",
+    "geo": "US",
+    "id": 6
+   },
+   {
+    "texte": "Niveau « Agir maintenant » : Miel piquant (États-Unis) : hausse en cours depuis 2026-01, jugée durable (probabilité 82 %) ; signal juste dans 90 % des cas sur 2019-2025",
+    "flavor_id": "hot_honey",
+    "nom": "Miel piquant",
+    "geo": "US",
+    "id": 7
+   },
+   {
+    "texte": "États-Unis, données jusqu'à 2026-10 : 12 arômes « Agir maintenant », 10 arômes « Surveiller », 1 arômes « Prudence : buzz probable », 4 arômes « En recul »",
+    "flavor_id": null,
+    "geo": "US",
+    "id": 8
+   }
+  ],
+  "reponse": "Les arômes à éviter aux États-Unis en ce moment sont le piment, la rose et l'abricot, car ils sont en recul avec une baisse sûre des recherches à 3 mois.",
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "essais": 1,
+  "probleme": null,
+  "sources": [
+   1,
+   2,
+   3
+  ],
+  "secondes": 17.7
+ },
+ {
+  "question": "Où en est la pistache dans le monde ?",
+  "interpretation": {
+   "aromes": [
+    "pistachio"
+   ],
+   "pays": [
+    "WORLD"
+   ],
+   "region": null,
+   "segment": null,
+   "intention": "opportunite"
+  },
+  "faits": [
+   {
+    "texte": "Pistache (monde) : niveau « Rien à signaler » (rien de tranché ce mois-ci)",
+    "flavor_id": "pistachio",
+    "geo": "WORLD",
+    "nom": "Pistache",
+    "id": 1
+   },
+   {
+    "texte": "Pistache (monde) : dans 3 mois, prévision −7 % par rapport aux mêmes mois un an avant, mais sans direction tranchée : le système ne peut pas dire si les recherches monteront ou baisseront (fourchette de −17 % à +6 %)",
+    "flavor_id": "pistachio",
+    "geo": "WORLD",
+    "nom": "Pistache",
+    "id": 2
+   },
+   {
+    "texte": "Pistache (monde) : dans 6 mois, prévision −10 % par rapport aux mêmes mois un an avant, mais sans direction tranchée : le système ne peut pas dire si les recherches monteront ou baisseront (fourchette de −26 % à +12 %)",
+    "flavor_id": "pistachio",
+    "geo": "WORLD",
+    "nom": "Pistache",
+    "id": 3
+   },
+   {
+    "texte": "Pistache (monde) : étape du cycle de vie « croissance » ; pour cette étape, chute de plus de 20 % des recherches l'année suivante dans 6 % des cas sur 2019-2025",
+    "flavor_id": "pistachio",
+    "geo": "WORLD",
+    "nom": "Pistache",
+    "id": 4
+   }
+  ],
+  "reponse": "La pistache se trouve dans la phase de croissance dans le monde [F4]. Cette phase est associée à une baisse des recherches de plus de 20 % l'année suivante dans 6 % des cas sur la période 2019-2025 [F4]. Dans 3 mois, la prévision est une baisse de 7 %, mais sans direction tranchée [F2]. Dans 6 mois, la prévision est une baisse de 10 %, également sans direction tranchée [F3]. Cependant, le système ne peut pas prédire si les recherches monteront ou baisseront [F2][F3].",
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "essais": 1,
+  "probleme": null,
+  "sources": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "secondes": 38.2
+ },
+ {
+  "question": "Quelles opportunités en Asie-Pacifique pour les produits laitiers ?",
+  "interpretation": {
+   "aromes": [],
+   "pays": [],
+   "region": "asie_pacifique",
+   "segment": "laitier",
+   "intention": "opportunite"
+  },
+  "faits": [
+   {
+    "texte": "Mangue, Asie-Pacifique : « Agir maintenant » dans 4 pays (Japon, Corée du Sud, Inde, Australie)",
+    "flavor_id": "mango",
+    "nom": "Mangue",
+    "geo": "JP",
+    "id": 1
+   },
+   {
+    "texte": "Abricot, Asie-Pacifique : « Agir maintenant » dans 3 pays (Japon, Corée du Sud, Australie) ; « En recul » dans 1 pays (Inde)",
+    "flavor_id": "apricot",
+    "nom": "Abricot",
+    "geo": "JP",
+    "id": 2
+   },
+   {
+    "texte": "Fruit de la passion, Asie-Pacifique : « Agir maintenant » dans 2 pays (Japon, Australie) ; « Surveiller » dans 1 pays (Thaïlande) ; « En recul » dans 1 pays (Corée du Sud)",
+    "flavor_id": "passion_fruit",
+    "nom": "Fruit de la passion",
+    "geo": "JP",
+    "id": 3
+   },
+   {
+    "texte": "Kiwi, Asie-Pacifique : « Agir maintenant » dans 2 pays (Japon, Australie)",
+    "flavor_id": "kiwi",
+    "nom": "Kiwi",
+    "geo": "JP",
+    "id": 4
+   },
+   {
+    "texte": "Jalapeño, Asie-Pacifique : « Agir maintenant » dans 1 pays (Japon) ; « Surveiller » dans 1 pays (Australie)",
+    "flavor_id": "jalapeno",
+    "nom": "Jalapeño",
+    "geo": "JP",
+    "id": 5
+   },
+   {
+    "texte": "Ube, Asie-Pacifique : « Agir maintenant » dans 1 pays (Australie) ; « Surveiller » dans 1 pays (Japon)",
+    "flavor_id": "ube",
+    "nom": "Ube",
+    "geo": "AU",
+    "id": 6
+   }
+  ],
+  "reponse": "Mangue [F1], Abricot [F2] et Fruit de la passion [F3] montrent des opportunités en Asie-Pacifique. Le Mangue nécessite d'agir maintenant dans 4 pays (Japon, Corée du Sud, Inde, Australie) [F1]. L'Abricot nécessite également d'agir maintenant dans 3 pays (Japon, Corée du Sud, Australie) et en recul dans 1 pays (Inde) [F2]. Le Fruit de la passion doit être surveillé dans 1 pays (Thaïlande) et en recul dans 1 pays (Corée du Sud) [F3].",
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "essais": 2,
+  "probleme": null,
+  "sources": [
+   1,
+   2,
+   3
+  ],
+  "secondes": 56.9
+ }
+]

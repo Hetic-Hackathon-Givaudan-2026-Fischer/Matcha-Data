@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "kiwi",
+ "aroma_name": "Kiwi",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.169914,
+  "central": 0.008736,
+  "bas": -0.141682
+ },
+ "textes": {
+  "haut": "Le kiwi progresserait de +17 % sur un an ; ce scénario suppose une forte reprise des recherches.",
+  "central": "Le kiwi progresserait de +1 % sur un an ; ce scénario suppose une stabilisation des recherches.",
+  "bas": "Le kiwi reculerait de -14 % sur un an ; ce scénario suppose un ralentissement des recherches.",
+  "a_surveiller": "Les signaux actuels penchent vers un scénario central à court terme."
+ },
+ "signaux": [],
+ "facts": "Arôme : Kiwi (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +17 %, scénario bas -14 % (fourchette à 80 %).\nDans 3 mois : +14 % ; direction hausse, confiance sûre.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 89.4,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

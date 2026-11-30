@@ -2,8 +2,8 @@
 
 - **Identifiant** : `sriracha`
 - **Famille aromatique** : epice
-- **Types de produits** : Sauces et condiments (68 %), Plats préparés et produits traiteur (15 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Sauces et condiments (71 %), Plats préparés et produits traiteur (12 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -12,20 +12,23 @@
 - Recherches Google vs la même période l'an dernier : +0 %
 - Irrégularité de la courbe (volatilité sur 26 semaines) : 0.16 (0 = régulière)
 - Wikipédia, croissance sur 12 mois relative aux autres arômes : -1 points
-- Produits Open Food Facts citant l'arôme : 49 produits, 41 marques, 22 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 3 dans la presse, 38 sur les réseaux (YouTube, Bluesky) ; 0 vues YouTube
+- Produits Open Food Facts citant l'arôme : 98 produits, 78 marques, 31 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 5 dans la presse, 233 sur les réseaux (YouTube, Bluesky) ; 21 117 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Stable
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-11 : « Sausage Wonton Cups With Sriracha Ranch Recipe »
-- [google_news] 2026-11-08 : « Il n'y a pas que le Tabasco dans la vie ! Sriracha, mojo verde... Quelques bonnes raisons de s'initier à la sauce piquante »
-- [google_news] 2026-11-08 : « McDonald's Chicken Breakfast Wrap Adding Sriracha Chili Sauce & Tabasco Sauce Review + Monopoly »
+- [youtube] 2026-11-23 : « 🌶️ Spicy Veg Fried Rice with Chicken Curry | Indo-Chinese Combo Recipe 😋@… »
+- [youtube] 2026-11-23 : « Pho where the broth cooks the beef at the table »
+- [youtube] 2026-11-22 : « DEJA DE COMER ENSALADAS ABURRIDAS: Ensalada de Mango en 5 Minutos »
+- [google_news] 2026-11-22 : « Dr. Will's Sriracha Mayo lands in Tesco nationwide »
+- [youtube] 2026-11-22 : « The Sweet & Spicy Meatballs Your Holiday Table Needs! 🔥 #shorts »
+- [youtube] 2026-11-21 : « IChoose Sriracha Garlic Mushroom Jerky – Turn Up the Flavor! A kick of Sriracha and r... »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

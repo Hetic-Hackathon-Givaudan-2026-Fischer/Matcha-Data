@@ -1,0 +1,26 @@
+{
+  "episodes": 3814,
+  "episodes_termines": 3412,
+  "aromes": 99,
+  "gain_3_6_mois_apres_alerte": {
+    "mediane": -0.045,
+    "part_en_hausse": 0.442
+  },
+  "gain_3_6_mois_hasard": {
+    "mediane": -0.004,
+    "part_en_hausse": 0.494
+  },
+  "gros_pics": 4818,
+  "gros_pics_vus_avant": 0.52,
+  "gros_pics_vus_avant_hasard": 0.348,
+  "avance_mediane_sur_gros_pics": 18.0,
+  "v2_first_alert": {
+    "episodes_evalues": 3399,
+    "durables": 2233,
+    "buzz": 1166,
+    "v2_balanced_accuracy": 0.586,
+    "v2_buzz_detectes": 0.593,
+    "v1_balanced_accuracy": 0.521,
+    "v1_buzz_detectes": 0.702
+  }
+}

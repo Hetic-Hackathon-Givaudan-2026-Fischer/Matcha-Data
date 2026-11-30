@@ -1,115 +1,115 @@
 [
   {
     "flavor_id": "acai",
-    "chars": 2637,
+    "chars": 2702,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "almond",
-    "chars": 3007,
+    "chars": 2868,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "apricot",
-    "chars": 2356,
+    "chars": 2796,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "banana",
-    "chars": 2756,
+    "chars": 2785,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "barbecue",
-    "chars": 2816,
+    "chars": 2702,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "basil",
-    "chars": 2767,
+    "chars": 2764,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "bergamot",
-    "chars": 2330,
+    "chars": 2724,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "black_garlic",
-    "chars": 2988,
+    "chars": 2721,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "black_pepper",
-    "chars": 2732,
+    "chars": 2802,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "black_sesame",
-    "chars": 3070,
+    "chars": 3008,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "blackcurrant",
-    "chars": 2429,
+    "chars": 2830,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "blood_orange",
-    "chars": 2283,
+    "chars": 2733,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "blueberry",
-    "chars": 2776,
+    "chars": 2855,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "bubble_tea",
-    "chars": 2877,
+    "chars": 2682,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "calamansi",
-    "chars": 2495,
+    "chars": 2865,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "cardamom",
-    "chars": 2477,
+    "chars": 2762,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "chai",
-    "chars": 2619,
+    "chars": 2559,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "chamomile",
-    "chars": 2326,
+    "chars": 2714,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "cheesecake",
-    "chars": 2806,
+    "chars": 2903,
     "quality_ok": true,
     "issues": []
   },
@@ -121,493 +121,493 @@
   },
   {
     "flavor_id": "chili",
-    "chars": 2848,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "chocolate",
-    "chars": 2844,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "cinnamon",
-    "chars": 2813,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "coconut",
-    "chars": 2822,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "coffee",
-    "chars": 2642,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "coriander",
-    "chars": 2440,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "cotton_candy",
-    "chars": 2641,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "cranberry",
-    "chars": 2860,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "cucumber",
-    "chars": 2286,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "curry",
-    "chars": 2974,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "dill",
-    "chars": 2755,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "dragon_fruit",
-    "chars": 2463,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "dulce_de_leche",
-    "chars": 2166,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "elderflower",
-    "chars": 2387,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "fig",
-    "chars": 2801,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "ginger",
-    "chars": 2754,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "gochujang",
-    "chars": 2352,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "grapefruit",
-    "chars": 2237,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "green_apple",
-    "chars": 2797,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "guava",
-    "chars": 2400,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "harissa",
-    "chars": 2485,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "hazelnut",
-    "chars": 2614,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "hibiscus",
-    "chars": 2574,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "hojicha",
-    "chars": 2536,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "honey",
-    "chars": 2732,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "hot_honey",
-    "chars": 2707,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "jalapeno",
-    "chars": 2901,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "jasmine",
-    "chars": 2539,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "kimchi",
-    "chars": 2893,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "kiwi",
-    "chars": 2591,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "lavender",
-    "chars": 2529,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "lemon",
-    "chars": 2866,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "lemongrass",
-    "chars": 2494,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "lime",
-    "chars": 2800,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "lychee",
-    "chars": 2689,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "mango",
-    "chars": 2702,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "maple",
-    "chars": 2715,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "marshmallow",
-    "chars": 2858,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "matcha",
-    "chars": 2772,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "melon",
-    "chars": 2715,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "mint",
-    "chars": 2725,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "miso",
-    "chars": 2682,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "mojito",
-    "chars": 2284,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "nori",
-    "chars": 2306,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "orange_blossom",
-    "chars": 2323,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "pandan",
-    "chars": 2592,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "passion_fruit",
-    "chars": 2729,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "peach",
-    "chars": 2694,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "peanut_butter",
-    "chars": 2784,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "pear",
-    "chars": 2638,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "pickle",
-    "chars": 2807,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "pineapple",
-    "chars": 2699,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "pistachio",
-    "chars": 2818,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "pomegranate",
-    "chars": 2725,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "praline",
-    "chars": 2140,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "pumpkin_spice",
-    "chars": 2787,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "raspberry",
-    "chars": 2798,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "rose",
-    "chars": 2820,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "rosemary",
-    "chars": 2282,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "saffron",
-    "chars": 2876,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "salt_vinegar",
-    "chars": 2560,
-    "quality_ok": true,
-    "issues": []
-  },
-  {
-    "flavor_id": "salted_caramel",
     "chars": 2892,
     "quality_ok": true,
     "issues": []
   },
   {
+    "flavor_id": "chocolate",
+    "chars": 2777,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "cinnamon",
+    "chars": 2769,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "coconut",
+    "chars": 2887,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "coffee",
+    "chars": 2706,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "coriander",
+    "chars": 2967,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "cotton_candy",
+    "chars": 2691,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "cranberry",
+    "chars": 2783,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "cucumber",
+    "chars": 2725,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "curry",
+    "chars": 2947,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "dill",
+    "chars": 2806,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "dragon_fruit",
+    "chars": 2673,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "dulce_de_leche",
+    "chars": 2816,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "elderflower",
+    "chars": 2795,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "fig",
+    "chars": 2826,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "ginger",
+    "chars": 2755,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "gochujang",
+    "chars": 2859,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "grapefruit",
+    "chars": 2629,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "green_apple",
+    "chars": 2895,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "guava",
+    "chars": 2577,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "harissa",
+    "chars": 2788,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "hazelnut",
+    "chars": 2818,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "hibiscus",
+    "chars": 2566,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "hojicha",
+    "chars": 2739,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "honey",
+    "chars": 2699,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "hot_honey",
+    "chars": 2683,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "jalapeno",
+    "chars": 2977,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "jasmine",
+    "chars": 2732,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "kimchi",
+    "chars": 2908,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "kiwi",
+    "chars": 2663,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "lavender",
+    "chars": 2756,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "lemon",
+    "chars": 2799,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "lemongrass",
+    "chars": 2866,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "lime",
+    "chars": 2793,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "lychee",
+    "chars": 2758,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "mango",
+    "chars": 2703,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "maple",
+    "chars": 2752,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "marshmallow",
+    "chars": 2731,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "matcha",
+    "chars": 2728,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "melon",
+    "chars": 2687,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "mint",
+    "chars": 2723,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "miso",
+    "chars": 2763,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "mojito",
+    "chars": 2644,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "nori",
+    "chars": 2711,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "orange_blossom",
+    "chars": 2857,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "pandan",
+    "chars": 2768,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "passion_fruit",
+    "chars": 2711,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "peach",
+    "chars": 2762,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "peanut_butter",
+    "chars": 2753,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "pear",
+    "chars": 2591,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "pickle",
+    "chars": 2744,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "pineapple",
+    "chars": 2683,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "pistachio",
+    "chars": 2920,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "pomegranate",
+    "chars": 2710,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "praline",
+    "chars": 2776,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "pumpkin_spice",
+    "chars": 2858,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "raspberry",
+    "chars": 2770,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "rose",
+    "chars": 2755,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "rosemary",
+    "chars": 2790,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "saffron",
+    "chars": 2931,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "salt_vinegar",
+    "chars": 2746,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
+    "flavor_id": "salted_caramel",
+    "chars": 2824,
+    "quality_ok": true,
+    "issues": []
+  },
+  {
     "flavor_id": "sea_buckthorn",
-    "chars": 2563,
+    "chars": 3117,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "shiso",
-    "chars": 2447,
+    "chars": 2890,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "sichuan_pepper",
-    "chars": 2473,
+    "chars": 2985,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "speculoos",
-    "chars": 2869,
+    "chars": 2867,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "sriracha",
-    "chars": 2492,
+    "chars": 2705,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "strawberry",
-    "chars": 2694,
+    "chars": 2927,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "sumac",
-    "chars": 2528,
+    "chars": 2844,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "tamarind",
-    "chars": 2961,
+    "chars": 2755,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "thyme",
-    "chars": 2594,
+    "chars": 2796,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "tiramisu",
-    "chars": 2831,
+    "chars": 2820,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "tonka",
-    "chars": 2442,
+    "chars": 2810,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "truffle",
-    "chars": 2993,
+    "chars": 2957,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "turmeric",
-    "chars": 2709,
+    "chars": 2733,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "ube",
-    "chars": 2627,
+    "chars": 2665,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "vanilla",
-    "chars": 2828,
+    "chars": 2841,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "violet",
-    "chars": 2786,
+    "chars": 2759,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "wasabi",
-    "chars": 2668,
+    "chars": 2761,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "watermelon",
-    "chars": 2720,
+    "chars": 2791,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "yuzu",
-    "chars": 2263,
+    "chars": 2625,
     "quality_ok": true,
     "issues": []
   },
   {
     "flavor_id": "zaatar",
-    "chars": 2674,
+    "chars": 3027,
     "quality_ok": true,
     "issues": []
   }

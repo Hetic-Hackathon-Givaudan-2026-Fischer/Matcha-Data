@@ -4,17 +4,19 @@
   "trend_status": "exploding",
   "trend_status_reason": "hausse soudaine : le pic récent atteint 3.8 fois la moyenne",
   "growth_rate": 27.0,
-  "buzz_score": 92,
+  "buzz_score": 84,
   "trend_score": 99,
-  "perennity_score_v2": 13,
+  "perennity_score_v2": 2,
   "confidence_level": "high",
-  "trend_summary": "Curry, en forte hausse soudaine, atteint 3.8 fois la moyenne.",
-  "evolution_explanation": "Cette dynamique s'explique par une augmentation rapide des recherches, reflétant probablement une attention croissante des médias et une forme typique d'un buzz.",
-  "business_opportunity": "Hypothèse : Prudence avant d'investir ; surveiller si l'intérêt tient dans les prochains mois.",
-  "recommendation": "Surveiller les tendances et les médias pour détecter si l'intérêt persiste.",
+  "trend_summary": "Curry a connu une hausse soudaine, atteignant 3,8 fois sa moyenne, ce qui ressemble à un buzz passager.",
+  "evolution_explanation": "Cette dynamique est justifiée par une forte présence médiatique (+65 articles de presse, +918 posts sur les réseaux sociaux, +420 771 vues sur YouTube) et une forte demande de recherche (+27% sur 3 mois, +56% par rapport à l'an dernier). Cependant, la courbe de recherche est irrégulière et le modèle V2 donne seulement 2/100 de chances que cette hausse dure un an, indiquant une probable nature de mode.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait profiter de cette tendance en renforçant sa présence dans les plats préparés et les sauces, en s'assurant de suivre les médias pour capitaliser sur les moments forts.",
+  "recommendation": "Surveiller attentivement la dynamique du marché et les médias pour confirmer si le buzz persiste dans les prochains mois avant de prendre des décisions d'investissement.",
   "key_drivers": [
-    "Buzz score : 92/100",
-    "Trend score : 99/100"
+    "La présence médiatique est très forte avec 65 articles de presse et 918 posts sur les réseaux sociaux en 30 jours.",
+    "Les recherches sont très dynamiques avec un score de 99/100 par rapport aux autres arômes.",
+    "Le marché de l'arôme curry compte 558 produits en rayon et 329 marques dans 45 pays.",
+    "Les plats préparés et produits traiteur sont les types de produits les plus courants (44%)."
   ],
   "data_limitations": [
     "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
@@ -47,11 +49,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 12.5,
+  "llm_seconds": 112.3,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

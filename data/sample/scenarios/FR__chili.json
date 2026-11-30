@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "chili",
+ "aroma_name": "Piment",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.219486,
+  "central": 0.006052,
+  "bas": -0.219965
+ },
+ "textes": {
+  "haut": "Le piment progresserait de +22 % sur un an ; ce scénario suppose une reprise des recherches. Les signaux actuels penchent vers une amélioration de l'intérêt pour l'arôme.",
+  "central": "Le piment progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. Les signaux actuels indiquent une stabilité de l'intérêt pour l'arôme.",
+  "bas": "Le piment reculerait de -22 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. Les signaux actuels penchent vers une diminution de l'intérêt pour l'arôme.",
+  "a_surveiller": "Les recherches progresseraient et la confiance serait plus sûre dans 3 mois, penchent vers un scénario plus optimiste."
+ },
+ "signaux": [],
+ "facts": "Arôme : Piment (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +22 %, scénario bas -22 % (fourchette à 80 %).\nDans 3 mois : -20 % ; direction baisse, confiance sûre.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 98.1,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

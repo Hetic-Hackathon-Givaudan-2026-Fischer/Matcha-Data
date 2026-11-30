@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "maple",
+ "aroma_name": "Érable",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.119157,
+  "central": -0.006229,
+  "bas": -0.122974
+ },
+ "textes": {
+  "haut": "L'érable progresserait de +12 % sur un an ; ce scénario suppose une augmentation continue des recherches.",
+  "central": "L'érable reculerait de -1 % sur un an ; ce scénario suppose un intérêt qui retombe après une hausse initiale.",
+  "bas": "L'érable reculerait de -12 % sur un an ; ce scénario suppose une diminution des recherches.",
+  "a_surveiller": "Les recherches pour l'érable progresseraient de +10 % dans 3 mois ; direction hausse, confiance sûre, ce qui pencherait vers le scénario haut."
+ },
+ "signaux": [],
+ "facts": "Arôme : Érable (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -1 %, scénario haut +12 %, scénario bas -12 % (fourchette à 80 %).\nDans 3 mois : +10 % ; direction hausse, confiance sûre.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 42.0,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

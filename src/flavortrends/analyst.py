@@ -32,11 +32,15 @@ from .config import ROOT
 load_dotenv(ROOT / ".env")
 log = logging.getLogger(__name__)
 
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
+# 127.0.0.1 et non localhost : sous Windows, localhost tente d'abord IPv6 (::1) où Ollama n'écoute pas, ~2 s perdues
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen2.5:1.5b")
 LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "150"))
 CACHE_DIR = ROOT / "data" / "sample" / "insights"
 _llm_lock = threading.Lock()   # un seul appel à la fois : Ollama sur CPU sature vite
+# Protection de l'API publique : sans ça, des requêtes répétées s'accumulent et saturent le PC
+LLM_BUSY_WAIT = float(os.getenv("LLM_BUSY_WAIT", "20"))          # attente max si une génération est en cours
+REFRESH_COOLDOWN = float(os.getenv("LLM_REFRESH_COOLDOWN", "600"))  # refresh=true ignoré si la fiche a < 10 min
 
 # --------------------------------------------------------------------------- 1. indicateurs (Python)
 TREND_STATUSES = ("exploding", "emerging", "growing", "seasonal", "stable", "declining", "insufficient_data")
@@ -192,9 +196,10 @@ def facts_text(t: dict, ind: dict) -> str:
     elif v2 is not None and v2 >= 60:
         guidance += f" Le modèle V2 donne {v2}/100 de chances que la hausse dure 1 an : tendance probablement durable."
     lines = [
-        f"Arôme : {t['aroma_name']} (famille : {t['family']})",
-        f"Statut calculé (à respecter) : {STATUS_FR[ind['trend_status']]} — {ind['trend_status_reason']}",
-        f"Conclusion Data (à expliquer, ne pas contredire) : {guidance}",
+        # libellés en mots simples : le petit modèle recopie volontiers les étiquettes techniques dans son texte
+        f"Arôme : {t['aroma_name']} (famille aromatique {t['family']})",
+        f"Tendance : {STATUS_FR[ind['trend_status']]} — {ind['trend_status_reason']}",
+        f"Ce que cela signifie : {guidance}",
         f"Recherches Google (monde) : {_pct(m.get('search_growth_13w_pct'))} sur 3 mois ; "
         f"{_pct(m.get('search_growth_52w_pct'))} par rapport à l'an dernier ; irrégularité de la courbe : {vol_txt}",
         "Probabilité que la hausse dure encore dans 1 an (modèle V2) : "
@@ -206,10 +211,12 @@ def facts_text(t: dict, ind: dict) -> str:
         f"{_int(m.get('social_mentions_30d'))} posts sur les réseaux, {_int(m.get('youtube_views_30d'))} vues YouTube",
         "Buzz score = attention des médias comparée aux 102 arômes : "
         + ("inconnu" if ind["buzz_score"] is None else
-           f"{ind['buzz_score']}/100 (plus visible que {ind['buzz_score']} % des arômes)"),
+           f"{ind['buzz_score']}/100 (plus visible que {ind['buzz_score']} % des arômes, "
+           f"moins visible que {100 - ind['buzz_score']} %)"),
         "Trend score = dynamique des recherches comparée aux 102 arômes : "
         + ("inconnu" if ind["trend_score"] is None else
-           f"{ind['trend_score']}/100 (recherches plus dynamiques que {ind['trend_score']} % des arômes)"),
+           f"{ind['trend_score']}/100 (recherches plus dynamiques que {ind['trend_score']} % des arômes, "
+           f"moins dynamiques que {100 - ind['trend_score']} %)"),
         f"Fiabilité des données : {ind['confidence_level']}",
     ]
     if t.get("watch_points"):
@@ -226,7 +233,7 @@ Tu expliques des données à des clients et à des équipes marketing qui ne con
 Règles strictes :
 - Utilise UNIQUEMENT les faits fournis. N'invente aucun chiffre, aucune marque, aucun pays, aucune cause.
 - Reprends les chiffres exactement comme ils sont donnés.
-- Ne contredis jamais le statut calculé.
+- Ne contredis jamais la tendance indiquée dans les faits.
 - Distingue ce qui est observé dans les données de ce qui est une hypothèse ou une recommandation (écris « hypothèse : »).
 - Si une donnée manque ou est « inconnue », dis-le simplement au lieu de deviner.
 - Phrases courtes, vocabulaire simple, en français. Pas de jargon (pas de « volatilité », dis « irrégularité »).
@@ -261,11 +268,12 @@ LLM_SCHEMA = {
 
 def build_messages(facts: str, focus: str) -> list[dict]:
     user = (f"{FOCUS_INSTRUCTIONS[focus]}\n\nFaits (seule source autorisée) :\n{facts}\n\n"
-            "Remplis : trend_summary (1-2 phrases qui commencent par le nom de l'arôme et reprennent le statut "
-            "calculé), evolution_explanation "
+            "Remplis : trend_summary (1-2 phrases qui commencent par le nom de l'arôme et disent sa tendance "
+            "avec tes mots), evolution_explanation "
             "(2-3 phrases), key_drivers (2 à 4 facteurs ; chacun cite un chiffre des faits), business_opportunity "
-            "(1-2 phrases, commence par « Hypothèse : »), recommendation (1 phrase d'action, cohérente avec la "
-            "conclusion Data).\nRéponds en français uniquement.")
+            "(1-2 phrases, commence par « Hypothèse : »), recommendation (1 phrase d'action, cohérente avec "
+            "« ce que cela signifie »). Écris pour un client : ne recopie aucune étiquette des faits.\n"
+            "Réponds en français uniquement.")
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
 
 
@@ -285,20 +293,54 @@ def ollama_status() -> dict:
                 "error": f"{type(exc).__name__}: {exc}"}
 
 
-def call_llm(messages: list[dict]) -> tuple[dict, str]:
-    """Appelle Ollama ; renvoie (objet JSON, texte brut). Lève LLMError si Ollama échoue (non réessayé)."""
-    payload = {"model": LLM_MODEL, "messages": messages, "stream": False, "format": LLM_SCHEMA,
-               "options": {"temperature": 0.2, "num_predict": 600}}
-    with _llm_lock:
+# Le modèle reste chargé en mémoire entre deux questions (Ollama le décharge sinon au bout de 5 min : 10-30 s perdus)
+KEEP_ALIVE = os.getenv("LLM_KEEP_ALIVE", "15m")
+TEXT = "texte"            # call_llm(schema=TEXT) : réponse en texte libre, sans JSON imposé
+_last_warm = 0.0
+
+
+def warm(model: str | None = None) -> None:
+    """Charge le modèle en mémoire en arrière-plan (sans rien générer), au plus une fois par minute."""
+    global _last_warm
+    if time.time() - _last_warm < 60:
+        return
+    _last_warm = time.time()
+
+    def _go():
         try:
-            r = httpx.post(f"{OLLAMA_HOST}/api/chat", json=payload, timeout=LLM_TIMEOUT)
-        except httpx.TimeoutException as exc:
-            raise LLMError(f"Ollama trop lent (> {LLM_TIMEOUT:.0f} s)") from exc
-        except httpx.HTTPError as exc:
-            raise LLMError(f"Ollama injoignable sur {OLLAMA_HOST} ({type(exc).__name__})") from exc
+            httpx.post(f"{OLLAMA_HOST}/api/generate", json={"model": model or LLM_MODEL, "keep_alive": KEEP_ALIVE},
+                       timeout=120)
+        except Exception:          # Ollama absent : la question suivante le dira
+            pass
+    threading.Thread(target=_go, daemon=True).start()
+
+
+def call_llm(messages: list[dict], schema: dict | None = None, model: str | None = None,
+             num_predict: int = 600, num_ctx: int | None = None) -> tuple[dict, str]:
+    """Appelle Ollama ; renvoie (objet JSON, texte brut). Lève LLMError si Ollama échoue (non réessayé).
+    schema / model : format de réponse et modèle (par défaut ceux de l'analyste). schema=TEXT : texte libre, rendu
+    comme {"reponse": texte} (plus court à écrire qu'un JSON imposé, donc 2 à 3 fois plus rapide sur processeur)."""
+    payload = {"model": model or LLM_MODEL, "messages": messages, "stream": False,
+               "keep_alive": KEEP_ALIVE, "options": {"temperature": 0.2, "num_predict": num_predict}}
+    if schema != TEXT:
+        payload["format"] = schema or LLM_SCHEMA
+    if num_ctx:
+        payload["options"]["num_ctx"] = num_ctx
+    if not _llm_lock.acquire(timeout=LLM_BUSY_WAIT):
+        raise LLMError(f"Ollama occupé par une autre génération (attente > {LLM_BUSY_WAIT:.0f} s)")
+    try:
+        r = httpx.post(f"{OLLAMA_HOST}/api/chat", json=payload, timeout=LLM_TIMEOUT)
+    except httpx.TimeoutException as exc:
+        raise LLMError(f"Ollama trop lent (> {LLM_TIMEOUT:.0f} s)") from exc
+    except httpx.HTTPError as exc:
+        raise LLMError(f"Ollama injoignable sur {OLLAMA_HOST} ({type(exc).__name__})") from exc
+    finally:
+        _llm_lock.release()
     if r.status_code != 200:
         raise LLMError(f"Ollama a répondu HTTP {r.status_code} : {r.text[:200]}")
     content = r.json().get("message", {}).get("content", "")
+    if schema == TEXT:
+        return {"reponse": content.strip()}, content
     try:
         out = json.loads(content)
     except json.JSONDecodeError as exc:
@@ -396,7 +438,16 @@ def quality_problems(text: dict, ind: dict, facts: str, aroma_name: str | None =
     nums = unsupported_numbers(_all_text(text), facts)
     if nums:
         problems.append("chiffres absents des faits : " + ", ".join(nums))
+    ext = sorted({m.group(0).lower() for m in EXTERNAL_CAUSES.finditer(_all_text(text))})
+    if ext:
+        problems.append("causes extérieures inventées, absentes de nos données (" + ", ".join(ext)
+                        + ") : n'explique qu'avec les chiffres fournis")
     return problems
+
+
+# Causes que nos données ne contiennent pas (le LLM les invente volontiers pour « expliquer » une courbe).
+EXTERNAL_CAUSES = re.compile(r"r[ée]cession|[ée]conomi|inflation|pand[ée]mie|covid|influenceu|tiktok|instagram"
+                             r"|r[ée]putation|probablement d[uû]e?s?|guerre|m[ée]t[ée]o|climat", re.I)
 
 
 # --------------------------------------------------------------------------- 5. repli sans LLM
@@ -426,10 +477,12 @@ def insight(t: dict, population: list[dict], generated_at: str, focus: str = "co
     if focus not in FOCUS_INSTRUCTIONS:
         raise ValueError(f"focus inconnu : {focus} (choix : {', '.join(FOCUS_INSTRUCTIONS)})")
     cache = CACHE_DIR / f"{t['trend_id']}__{focus}.json"
-    if use_llm and not refresh and cache.exists():
-        cached = json.loads(cache.read_text(encoding="utf-8"))
-        if cached.get("data_generated_at") == generated_at and cached.get("model") == LLM_MODEL:
-            return {**cached, "cached": True}
+    if use_llm and cache.exists():
+        recent = time.time() - cache.stat().st_mtime < REFRESH_COOLDOWN
+        if not refresh or recent:                 # refresh=true répété : on ne relance pas l'IA avant 10 min
+            cached = json.loads(cache.read_text(encoding="utf-8"))
+            if cached.get("data_generated_at") == generated_at and cached.get("model") == LLM_MODEL:
+                return {**cached, "cached": True, "refresh_ignored": bool(refresh)}
 
     ind = compute_indicators(t, population)
     facts = facts_text(t, ind)
@@ -437,7 +490,7 @@ def insight(t: dict, population: list[dict], generated_at: str, focus: str = "co
     if use_llm:
         t0 = time.time()
         messages = build_messages(facts, focus)
-        for attempts in (1, 2):                  # 1 essai + 1 essai de correction
+        for attempts in (1, 2, 3):  # noqa: B007  1 essai + 2 corrections ; « attempts » est lu après la boucle
             try:
                 out, raw = call_llm(messages)
             except LLMError as exc:
@@ -455,8 +508,8 @@ def insight(t: dict, population: list[dict], generated_at: str, focus: str = "co
             messages = messages + [
                 {"role": "assistant", "content": raw},
                 {"role": "user", "content": "Ta réponse a des problèmes : " + " ; ".join(problems)
-                 + ". Corrige-les et renvoie le JSON complet, en français, en respectant le statut calculé "
-                   "et en ne citant que des chiffres présents dans les faits."}]
+                 + ". Corrige-les et renvoie le JSON complet, en français, en respectant la tendance indiquée, "
+                   "sans recopier d'étiquette des faits et en ne citant que des chiffres présents dans les faits."}]
         if error:
             log.warning("AI Trend Analyst, repli pour %s : %s", t["trend_id"], error)
         seconds = round(time.time() - t0, 1)

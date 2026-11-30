@@ -121,6 +121,17 @@ def map_bluesky(row: dict, ctx: Context) -> Mapped:
     )
 
 
+def map_reddit(row: dict, ctx: Context) -> Mapped:
+    p = row["payload"]
+    # Comme Bluesky : ni lien ni pseudo en couche propre (l'auteur est une personne), seulement un pseudonyme.
+    return _document(
+        row, ctx, doc_type="post", published=parse_dt(p.get("created_utc")), title=p.get("title"),
+        body=p.get("selftext"), url=None, author_id=p.get("author_fullname") or p.get("author"),
+        source_lang=None, engagement={"score": p.get("score"), "comments": p.get("num_comments"),
+                                      "upvote_ratio": p.get("upvote_ratio")},
+    )
+
+
 def map_gdelt(row: dict, ctx: Context) -> Mapped:
     p = row["payload"]
     return _document(
@@ -239,6 +250,7 @@ def _flavor_of(keyword: str, ctx: Context) -> str | None:
 MAPPERS: dict[str, Callable[[dict, Context], Mapped]] = {
     "youtube": map_youtube,
     "bluesky": map_bluesky,
+    "reddit": map_reddit,
     "gdelt": map_gdelt,
     "rss": map_rss,
     "google_news": map_google_news,

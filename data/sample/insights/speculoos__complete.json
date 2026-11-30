@@ -4,17 +4,19 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 25,
+  "buzz_score": 28,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Spéculoos, famille gourmand, a une dynamique difficile à évaluer avec un volume de recherche trop faible pour conclure.",
-  "evolution_explanation": "La dynamique actuelle de Spéculoos est difficile à évaluer car le volume de recherche est trop faible. Les données actuelles ne permettent pas de déterminer si la tendance est en hausse ou en baisse.",
-  "business_opportunity": "Hypothèse : Spéculoos pourrait potentiellement bénéficier d'une croissance plus rapide si la tendance actuelle se confirme.",
-  "recommendation": "La recommandation est de poursuivre la recherche et d'augmenter la visibilité de Spéculoos en utilisant les médias sociaux et les réseaux pour attirer plus d'attention.",
+  "trend_summary": "Spéculoos : difficile à évaluer (trop peu de recherches)",
+  "evolution_explanation": "Le volume de recherche Google Trends pour le spéculoos est inconnu, ce qui rend difficile l'évaluation de sa dynamique actuelle. Les médias et les réseaux sociaux montrent une certaine attention, mais le faible volume de recherche ne permet pas de confirmer une tendance fiable.",
+  "business_opportunity": "Hypothèse : la présence de l'arôme dans de nombreux produits et la visibilité médiatique suggèrent qu'il pourrait avoir du potentiel de croissance, bien que le manque de données de recherche Google Trends rende cette évaluation incertaine.",
+  "recommendation": "Compléter la veille sur le spéculoos en augmentant le volume de recherche Google Trends et en surveillant les tendances de recherche à l'avenir.",
   "key_drivers": [
-    "45% de produits biscuit et pâtisseries",
-    "13% de produits chocolats et produits chocolatés"
+    "131 produits en rayon, 72 marques et 33 pays couvrent l'arôme, ce qui indique une certaine présence sur le marché.",
+    "44 % des produits contiennent des biscuits et pâtisseries, ce qui est la catégorie la plus représentée.",
+    "25 322 vues YouTube sur 30 jours suggèrent une certaine visibilité médiatique.",
+    "Le buzz score de 28/100 indique que le spéculoos est plus visible que 28 % des autres arômes."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -49,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 15.3,
+  "llm_seconds": 100.8,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

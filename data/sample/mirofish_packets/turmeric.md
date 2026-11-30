@@ -2,8 +2,8 @@
 
 - **Identifiant** : `turmeric`
 - **Famille aromatique** : epice
-- **Types de produits** : Plats préparés et produits traiteur (47 %), Sauces et condiments (22 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Plats préparés et produits traiteur (44 %), Sauces et condiments (20 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -11,24 +11,24 @@
 - Recherches Google (13 dernières semaines vs les 13 précédentes) : -28 %
 - Recherches Google vs la même période l'an dernier : -14 %
 - Irrégularité de la courbe (volatilité sur 26 semaines) : 0.22 (0 = régulière)
-- Wikipédia, croissance sur 12 mois relative aux autres arômes : -15 points
-- Produits Open Food Facts citant l'arôme : 923 produits, 508 marques, 46 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 5 dans la presse, 50 sur les réseaux (YouTube, Bluesky) ; 1 478 vues YouTube
+- Wikipédia, croissance sur 12 mois relative aux autres arômes : -16 points
+- Produits Open Food Facts citant l'arôme : 1606 produits, 825 marques, 66 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 19 dans la presse, 446 sur les réseaux (YouTube, Bluesky) ; 408 083 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : En baisse
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [youtube] 2026-11-09 : « BUTTER CHICKEN »
-- [youtube] 2026-11-08 : « How To Make: The Ultimate Autumn Immunity Curry | Caribbean Coconut & Lentils | Claudiecooks »
-- [google_news] 2026-11-08 : « Turmeric Milk: 10 Potential Health Benefits of the Traditional Golden Drink »
-- [google_news] 2026-11-05 : « Why Turmeric Is the Best Spice for Prostate Health »
-- [google_news] 2026-11-05 : « Raw vs. Powdered Turmeric: Which Has More Antioxidant Power? »
-- [google_news] 2026-11-05 : « Kéfir, curcuma et grenade : que vaut cette association nutritionnelle ? »
+- [youtube] 2026-11-23 : « BBQ mutton boti #shorts#trends#food##cooking#everyone »
+- [youtube] 2026-11-23 : « fish with garlic-chili sambal. simple steps. unforgettable flavor. by you. »
+- [youtube] 2026-11-23 : « The Best Coconut-Lime Curry Marinade Recipe: Elevate Your Protein with a Tropical Twist! #spicerally »
+- [youtube] 2026-11-23 : « 🌿 Unlock Secret Flavors With These Indian Spices »
+- [youtube] 2026-11-23 : « 🫙 How To Keep Your Spices Fresh And Flavorful # #youtubeshorts #food #freshspices »
+- [youtube] 2026-11-23 : « 🥘 Authentic Home-Style Fish Curry Recipe »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

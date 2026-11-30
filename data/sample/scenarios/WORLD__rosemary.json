@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "rosemary",
+ "aroma_name": "Romarin",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.174493,
+  "central": 0.007309,
+  "bas": -0.153086
+ },
+ "textes": {
+  "haut": "Le romarin progresserait de +17 % sur un an ; ce scénario suppose une reprise des recherches. Les signaux actuels penchent vers une amélioration de la confiance dans les trois prochains mois.",
+  "central": "Le romarin progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. Les signaux actuels indiquent une stabilité des recherches dans les trois prochains mois.",
+  "bas": "Le romarin reculerait de -15 % sur un an ; ce scénario suppose une poursuite du recul des recherches. Les signaux actuels suggèrent une poursuite du recul des recherches et une faible confiance dans les trois prochains mois.",
+  "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait dans les trois prochains mois, penchent vers le scénario haut."
+ },
+ "signaux": [],
+ "facts": "Arôme : Romarin (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +17 %, scénario bas -15 % (fourchette à 80 %).\nDans 3 mois : -2 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 95.3,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

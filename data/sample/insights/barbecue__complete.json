@@ -4,19 +4,18 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -31.2,
-  "buzz_score": 72,
+  "buzz_score": 86,
   "trend_score": 42,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Barbecue est en baisse, en baisse sur les 3 derniers mois.",
-  "evolution_explanation": "Cette baisse est due à une réduction des recherches sur les 3 derniers mois, qui s'explique par une diminution des événements liés à la recherche de barbecues.",
-  "business_opportunity": "Hypothèse : La baisse de l'intérêt pour le barbecue pourrait signifier que les produits associés à ce thème (sauces, snacks, plats préparés) pourraient être plus susceptibles de se développer.",
-  "recommendation": "Hypothèse : Lancer un nouveau projet associé à la recherche de barbecues pourrait être bénéfique si les données montrent une reprise des recherches.",
+  "trend_summary": "Barbecue, arôme de la famille fume, est en baisse — recherches en baisse sur les 3 derniers mois.",
+  "evolution_explanation": "Cette baisse est justifiée par une diminution des recherches de -31 % sur 3 mois, ce qui montre une irrégularité dans la courbe des recherches, avec une moyenne globale.",
+  "business_opportunity": "Hypothèse : La reprise de l'intérêt pour l'arôme barbecue pourrait se produire, mais il est préférable de ne pas lancer de nouveau projet sans signal de reprise.",
+  "recommendation": "Il est recommandé de ne pas lancer de nouveau projet liée à l'arôme barbecue sans signal de reprise des recherches.",
   "key_drivers": [
-    "Recherches en baisse de 31% sur 3 mois",
-    "Médias sur 30 jours : 22 articles de presse, 138 posts sur les réseaux, 1 530 vues YouTube",
-    "Buzz score : 72/100 (plus visible que 72% des arômes)",
-    "Trend score : 42/100 (recherches plus dynamiques que 42% des arômes)"
+    "Les recherches Google ont diminué de -31 % sur 3 mois.",
+    "Le buzz score est de 86/100, ce qui indique que l'arôme est plus visible que 86 % des autres arômes, mais cela ne correspond pas à une dynamique de recherche positive.",
+    "Les recherches de tendance sont en baisse, avec un score de 42/100, ce qui signifie que l'arôme est moins recherché que 42 % des autres arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -50,11 +49,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 19.7,
+  "llm_seconds": 81.2,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "jasmine",
+ "aroma_name": "Jasmin",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.228411,
+  "central": 0.009245,
+  "bas": -0.1777
+ },
+ "textes": {
+  "haut": "Le jasmin progresserait de +23 % sur un an ; ce scénario suppose une reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait.",
+  "central": "Le jasmin progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. Les recherches progresseraient mais la confiance resterait incertaine.",
+  "bas": "Le jasmin reculerait de -18 % sur un an ; ce scénario suppose un recul des recherches. Les recherches reculeraient et la confiance diminuerait.",
+  "a_surveiller": "Les recherches progresseraient et la confiance s'améliorerait."
+ },
+ "signaux": [],
+ "facts": "Arôme : Jasmin (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +23 %, scénario bas -18 % (fourchette à 80 %).\nDans 3 mois : +1 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 70.5,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

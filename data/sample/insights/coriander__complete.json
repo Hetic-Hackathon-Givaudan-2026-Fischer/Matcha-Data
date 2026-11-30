@@ -4,17 +4,19 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 29,
+  "buzz_score": 44,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Coriandre : difficile à évaluer (trop peu de recherches)",
-  "evolution_explanation": "La dynamique actuelle de l'arôme Coriandre est difficile à évaluer car il n'y a pas suffisamment de données pour conclure. Les recherches sont trop faibles pour déterminer une tendance claire.",
-  "business_opportunity": "Hypothèse : La présence de Coriandre dans les produits traiteur et sauces condiments pourrait potentiellement augmenter la visibilité de l'arôme auprès des consommateurs.",
-  "recommendation": "Il est recommandé de continuer à surveiller les tendances et les recherches sur l'arôme Coriandre pour identifier les opportunités de développement future.",
+  "trend_summary": "Coriandre : dynamique actuelle difficile à évaluer.",
+  "evolution_explanation": "Le volume de recherche Google Trends est trop faible pour conclure sur une tendance fiable. De plus, les vues Wikipédia baissent globalement, ce qui ne permet pas une interprétation claire de la dynamique de l'arôme.",
+  "business_opportunity": "Hypothèse : l'arôme de coriandre pourrait devenir plus populaire dans les plats préparés et les sauces, ce qui pourrait offrir des opportunités de croissance pour Givaudan.",
+  "recommendation": "Compléter la veille sur l'arôme de coriandre avant toute décision stratégique.",
   "key_drivers": [
-    "47% des produits en rayon contiennent Coriandre",
-    "30% des produits traiteur et sauces condiments contiennent Coriandre"
+    "Marché : 743 produits en rayon, 378 marques, 52 pays.",
+    "Types de produits : 49 % de plats préparés et produits traiteur, 30 % de sauces et condiments.",
+    "Médias : 3 articles de presse, 335 posts sur les réseaux, 406 286 vues YouTube.",
+    "Buzz score : 44/100, signifiant que l'arôme est moins visible que 56 % des autres arômes."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -49,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 14.9,
+  "llm_seconds": 98.2,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

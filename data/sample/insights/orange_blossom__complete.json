@@ -4,22 +4,22 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 16,
+  "buzz_score": 8,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Fleur d'oranger : difficile à évaluer (trop peu de recherches)",
-  "evolution_explanation": "La dynamique actuelle de l'arôme Fleur d'oranger est difficile à évaluer car il n'y a pas suffisamment de données pour conclure. Les tendances observées ne sont pas suffisamment fortes pour être considérées comme fiables.",
-  "business_opportunity": "Hypothèse : La dynamique actuelle de l'arôme Fleur d'oranger pourrait être liée à la croissance de la gamme de produits laitiers, qui est en croissance dans le marché.",
-  "recommendation": "Hypothèse : Givaudan pourrait envisager de se diversifier dans la gamme de produits laitiers pour exploiter cette dynamique actuelle de l'arôme.",
+  "trend_summary": "Fleur d'oranger : difficile à évaluer (trop peu de recherches).",
+  "evolution_explanation": "L'absence de données suffisantes sur les recherches Google et les vues YouTube rend difficile l'évaluation de la dynamique actuelle de l'arôme. Les articles de presse et les posts sur les réseaux sociaux suggèrent une certaine attention, mais ce n'est pas suffisant pour confirmer une tendance claire.",
+  "business_opportunity": "Hypothèse : L'arôme pourrait être intéressant pour les produits à forte présence en biscuits et pâtisseries, ainsi que pour les boissons, en raison de sa visibilité relative.",
+  "recommendation": "Compléter la veille sur l'arôme en augmentant la collecte de données et en surveillant de près les tendances dans les produits à forte présence en fleur d'oranger.",
   "key_drivers": [
-    "Boissons : 47%",
-    "Biscuits et pâtisseries : 29%",
-    "Produits laitiers : 12%"
+    "44 % des produits contenant l'arôme sont des biscuits et pâtisseries.",
+    "35 % des produits contenant l'arôme sont des boissons.",
+    "1 article de presse et 42 posts sur les réseaux sociaux ont été observés sur 30 jours.",
+    "Le buzz score de l'arôme est de 8/100, ce qui le rend plus visible que 8 % des autres arômes."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
-    "Historique de recherche court (moins d'un an).",
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
     "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
   ],
@@ -51,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 16.6,
+  "llm_seconds": 87.8,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

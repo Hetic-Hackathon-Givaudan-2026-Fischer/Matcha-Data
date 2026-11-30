@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "pineapple",
+ "aroma_name": "Ananas",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.16901,
+  "central": 0.006983,
+  "bas": -0.142188
+ },
+ "textes": {
+  "haut": "L'intérêt pour l'ananas progresserait de +17 % sur un an ; ce scénario suppose une reprise des recherches. Les recherches progresseraient et la confiance s'améliorerait dans 3 mois.",
+  "central": "L'intérêt pour l'ananas progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. Les recherches progresseraient mais la confiance resterait incertaine dans 3 mois.",
+  "bas": "L'intérêt pour l'ananas reculerait de -14 % sur un an ; ce scénario suppose un recul des recherches. Les recherches reculeraient et la confiance resterait incertaine dans 3 mois.",
+  "a_surveiller": "Les recherches pour l'ananas progresseraient de -3 % dans 3 mois, direction non tranchée, confiance incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Ananas (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +17 %, scénario bas -14 % (fourchette à 80 %).\nDans 3 mois : -3 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 87.8,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "hazelnut",
+ "aroma_name": "Noisette",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.208287,
+  "central": 0.036632,
+  "bas": -0.113192
+ },
+ "textes": {
+  "haut": "Les recherches sur le noisette progresseraient de +21 % sur un an ; ce scénario suppose une reprise marquée de l'intérêt. L'intérêt progresseraient dans les trois prochains mois, mais la confiance reste incertaine.",
+  "central": "Les recherches sur le noisette progresseraient de +4 % sur un an ; ce scénario suppose une stabilisation de l'intérêt. L'intérêt reculerait dans les trois prochains mois, reflétant une direction non tranchée.",
+  "bas": "Les recherches sur le noisette reculerait de -11 % sur un an ; ce scénario suppose un intérêt qui retombe. L'intérêt reculerait dans les trois prochains mois, avec une confiance incertaine.",
+  "a_surveiller": "Les recherches sur le noisette reculeront dans les trois prochains mois, mais la direction reste non tranchée. Un verdict de durabilité positif pourrait pencher vers un scénario central. Un décollage dans l'Union européenne pourrait indiquer un scénario haut."
+ },
+ "signaux": [],
+ "facts": "Arôme : Noisette (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +4 %, scénario haut +21 %, scénario bas -11 % (fourchette à 80 %).\nDans 3 mois : -6 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 55.5,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

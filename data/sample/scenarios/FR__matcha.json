@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "matcha",
+ "aroma_name": "Matcha",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.495676,
+  "central": 0.032813,
+  "bas": -0.291727
+ },
+ "textes": {
+  "haut": "Le matcha progresserait de +50 % sur un an ; ce scénario suppose une forte reprise des recherches. L'intérêt pour le matcha augmenterait de manière significative, reflétant une croissance rapide des recherches en ligne. L'arôme serait à surveiller de près, car les recherches pourraient décoller rapidement dans les prochains mois.",
+  "central": "Le matcha progresserait de +3 % sur un an ; ce scénario suppose une stabilisation des recherches. Les recherches en ligne pour l'arôme seraient en hausse, mais à un rythme modéré. L'intérêt pour le matcha continuerait de croître, sans accélération ni décélération marquée.",
+  "bas": "Le matcha reculerait de -29 % sur un an ; ce scénario suppose un intérêt qui retombe. Les recherches en ligne pour l'arôme diminueraient, reflétant une baisse de l'intérêt. L'arôme serait à surveiller de près, car les recherches pourraient continuer à reculer dans les prochains mois.",
+  "a_surveiller": "Les recherches pour le matcha progresseraient de +9 % dans 3 mois ; ce signal pencherait vers un scénario central à long terme. Bien que la direction des recherches ne soit pas tranchée et la confiance incertaine, les recherches pourraient décoller dans un pays avancé, ce qui indiquerait un scénario haut."
+ },
+ "signaux": [],
+ "facts": "Arôme : Matcha (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +3 %, scénario haut +50 %, scénario bas -29 % (fourchette à 80 %).\nDans 3 mois : +9 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 75.7,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

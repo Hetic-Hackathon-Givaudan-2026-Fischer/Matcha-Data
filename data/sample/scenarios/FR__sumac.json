@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "sumac",
+ "aroma_name": "Sumac",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.188611,
+  "central": 0.007522,
+  "bas": -0.14713
+ },
+ "textes": {
+  "haut": "Le sumac progresserait de +19 % sur un an ; ce scénario suppose une forte remontée des recherches après une baisse initiale.",
+  "central": "Le sumac progresserait de +1 % sur un an ; ce scénario suppose une stabilisation des recherches après une baisse temporaire.",
+  "bas": "Le sumac reculerait de -15 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+  "a_surveiller": "Les recherches pour le sumac progresseraient dans 3 mois, suggérant une remontée possible après une baisse initiale. Cela pencherait vers le scénario [haut]. Toutefois, la direction non tranchée et la confiance incertaine suggèrent une prudence dans les prévisions."
+ },
+ "signaux": [],
+ "facts": "Arôme : Sumac (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +19 %, scénario bas -15 % (fourchette à 80 %).\nDans 3 mois : -11 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 37.1,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

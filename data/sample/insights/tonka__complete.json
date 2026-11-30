@@ -1,0 +1,59 @@
+{
+  "trend_id": "tonka",
+  "aroma_name": "Fève tonka",
+  "trend_status": "insufficient_data",
+  "trend_status_reason": "volume de recherche trop faible pour conclure",
+  "growth_rate": null,
+  "buzz_score": 4,
+  "trend_score": null,
+  "perennity_score_v2": null,
+  "confidence_level": "low",
+  "trend_summary": "Fève tonka, difficile à évaluer (trop peu de recherches) — volume de recherche trop faible pour concluer.",
+  "evolution_explanation": "L'arôme de fève tonka n'a pas montré de dynamique claire sur la période observée. Les recherches Google mondiales sont inconnues et les médias n'ont pas porté une attention significative à cet arôme, avec seulement 4 vues sur 100 par rapport aux autres arômes.",
+  "business_opportunity": "Hypothèse : l'arôme de fève tonka pourrait avoir un potentiel dans les produits laitiers et les desserts lactés, compte tenu de sa présence dans 60 % de ces produits.",
+  "recommendation": "Il est recommandé de compléter la veille sur l'arôme de fève tonka et d'observer de plus près sa dynamique sur le marché avant de prendre toute décision stratégique.",
+  "key_drivers": [
+    "Marché encore étroit (ou arôme de niche) avec seulement 14 produits en rayon dans l'échantillon Open Food Facts.",
+    "Les vues Wikipédia baissent globalement (-24 % en un an) : seule la croissance relative est interprétable."
+  ],
+  "data_limitations": [
+    "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
+    "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
+    "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
+  ],
+  "indicator_definitions": {
+    "trend_status": {
+      "type": "calculé (règle bêta)",
+      "definition": "Dérivé du statut Data. Vraie hausse (≥ +20 % sur 3 mois ET vs l'an dernier) : « exploding » si le pic récent ≥ 2.0 × la moyenne, « emerging » si moins de 20 produits en rayon, sinon « growing ». Sinon : seasonal, stable, declining, ou insufficient_data (volume de recherche trop faible)."
+    },
+    "growth_rate": {
+      "type": "calculé (pipeline Data)",
+      "definition": "Évolution des recherches Google (monde) sur les 13 dernières semaines, en %."
+    },
+    "buzz_score": {
+      "type": "bêta (rang relatif)",
+      "definition": "Attention médiatique sur 30 jours, comparée aux 102 arômes : moyenne des rangs (0-100) des mentions presse, des mentions réseaux sociaux et des vues YouTube. 80 = plus visible que 80 % des arômes. Ce n'est pas une mesure absolue."
+    },
+    "trend_score": {
+      "type": "bêta (rang relatif)",
+      "definition": "Dynamique de recherche comparée aux autres arômes : moyenne des rangs (0-100) de la croissance sur 3 mois et de la croissance vs l'an dernier. null si le volume est trop faible."
+    },
+    "perennity_score_v2": {
+      "type": "calculé (modèle V2 validé)",
+      "definition": "Probabilité (0-100) que la hausse tienne encore dans 1 an. N'existe que pour un arôme en vraie hausse."
+    },
+    "confidence_level": {
+      "type": "calculé (pipeline Data)",
+      "definition": "Quantité de données disponibles : high = beaucoup de mentions et de produits, low = peu de signaux."
+    }
+  },
+  "focus": "complete",
+  "generated_by": "llm",
+  "model": "qwen2.5:7b",
+  "llm_error": null,
+  "llm_seconds": 90.6,
+  "llm_attempts": 1,
+  "warnings": [],
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
+  "cached": false
+}

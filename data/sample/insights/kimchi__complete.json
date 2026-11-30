@@ -4,19 +4,19 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 62,
+  "buzz_score": 67,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Arôme Kimchi, famille Fermente, difficile à évaluer",
-  "evolution_explanation": "Trop peu de données pour conclure, compléter la veille avant toute décision",
-  "business_opportunity": "Hypothèse : La présence de Kimchi dans les produits pourrait potentiellement augmenter la visibilité de l'arôme auprès des consommateurs",
-  "recommendation": "Recommandation : Continuer à surveiller la tendance et la dynamique de l'arôme Kimchi pour identifier les opportunités de marketing et de développement.",
+  "trend_summary": "Kimchi n'a pas de tendance clairement établie en raison du faible volume de recherche et des données insuffisantes.",
+  "evolution_explanation": "Le faible volume de recherche et l'irrégularité de la courbe Google Trends indiquent que Kimchi n'est pas encore un arôme en pleine croissance ou en déclin. Les recherches sont trop peu nombreuses pour en tirer des conclusions fiables.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait profiter de la croissance relative du Kimchi dans les plats préparés et les produits traiteur pour développer de nouvelles solutions aromatiques.",
+  "recommendation": "Compléter la veille sur Kimchi et surveiller de près les tendances de recherche et les publications médiatiques pour prendre des décisions éclairées.",
   "key_drivers": [
-    "75% des produits contiennent Kimchi",
-    "14 articles de presse sur Kimchi",
-    "91 posts sur les réseaux sociaux",
-    "2 904 vues YouTube"
+    "91 produits en rayon dans 28 pays indiquent une certaine présence du Kimchi dans le marché alimentaire.",
+    "80 % des produits contiennent des plats préparés et des produits traiteur, suggérant une utilisation courante dans ce type de produits.",
+    "635 137 vues YouTube sur 30 jours montrent une certaine visibilité de l'arôme, mais les données sont peu fiables.",
+    "Le buzz score de 67/100 indique que Kimchi est plus visible que 67 % des autres arômes, ce qui peut être un indicateur positif."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -51,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 14.2,
+  "llm_seconds": 92.4,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

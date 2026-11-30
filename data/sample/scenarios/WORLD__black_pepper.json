@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "black_pepper",
+ "aroma_name": "Poivre noir",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.21621,
+  "central": 0.016676,
+  "bas": -0.144415
+ },
+ "textes": {
+  "haut": "Le poivre noir progresserait de +22 % sur un an ; ce scénario suppose une forte reprise des recherches. L'intérêt pour le poivre noir progresseraient et la confiance dans ces recherches serait haute.",
+  "central": "Le poivre noir progresserait de +2 % sur un an ; ce scénario suppose une stabilisation des recherches. L'intérêt pour le poivre noir progresseraient mais la confiance dans ces recherches serait incertaine.",
+  "bas": "Le poivre noir reculerait de -14 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour le poivre noir reculerait et la confiance dans ces recherches serait faible.",
+  "a_surveiller": "Les recherches pour le poivre noir progresseraient dans les trois mois à venir, indiquant une possible reprise de l'intérêt. Cela pencherait vers le scénario haut. La confiance dans ces recherches reste incertaine."
+ },
+ "signaux": [],
+ "facts": "Arôme : Poivre noir (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +22 %, scénario bas -14 % (fourchette à 80 %).\nDans 3 mois : -2 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 43.8,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

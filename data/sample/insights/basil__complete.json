@@ -4,19 +4,18 @@
   "trend_status": "declining",
   "trend_status_reason": "recherches en baisse sur les 3 derniers mois",
   "growth_rate": -24.7,
-  "buzz_score": 55,
+  "buzz_score": 53,
   "trend_score": 42,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Basilic : en baisse -25% sur 3 mois, +6% par rapport à l'an dernier, irrégularité de la courbe : faible",
-  "evolution_explanation": "La baisse de l'intérêt pour le basilic est principalement due à la diminution des recherches en cours sur les 3 derniers mois, reflétant une récession des projets en cours. Cependant, les données de Google montrent une légère hausse de 6% par rapport à l'an dernier, indiquant une tendance positive qui pourrait se poursuivre dans les prochains mois.",
-  "business_opportunity": "Hypothèse : La baisse de l'intérêt pour le basilic pourrait signifier que les produits qui l'incorporent sont moins populaires ou que les consommateurs ont des préférences différentes pour les arômes. Pour Givaudan, cela pourrait signifier une nécessité de réfléchir à la diversification des produits et à la recherche de nouveaux arômes qui pourraient attirer plus de consommateurs.",
-  "recommendation": "Hypothèse : Lancer un nouveau projet avec un signal de reprise pourrait être une bonne stratégie pour attirer de nouveaux consommateurs vers le basilic.",
+  "trend_summary": "Basilic est en baisse — les recherches sur cet arôme ont diminué de 25 % sur les 3 derniers mois.",
+  "evolution_explanation": "Cette baisse est justifiée par une diminution des recherches de 25 % sur les 3 derniers mois, ce qui suggère une perte d'intérêt. La courbe des recherches est irrégulière, mais la baisse est claire.",
+  "business_opportunity": "Hypothèse : La reprise de l'intérêt pour l'arôme basilic pourrait se produire, mais il est préférable de ne pas lancer de nouveau projet sans signal de reprise.",
+  "recommendation": "Ne pas lancer de nouveau projet impliquant l'arôme basilic sans signal de reprise des recherches et de l'intérêt.",
   "key_drivers": [
-    "Recherches en baisse sur les 3 derniers mois",
-    "Médias sur 30 jours : 7 articles de presse, 140 posts sur les réseaux, 59 vues YouTube",
-    "Buzz score : 55/100 (plus visible que 55% des arômes)",
-    "Trend score : 42/100 (recherches plus dynamiques que 42% des arômes)"
+    "Les recherches Google ont baissé de 25 % sur 3 mois, indiquant une perte d'intérêt.",
+    "Le buzz score de l'arôme est de 53/100, ce qui signifie qu'il est moins visible que 53 % des autres arômes.",
+    "Le trend score est de 42/100, ce qui montre que les recherches sont moins dynamiques que 42 % des autres arômes."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -50,11 +49,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 23.2,
+  "llm_seconds": 81.0,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

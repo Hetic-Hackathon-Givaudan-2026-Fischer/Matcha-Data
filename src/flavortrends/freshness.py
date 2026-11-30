@@ -15,7 +15,7 @@ from typing import Callable
 
 import psycopg
 
-from .config import Settings
+from .config import ROOT, Settings
 
 CLEANING_MAX_DELAY = timedelta(hours=6)
 
@@ -36,9 +36,21 @@ RULES = [
     Rule("google_news", timedelta(hours=6), "toutes les 4 h"),
     Rule("youtube", timedelta(hours=30), "chaque nuit", lambda s: bool(s.youtube_api_key)),
     Rule("bluesky", timedelta(hours=30), "chaque nuit", lambda s: bool(s.bluesky_handle and s.bluesky_app_password)),
+    Rule("reddit", timedelta(hours=30), "chaque nuit (application Devvit ou API)",
+         lambda s: s.reddit_via_devvit or bool(s.reddit_client_id and s.reddit_client_secret)),
     Rule("google_trends", timedelta(days=8), "chaque semaine (automatique via pytrends, ou export manuel)"),
-    Rule("pinterest", timedelta(days=8), "veille manuelle chaque semaine (ou API si accès)"),
+    Rule("pinterest", timedelta(days=8), "veille manuelle chaque semaine (ou API si accès)",
+         lambda s: bool(s.pinterest_access_token) or _has_manual_rows(ROOT / "data" / "manual" / "pinterest")),
 ]
+
+
+def _has_manual_rows(folder) -> bool:
+    """Vrai si un fichier de veille manuelle contient au moins une ligne de données (pas seulement l'en-tête)."""
+    for f in folder.glob("*.csv"):
+        lines = [ln for ln in f.read_text(encoding="utf-8-sig", errors="replace").splitlines() if ln.strip()]
+        if len(lines) > 1:
+            return True
+    return False
 
 SQL = """
 WITH runs AS (
@@ -58,6 +70,7 @@ data AS (
     UNION ALL SELECT 'open_food_facts', max(last_modified_at) FROM core.product
     UNION ALL SELECT source_id, max(day)::timestamptz FROM core.search_interest GROUP BY source_id
     UNION ALL SELECT source_id, max(observed_on)::timestamptz FROM core.external_trend GROUP BY source_id
+    UNION ALL SELECT 'reddit', max(day)::timestamptz FROM core.reddit_daily
 )
 SELECT s.source_id, r.last_ok_at, r.last_status, r.last_started_at, r.last_error,
        coalesce(p.pending, 0) AS pending, p.oldest_pending_at, d.data_until
@@ -85,8 +98,14 @@ def check(conn: psycopg.Connection, settings: Settings, now: datetime | None = N
             "last_status": last_status, "pending": r.get("pending", 0),
             "data_until": r["data_until"].isoformat() if r.get("data_until") else None,
         }
-        if not rule.configured(settings):
-            item.update(level="info", message="non configurée (clé ou compte absent dans .env)")
+        if rule.source_id in settings.disabled_sources:
+            item.update(level="info", message="désactivée (DISABLED_SOURCES dans .env)")
+        elif not rule.configured(settings):
+            item.update(level="info", message="non configurée (clé, compte ou fichiers de veille absents)")
+        elif last_ok is None and rule.source_id == "reddit" and settings.reddit_via_devvit:
+            # l'application Devvit envoie ses comptages elle-même : rien reçu = autorisation Reddit pas encore donnée
+            item.update(level="info", message="en attente : l'application Reddit (Devvit) n'a encore rien envoyé "
+                                              "(autorisation du domaine par Reddit en cours)")
         elif last_ok is None:
             running = last_status == "running"
             item.update(level="warning" if running else "alert",

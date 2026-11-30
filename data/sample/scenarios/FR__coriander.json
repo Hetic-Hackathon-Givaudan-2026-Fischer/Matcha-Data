@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "coriander",
+ "aroma_name": "Coriandre",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.177123,
+  "central": 0.008267,
+  "bas": -0.128705
+ },
+ "textes": {
+  "haut": "La coriandre progresserait de +18 % sur un an ; ce scénario suppose une reprise des recherches. L'intérêt pour la coriandre augmenterait de manière significative, reflétant une reprise positive des tendances. Les recherches pourraient progresser davantage dans les mois à venir, penchent vers le scénario central.",
+  "central": "La coriandre progresserait de +1 % sur un an ; ce scénario suppose une stabilité des recherches. L'intérêt pour la coriandre resterait stable, sans grandes variations. Les recherches pourraient se stabiliser ou progresser légèrement, penchent vers le scénario haut.",
+  "bas": "La coriandre reculerait de -13 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt pour la coriandre diminuerait, reflétant une tendance baissière persistante. Les recherches pourraient continuer à reculer, penchent vers le scénario central.",
+  "a_surveiller": "Les recherches pour la coriandre progresseraient de -5 % dans 3 mois ; direction non tranchée, confiance incertaine. Le verdict de durabilité reste à confirmer, mais penchent vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Coriandre (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +18 %, scénario bas -13 % (fourchette à 80 %).\nDans 3 mois : -5 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 125.7,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

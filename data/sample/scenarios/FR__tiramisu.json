@@ -1,0 +1,26 @@
+{
+ "geo": "FR",
+ "flavor_id": "tiramisu",
+ "aroma_name": "Tiramisu",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.191633,
+  "central": 0.022495,
+  "bas": -0.07432
+ },
+ "textes": {
+  "haut": "Le tiramisu progresserait de +19 % sur un an ; ce scénario suppose une reprise significative de l'intérêt. L'intérêt progresseraient dans 3 mois, mais la confiance reste incertaine.",
+  "central": "Le tiramisu progresserait de +2 % sur un an ; ce scénario suppose une stabilité des recherches. L'intérêt reculerait dans 3 mois, reflétant une direction non tranchée.",
+  "bas": "Le tiramisu reculerait de -7 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches. L'intérêt reculerait dans 3 mois, marquant une direction non tranchée.",
+  "a_surveiller": "Les recherches pour le tiramisu progresseraient dans 3 mois, mais la confiance reste incertaine, penchent vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Tiramisu (France).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +19 %, scénario bas -7 % (fourchette à 80 %).\nDans 3 mois : -1 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 42.6,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

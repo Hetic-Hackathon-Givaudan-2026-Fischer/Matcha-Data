@@ -2,8 +2,8 @@
 
 - **Identifiant** : `hibiscus`
 - **Famille aromatique** : floral
-- **Types de produits** : Boissons (50 %), Confiseries (16 %)
-- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-12.
+- **Types de produits** : Boissons (52 %), Confiseries (15 %)
+- **Zone et période** : monde entier (recherches en anglais), historique Google Trends sur 5 ans ; presse et réseaux sur les 30 derniers jours. Données au 2026-11-23.
 - **Origine** : données réelles collectées par le pipeline FlavorTrends. Aucune citation n'est inventée.
 
 ## 1. Signaux quantitatifs
@@ -11,23 +11,24 @@
 - Recherches Google (13 dernières semaines vs les 13 précédentes) : -19 %
 - Recherches Google vs la même période l'an dernier : +2 %
 - Irrégularité de la courbe (volatilité sur 26 semaines) : 0.16 (0 = régulière)
-- Wikipédia, croissance sur 12 mois relative aux autres arômes : -14 points
-- Produits Open Food Facts citant l'arôme : 100 produits, 58 marques, 21 pays (échantillon des produits récemment mis à jour, monde entier)
-- Mentions sur 30 jours : 1 dans la presse, 69 sur les réseaux (YouTube, Bluesky) ; 3 825 vues YouTube
+- Wikipédia, croissance sur 12 mois relative aux autres arômes : -15 points
+- Produits Open Food Facts citant l'arôme : 170 produits, 98 marques, 27 pays (échantillon des produits récemment mis à jour, monde entier)
+- Mentions sur 30 jours : 8 dans la presse, 408 sur les réseaux (YouTube, Bluesky) ; 15 365 vues YouTube
 
 ## 2. Résultat statistique (modèle V2)
 
 - **Statut** : Stable
 - **Probabilité que la hausse soit durable** : non calculée (arôme pas en hausse)
-- Fiabilité du modèle : accuracy 82%, F1 0.88, ROC AUC 0.81 sur 82 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
+- Fiabilité du modèle : accuracy 78%, F1 0.85, ROC AUC 0.81 sur 172 cas réels, validation leave-one-flavor-out (chaque arôme est prédit par un modèle qui ne l'a jamais vu).
 
 ## 3. Preuves : articles et vidéos réels (30 derniers jours)
 
-- [google_news] 2026-11-11 : « Hibiscus Tea Beats Coffee for Blood Pressure During Sitting, Small Trial Finds »
-- [youtube] 2026-11-08 : « Chat made syrup with Rice and Hibiscus »
-- [youtube] 2026-11-08 : « GREEN TEA VS HIBISCUS TEA | Which Is Better for Your Health & Natural Glow? #greentea #hibiscus »
-- [youtube] 2026-11-05 : « Jamaican Sorrel Tea (Hibiscus Tea) A Beautiful Natural Drink to Enjoy! »
-- [youtube] 2026-11-05 : « Brewing Blueberry Hibiscus Tea for Sweetness & Flavor »
+- [youtube] 2026-11-20 : « Bissap Hibiscus Drink Recipe 🌺 From Dakar, Bayou-Style »
+- [google_news] 2026-11-20 : « Hibiscus Poached Pears Recipe »
+- [youtube] 2026-11-20 : « How to Brew the Perfect Hibiscus Tea at Home #recipe #hibiscustea #tutorial »
+- [youtube] 2026-11-20 : « THE SIP SWAP 🧊 Drinks count too. »
+- [youtube] 2026-11-19 : « JAMAICAN CHRISTMAS SORREL RECIPE 🇯🇲 | RUBY RED ASMR »
+- [youtube] 2026-11-19 : « Lemon / Cranberry Hibiscus Raw Living Mother Vinegar »
 
 ## 4. Points de vigilance (calculés à partir des données)
 

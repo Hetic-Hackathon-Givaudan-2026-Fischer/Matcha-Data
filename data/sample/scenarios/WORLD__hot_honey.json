@@ -1,0 +1,28 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "hot_honey",
+ "aroma_name": "Miel piquant",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.463543,
+  "central": 0.009412,
+  "bas": -0.332758
+ },
+ "textes": {
+  "haut": "Le miel piquant progresserait de +46 % sur un an ; ce scénario suppose une forte croissance des recherches en ligne.",
+  "central": "Le miel piquant progresserait de +1 % sur un an ; ce scénario suppose une augmentation modérée des recherches en ligne.",
+  "bas": "Le miel piquant reculerait de -33 % sur un an ; ce scénario suppose une baisse des recherches en ligne.",
+  "a_surveiller": "Les recherches progresseraient de +19 % dans 3 mois ; cette direction non tranchée et confiance incertaine penchent vers le scénario central. Le verdict de durabilité est favorable avec une probabilité durable de 76 %."
+ },
+ "signaux": [
+  "verdict durable"
+ ],
+ "facts": "Arôme : Miel piquant (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +1 %, scénario haut +46 %, scénario bas -33 % (fourchette à 80 %).\nDans 3 mois : +19 % ; direction non tranchée, confiance incertaine.\nHausse en cours depuis 2026-02 : verdict de durabilité « durable » (probabilité durable 76 %).",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 71.9,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

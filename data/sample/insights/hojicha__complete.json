@@ -4,23 +4,22 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 15,
+  "buzz_score": 10,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Hojicha, famille torrefie, est difficile à évaluer car le volume de recherche est trop faible pour conclure.",
-  "evolution_explanation": "La dynamique actuelle de Hojicha est difficile à évaluer car le volume de recherche est trop faible pour conclure.",
-  "business_opportunity": "Hojicha pourrait potentiellement bénéficier d'une attention plus grande dans les médias et les réseaux sociaux, car il est plus visible que 15% des arômes.",
-  "recommendation": "Il serait recommandé de mettre Hojicha en avant dans les médias et les réseaux sociaux pour augmenter son visibilité et sa reconnaissance.",
+  "trend_summary": "Hojicha, arôme de la famille torrefie, est difficile à évaluer en termes de tendance car le volume de recherche est trop faible pour conclure.",
+  "evolution_explanation": "Le volume de recherche Google Trends est inconnu, et les médias n'ont pas montré de signes de croissance significative. Les produits en rayon sont limités, ce qui suggère que le marché est encore étroit ou que l'arôme est de niche.",
+  "business_opportunity": "Hypothèse : l'attention des médias est élevée avec un buzz score de 10/100, ce qui suggère que Hojicha pourrait devenir plus populaire dans le futur.",
+  "recommendation": "Compléter la veille sur Hojicha avant toute décision stratégique.",
   "key_drivers": [
-    "Produits nutritionnels et sportifs (50%)",
-    "Marché étroit (2 produits en rayon, 2 marques, 2 pays)",
-    "Peu de mentions récentes dans la presse et les réseaux (8 sur 30 jours)"
+    "Il y a seulement 5 produits en rayon dans l'échantillon Open Food Facts.",
+    "Les vues Wikipédia baissent globalement (-24 % en un an).",
+    "Il y a seulement 3 articles de presse et 30 posts sur les réseaux sociaux sur 30 jours."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
-    "Peu de mentions médias et réseaux sur 30 jours : signal faible.",
     "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
   ],
   "indicator_definitions": {
@@ -51,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 15.4,
+  "llm_seconds": 75.7,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

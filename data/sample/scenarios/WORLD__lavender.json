@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "lavender",
+ "aroma_name": "Lavande",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.207279,
+  "central": 0.017343,
+  "bas": -0.165731
+ },
+ "textes": {
+  "haut": "La lavande progresserait de +21 % sur un an ; ce scénario suppose un regain d'intérêt soudain.",
+  "central": "La lavande progresserait de +2 % sur un an ; ce scénario suppose une stabilité des recherches.",
+  "bas": "La lavande reculerait de -17 % sur un an ; ce scénario suppose un intérêt qui retombe.",
+  "a_surveiller": "Les recherches pour la lavande progresseraient de -14 % dans 3 mois, indiquant une direction à la baisse avec une confiance sûre. Ce signal pencherait vers le scénario bas."
+ },
+ "signaux": [],
+ "facts": "Arôme : Lavande (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +21 %, scénario bas -17 % (fourchette à 80 %).\nDans 3 mois : -14 % ; direction baisse, confiance sûre.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 67.3,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

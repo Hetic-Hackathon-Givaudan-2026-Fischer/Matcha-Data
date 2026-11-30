@@ -4,18 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": 5.1,
-  "buzz_score": 52,
+  "buzz_score": 53,
   "trend_score": 90,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Miso est installé et stable, à maintenir dans le portefeuille.",
-  "evolution_explanation": "La croissance constante des recherches sur Miso confirme sa stabilité et indique une tendance positive.",
-  "business_opportunity": "Hypothèse : Miso pourrait potentiellement devenir une tendance plus importante si sa croissance continue dans les prochains mois.",
-  "recommendation": "Maintenir Miso dans le portefeuille et poursuivre la recherche de nouvelles applications et utilisations pour le renforcer.",
+  "trend_summary": "Miso est un arôme à dynamique stable, avec des recherches stables sur les 3 derniers mois.",
+  "evolution_explanation": "Cette stabilité s'explique par des recherches modestement croissantes mais sans signe de forte tendance, et une présence bien établie dans les plats préparés et produits traiteur.",
+  "business_opportunity": "Hypothèse : Miso pourrait être un arôme à maintenir dans le portefeuille, car il est bien établi et présente une dynamique des recherches supérieure à la moyenne.",
+  "recommendation": "Il est recommandé de continuer à surveiller Miso, en particulier sa présence dans les plats préparés, tout en maintenant une vigilance sur les tendances de recherche et de visibilité.",
   "key_drivers": [
-    "Recherche : +5% sur 3 mois et +23% par rapport à l'an dernier",
-    "Buzz score : 52/100 (plus visible que 52% des arômes)",
-    "Trend score : 90/100 (recherches plus dynamiques que 90% des arômes)"
+    "73 % des produits où l'arôme est présent sont des plats préparés et produits traiteur.",
+    "Les recherches Google ont augmenté de 5 % sur 3 mois, mais restent stables par rapport à l'année précédente.",
+    "Le buzz score de Miso est de 53/100, ce qui le place au milieu de la visibilité parmi les autres arômes.",
+    "Le trend score est de 90/100, indiquant une dynamique des recherches supérieure à la moyenne."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -49,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 15.9,
+  "llm_seconds": 86.3,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

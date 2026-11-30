@@ -4,17 +4,19 @@
   "trend_status": "stable",
   "trend_status_reason": "recherches stables sur les 3 derniers mois",
   "growth_rate": -10.0,
-  "buzz_score": 88,
-  "trend_score": 66,
+  "buzz_score": 93,
+  "trend_score": 65,
   "perennity_score_v2": null,
   "confidence_level": "high",
-  "trend_summary": "Stable, à maintenir dans le portefeuille",
-  "evolution_explanation": "Les données montrent une tendance stable, avec une légère diminution de 10% sur les 3 derniers mois et une croissance de 9% par rapport à l'an dernier. Cette tendance est observée dans les données de Google, les médias et les réseaux sociaux, indiquant une stabilité continue du produit.",
-  "business_opportunity": "Hypothèse : Les données indiquent une tendance stable et une croissance continue du produit. Cela signifie que l'arôme est bien installé et que l'entreprise peut continuer à le maintenir dans le portefeuille.",
-  "recommendation": "Maintenir l'arôme dans le portefeuille, en continuant à l'investir et à le développer.",
+  "trend_summary": "Vanille est un arôme stable, avec des recherches stables sur les 3 derniers mois.",
+  "evolution_explanation": "La dynamique actuelle de l'arôme de vanille est stable, sans hausse ni baisse marquée. Les recherches sur Google ont montré une légère baisse de -10 % sur 3 mois, mais une augmentation par rapport à l'an dernier. Cependant, l'irrégularité de la courbe suggère une dynamique fluctuante sans tendance claire.",
+  "business_opportunity": "Hypothèse : La présence de vanille dans divers segments de produits suggère des opportunités de développement pour Givaudan dans ces catégories.",
+  "recommendation": "Givaudan devrait maintenir l'arôme de vanille dans son portefeuille et surveiller attentivement les segments de produits où il est présent.",
   "key_drivers": [
-    "Evolution : +9% par rapport à l'an dernier",
-    "Google : -10% sur 3 mois"
+    "Les recherches Google montrent une augmentation par rapport à l'an dernier (+9 %), ce qui peut indiquer une stabilité de l'intérêt pour l'arôme.",
+    "Le vanille est présent dans 20 % des biscuits et pâtisseries, 20 % des chocolats et produits chocolatés, 15 % des glaces et desserts glacés, et 10 % des produits nutritionnels et sportifs, ce qui révè",
+    "Le vanille est plus visible que 93 % des arômes dans les médias, ce qui suggère une forte attention de la part des médias.",
+    "Le vanille a un trend score de 65/100, ce qui signifie qu'il est plus dynamique que 65 % des arômes, indiquant une certaine activité de recherche."
   ],
   "data_limitations": [
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
@@ -48,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 13.8,
+  "llm_seconds": 109.4,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

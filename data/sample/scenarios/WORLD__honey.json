@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "honey",
+ "aroma_name": "Miel",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.113781,
+  "central": -0.002729,
+  "bas": -0.109668
+ },
+ "textes": {
+  "haut": "Le miel progresserait de +11 % sur un an ; ce scénario suppose une reprise des recherches. L'intérêt pour le miel augmenterait de manière significative, reflétant une possible remontée des tendances.",
+  "central": "Le miel progresserait de +0 % sur un an ; ce scénario suppose une stagnation des recherches. L'intérêt pour le miel resterait constant, sans augmentation ni diminution notable.",
+  "bas": "Le miel reculerait de -11 % sur un an ; ce scénario suppose un recul des recherches. L'intérêt pour le miel diminuerait, reflétant une possible baisse de l'attention accordée à cet arôme.",
+  "a_surveiller": "Les recherches pour le miel progresseraient de +3 % dans 3 mois ; direction non tranchée, confiance incertaine. Ces recherches pourraient s'amplifier ou se stabiliser dans les mois à venir, penchent vers le scénario central."
+ },
+ "signaux": [],
+ "facts": "Arôme : Miel (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +0 %, scénario haut +11 %, scénario bas -11 % (fourchette à 80 %).\nDans 3 mois : +3 % ; direction non tranchée, confiance incertaine.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 208.4,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

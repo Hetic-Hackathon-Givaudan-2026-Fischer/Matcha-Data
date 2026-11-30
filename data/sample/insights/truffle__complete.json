@@ -4,18 +4,19 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 63,
+  "buzz_score": 61,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
   "trend_summary": "Truffe : difficile à évaluer (trop peu de recherches)",
-  "evolution_explanation": "La dynamique actuelle de la truffe est difficile à évaluer car il manque de données suffisantes pour conclure. Les données actuelles ne permettent pas de déterminer si la truffe est en hausse ou en baisse.",
-  "business_opportunity": "Hypothèse : La truffe pourrait potentiellement représenter une opportunité pour Givaudan dans les produits chocolats et snacks, car elle est particulièrement visible dans les médias et les réseaux sociaux.",
-  "recommendation": "Hypothèse : Givaudan pourrait envisager de développer des produits associant la truffe à des produits chocolats ou snacks pour capitaliser sur cette dynamique actuelle.",
+  "evolution_explanation": "Le volume de recherche Google Trends est trop faible pour justifier une tendance fiable. De plus, les vues Wikipédia baissent globalement, ce qui ne permet pas d'interpréter la dynamique de l'arôme avec certitude.",
+  "business_opportunity": "Hypothèse : la présence de l'arôme de truffe dans les chocolats et les snacks pourrait offrir des opportunités de marché en exploitant ces catégories de produits.",
+  "recommendation": "Compléter la veille avant toute décision concernant l'arôme de truffe.",
   "key_drivers": [
-    "49% des produits chocolats et produits chocolatés",
-    "18% des produits snacks et produits apéritifs",
-    "11% des sauces et condiments"
+    "187 produits en rayon, 107 marques, 35 pays",
+    "48 % des produits contiennent des arômes de truffe dans les chocolats et produits chocolatés",
+    "19 % des produits contiennent des arômes de truffe dans les snacks et produits apéritifs",
+    "61/100 Buzz score, ce qui signifie que l'arôme est plus visible que 61 % des autres arômes"
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
@@ -50,11 +51,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 16.6,
+  "llm_seconds": 84.3,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

@@ -4,22 +4,22 @@
   "trend_status": "insufficient_data",
   "trend_status_reason": "volume de recherche trop faible pour conclure",
   "growth_rate": null,
-  "buzz_score": 9,
+  "buzz_score": 4,
   "trend_score": null,
   "perennity_score_v2": null,
   "confidence_level": "low",
-  "trend_summary": "Poivre du Sichuan, difficile à évaluer, trop peu de recherches",
-  "evolution_explanation": "Dynamique inconnue, hausse inconnue, irrégularité de la courbe inconnue",
-  "business_opportunity": "Hypothèse : La dynamique actuelle de Poivre du Sichuan pourrait être influencée par la niche du marché et la faible visibilité des médias et des réseaux sociaux.",
-  "recommendation": "Hypothèse : Givaudan devrait compléter la veille sur le Poivre du Sichuan avant toute décision, en augmentant la recherche et en surveillant les tendances des médias et des réseaux sociaux.",
+  "trend_summary": "Poivre du Sichuan : difficile à évaluer (trop peu de recherches).",
+  "evolution_explanation": "L'arôme de poivre du Sichuan semble avoir une dynamique irrégulière, sans tendance clairement définie. Les recherches Google sont inconnues et les données de marché sont limitées, ce qui complique l'évaluation de sa popularité ou de sa tendance future.",
+  "business_opportunity": "Hypothèse : Givaudan pourrait profiter d'une nouvelle tendance si l'arôme devient plus populaire, en développant des produits spécifiques.",
+  "recommendation": "Compléter la veille sur l'arôme de poivre du Sichuan et surveiller les tendances futures avant toute décision stratégique.",
   "key_drivers": [
-    "Peu de produits en rayon dans notre échantillon Open Food Facts (3)",
-    "Peu de mentions récentes dans la presse et les réseaux (6 sur 30 jours)"
+    "3 produits en rayon dans 3 pays : le marché est encore étroit, ce qui peut signifier que l'arôme est de niche.",
+    "1 article de presse, 16 posts sur les réseaux et 1 791 vues YouTube : la présence médiatique est faible mais présente.",
+    "Buzz score = 4/100 : l'arôme est moins visible que la plupart des autres arômes."
   ],
   "data_limitations": [
     "Volume de recherche Google trop faible : pas de mesure fiable de la dynamique.",
     "Pas de prédiction « durable ou buzz » : le modèle ne s'applique qu'aux arômes en vraie hausse.",
-    "Peu de mentions médias et réseaux sur 30 jours : signal faible.",
     "Réseaux sociaux : langue connue, pays non connu. Google Trends : accès non officiel."
   ],
   "indicator_definitions": {
@@ -50,11 +50,11 @@
   },
   "focus": "complete",
   "generated_by": "llm",
-  "model": "qwen2.5:1.5b",
+  "model": "qwen2.5:7b",
   "llm_error": null,
-  "llm_seconds": 15.9,
+  "llm_seconds": 79.8,
   "llm_attempts": 1,
   "warnings": [],
-  "data_generated_at": "2026-11-12T11:31:42.410437+00:00",
+  "data_generated_at": "2026-11-20T02:30:49.770460+00:00",
   "cached": false
 }

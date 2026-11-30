@@ -1,0 +1,26 @@
+{
+ "geo": "WORLD",
+ "flavor_id": "chili",
+ "aroma_name": "Piment",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.092439,
+  "central": -0.008128,
+  "bas": -0.126248
+ },
+ "textes": {
+  "haut": "Le piment progresserait de +9 % sur un an ; ce scénario suppose une reprise des recherches.",
+  "central": "Le piment reculerait de -1 % sur un an ; ce scénario suppose un intérêt qui retombe.",
+  "bas": "Le piment reculerait de -13 % sur un an ; ce scénario suppose une poursuite de la baisse des recherches.",
+  "a_surveiller": "Les recherches pour le piment progresseraient dans 3 mois, indiquant une possible reprise. Ce signal pencherait vers le scénario haut."
+ },
+ "signaux": [],
+ "facts": "Arôme : Piment (monde).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central -1 %, scénario haut +9 %, scénario bas -13 % (fourchette à 80 %).\nDans 3 mois : -13 % ; direction baisse, confiance sûre.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 58.2,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

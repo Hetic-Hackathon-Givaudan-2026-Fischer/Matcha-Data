@@ -1,0 +1,26 @@
+{
+ "geo": "BR",
+ "flavor_id": "kiwi",
+ "aroma_name": "Kiwi",
+ "horizon": "12 mois",
+ "reference": "mêmes mois un an avant",
+ "chiffres": {
+  "haut": 0.216,
+  "central": 0.021,
+  "bas": -0.2
+ },
+ "textes": {
+  "haut": "Le kiwi au Brésil progresserait de +22 % sur un an ; ce scénario suppose une forte persistance de la tendance observée. Les recherches pour le kiwi montrent une direction haussière à court terme avec une confiance élevée, et le verdict de durabilité est favorable, ce qui pencherait vers un décollage dans d'autres pays d'Amérique du Sud.",
+  "central": "Le kiwi au Brésil progresserait de +2 % sur un an ; ce scénario suppose une poursuite de l'augmentation observée. Les recherches pour le kiwi montrent une direction haussière à court terme avec une confiance élevée, et le verdict de durabilité est favorable, ce qui pencherait vers un décollage dans d'autres pays d'Amérique du Sud.",
+  "bas": "Le kiwi au Brésil reculerait de -20 % sur un an ; ce scénario suppose un ralentissement des recherches. Les recherches pour le kiwi montrent une direction haussière à court terme avec une confiance élevée, et le verdict de durabilité est favorable, ce qui pencherait vers un décollage dans d'autres pays d'Amérique du Sud.",
+  "a_surveiller": "Les recherches pour le kiwi au Brésil ont montré une direction haussière à court terme avec une confiance élevée. Le verdict de durabilité est favorable, et le kiwi pourrait décoller dans d'autres pays d'Amérique du Sud."
+ },
+ "signaux": [],
+ "facts": "Arôme : Kiwi (Brésil).\nRecherches dans 12 mois, comparées aux mêmes mois un an avant : scénario central +2 %, scénario haut +22 %, scénario bas -20 % (fourchette à 80 %).\nDans 3 mois : +10 % ; direction hausse, confiance sûre.",
+ "generated_by": "llm",
+ "model": "qwen2.5:7b",
+ "llm_error": null,
+ "secondes": 117.5,
+ "cached": false,
+ "au_dela_12_mois": "aucun chiffre publié : non validé sur le passé"
+}

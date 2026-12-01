@@ -32,7 +32,7 @@ Les données sont celles de `data/sample` au moment du build de l'image ; `gener
 app = FastAPI(
     title="FlavorTrends · API Data",
     description=DESCRIPTION,
-    version="2.0.0",
+    version="2.1.0",
     swagger_ui_parameters={"displayRequestDuration": True, "docExpansion": "list", "defaultModelsExpandDepth": 0,
                            "filter": True},
     openapi_tags=[

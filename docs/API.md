@@ -2,7 +2,7 @@
 
 Pour l'équipe tech qui branche une application (dashboard, supermarché 3D, assistant) sur l'API Data.
 
-- Contrat complet et à jour : [`api/openapi.json`](../api/openapi.json) (OpenAPI 3.1, version **2.0.0**, 21 routes).
+- Contrat complet et à jour : [`api/openapi.json`](../api/openapi.json) (OpenAPI 3.1, version **2.1.0**, 21 routes).
 - Version interactive : `/docs` (Swagger) ou `/redoc`, une fois l'API lancée.
 - Pourquoi la v2 : [ADR 0017 de hackathon-app](https://github.com/Hetic-Hackathon-Givaudan-2026-Fischer/hackathon-app/blob/develop/docs/adr/0017-refacto-api-data-ia-v2.md)
   (identifiants entiers, un seul vocabulaire, erreurs typées). La v1 est retirée.
@@ -12,7 +12,7 @@ Pour l'équipe tech qui branche une application (dashboard, supermarché 3D, ass
 | Environnement | Adresse | Lancement |
 |---|---|---|
 | Poste local | `http://127.0.0.1:8000` | `flavortrends serve` |
-| Docker (image GHCR) | `http://localhost:8000` | `docker run -p 8000:8000 ghcr.io/hetic-hackathon-givaudan-2026-fischer/matcha-data:2.0.0` |
+| Docker (image GHCR) | `http://localhost:8000` | `docker run -p 8000:8000 ghcr.io/hetic-hackathon-givaudan-2026-fischer/matcha-data:2.1.0` |
 | Application (`compose.yml`) | `http://data:8000` (service `data`) | `docker compose up` côté hackathon-app |
 
 L'image sert les données de `data/sample` telles qu'elles étaient au moment du build (`generated_at` donne leur
@@ -158,6 +158,7 @@ Ne sont **pas** des erreurs : Ollama absent ou lent (`/ask` et `/insight` répon
 |---|---|
 | 1.2.0 | 10 routes : arômes, fiches, modèle V2, simulateur, explications IA |
 | 1.5.0 | prévisions, niveaux d'action, radar, fiabilité, assistant `POST /ask` |
+| **2.1.0** | `POST /api/v2/ask` : `interpretation.horizon` (optionnel, `3 mois` / `6 mois` / `12 mois`) déduit de la date de la question ; faits et réponses écrits pour un commercial (sans jargon), prévisions réelles dans les questions pays / région, chiffres et pourcentages contrôlés contre les faits. Rétrocompatible. |
 | **2.0.0** | **Rupture, v1 retirée.** Préfixe `/api/v2`, ressource `flavors` à identifiant entier (colonne `id` de `taxonomy/flavors.csv`), clés et codes anglais, une échelle de confiance, un vocabulaire de verdict, ratios partout, erreurs `{detail, code}` (un arôme inconnu n'est plus un « pas de prévision »), `response_model` sur chaque route, filtres en égalité stricte, `/ai/health` sans effet de bord (`POST /ai/warmup`), `insight` sans `refresh`, `/simulate` réduit aux 4 variables du modèle, champs morts retirés, clé d'API et CORS configurables, `/regions/{region}/priorities` 100 fois plus rapide. |
 
 ## 7. Code de l'API

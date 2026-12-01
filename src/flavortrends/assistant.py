@@ -156,7 +156,10 @@ def months_ahead(cible: str, last: str) -> int:
     if not y:
         return (int(m) - lm - 1) % 12 + 1                       # mois seul : sa prochaine occurrence
     gap = (int(y) - int(last[:4])) * 12 - lm
-    return gap + int(m) if m else min(12, gap + 12)             # année seule : le plus loin possible dans l'année
+    if m:
+        return gap + int(m)
+    # année seule : son premier mois encore à prévoir (la prévision la plus sûre ; à 12 mois, jamais de tendance nette)
+    return 1 if int(y) == int(last[:4]) and lm < 12 else gap + 1
 
 
 def window_label(last: str, horizon: str) -> str:

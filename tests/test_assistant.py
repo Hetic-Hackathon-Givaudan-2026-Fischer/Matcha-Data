@@ -87,7 +87,9 @@ def test_date_de_la_question_vers_horizon():
     last = "2026-10"
     assert a.pick_horizon("2027-01", last) == ("3 mois", None)            # nov. -> janv. : fenêtre « 3 mois »
     assert a.pick_horizon("2027-03", last) == ("6 mois", None)
-    assert a.pick_horizon("2027", last) == ("12 mois", None)              # année seule : le plus loin possible
+    assert a.pick_horizon("2027", last) == ("3 mois", None)               # année seule : son 1er mois à prévoir
+    assert a.pick_horizon("2026", last) == ("3 mois", None)
+    assert "hors de l'horizon" in a.pick_horizon("2025", last)[1]
     assert a.pick_horizon("-03", last) == ("6 mois", None)
     h, note = a.pick_horizon("2027-06", last)                              # mois 7-9 : pas de fenêtre publiée
     assert h == "6 mois" and "pas de prévision publiée" in note

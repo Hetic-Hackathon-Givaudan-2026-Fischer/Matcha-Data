@@ -3,7 +3,7 @@
   "info": {
     "title": "FlavorTrends · API Data",
     "description": "\nTendances d'arômes calculées sur **données réelles** (Google Trends, Open Food Facts, presse, réseaux, Wikipédia).\n\n### Règles du contrat\n- Un arôme a un **`id` entier** stable (`GET /api/v2/flavors`) ; le `slug` est un champ lisible, jamais un identifiant.\n  Tout objet qui désigne un arôme porte `flavor_id` (entier) et `flavor_name`.\n- Clés et codes en anglais ; libellés et textes en français (`*_label`, `reason`, `texts`…).\n- Évolutions et probabilités en **ratio** (0.12 = +12 %) ; mois au format `YYYY-MM` (suffixe `_month`).\n- Erreurs : `{\"detail\": \"…\", \"code\": \"…\"}`. `flavor_not_found` (404, identifiant inconnu), `no_forecast` (404, arôme\n  connu sans prévision dans ce pays), `data_missing` (503), `unauthorized` (401), `internal_error` (500).\n  Les 422 (paramètre invalide) gardent le format FastAPI.\n- Clé `X-API-Key` exigée si le serveur définit `API_KEY`.\n\n### Délais\nRéponses immédiates (données pré-calculées), sauf l'IA sur processeur : `POST /ask` 10 à 50 s (`use_llm=false` :\nimmédiat), `/flavors/{id}/insight` 20 à 80 s la première fois, puis en cache.\n\nLes données sont celles de `data/sample` au moment du build de l'image ; `generated_at` (UTC) donne leur date.\n",
-    "version": "2.0.0"
+    "version": "2.1.0"
   },
   "paths": {
     "/api/v2/health": {

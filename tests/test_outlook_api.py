@@ -89,6 +89,9 @@ def test_routes_api(sample):
     assert yuzu["code"] == "no_forecast"
     assert c.get("/api/v2/forecasts", params={"geo": "XX"}).status_code == 422
     assert len(c.get("/api/v2/forecasts", params={"geo": "FR", "confidence": "high"}).json()) == 1
+    six = c.get("/api/v2/forecasts", params={"geo": "FR", "horizon_months": 6}).json()   # "6" dans l'URL
+    assert six and {x["horizon_months"] for x in six} == {6}
+    assert c.get("/api/v2/forecasts", params={"geo": "FR", "horizon_months": 7}).status_code == 422
     assert c.get("/api/v2/forecasts", params={"geo": "JP"}).json()["code"] == "no_forecast"   # même règle partout
     assert c.get(f"/api/v2/flavors/{MATCHA}/scenarios", params={"geo": "FR"}).json()["horizon_months"] == 12
     assert c.get("/api/v2/diffusion/radar", params={"geo": "FR"}).json()[0]["follower_geo"] == "FR"

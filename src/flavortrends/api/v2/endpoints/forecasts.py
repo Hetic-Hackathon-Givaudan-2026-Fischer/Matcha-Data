@@ -1,11 +1,11 @@
 from fastapi import APIRouter
 
-from ...core.vocab import Confidence, GeoCode, HorizonMonths, RegionCode, SegmentCode
+from ...core.vocab import Confidence, GeoCode, RegionCode, SegmentCode
 from ...schemas.forecasts import (
     CountryForecast, ForecastCard, ForecastItem, Priorities, RadarItem, RegionPriorities, Reliability, ScenarioCard,
     Signals,
 )
-from ..deps import FlavorId, ForecastServiceDep
+from ..deps import FlavorId, ForecastServiceDep, HorizonQuery
 from ..responses import responses
 
 router = APIRouter(tags=["Prévisions"])
@@ -20,7 +20,7 @@ def flavor_forecast(flavor_id: FlavorId, service: ForecastServiceDep, geo: GeoCo
 
 @router.get("/forecasts", summary="Arômes d'un pays classés par évolution prévue",
             response_model=list[ForecastItem], responses=responses(401, 404, 422, 503))
-def forecasts(service: ForecastServiceDep, geo: GeoCode = "WORLD", horizon_months: HorizonMonths = 3,
+def forecasts(service: ForecastServiceDep, geo: GeoCode = "WORLD", horizon_months: HorizonQuery = 3,
               confidence: Confidence | None = None):
     """`confidence=high` : directions les plus fiables (≈ 98 % justes à 3 mois sur 2019-2025)."""
     return service.ranking(geo, horizon_months, confidence)

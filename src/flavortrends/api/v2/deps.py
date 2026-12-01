@@ -10,9 +10,11 @@ from typing import Annotated
 
 from fastapi import Depends, Path, Security
 from fastapi.security import APIKeyHeader
+from pydantic import BeforeValidator
 
 from ..core.errors import unauthorized
 from ..core.settings import Settings, get_settings
+from ..core.vocab import HorizonMonths
 from ..repositories.flavor_ids import TaxonomyIds
 from ..repositories.local_analyst import LocalAnalyst
 from ..repositories.outlook_results import OutlookResults
@@ -24,6 +26,8 @@ from ..services.ports import Analyst, FlavorIds, ForecastResults, PublishedData
 
 FlavorId = Annotated[int, Path(ge=1, description="Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
                                examples=[26])]
+# Une URL ne transporte que du texte : "3" doit devenir 3 avant le contrôle du Literal
+HorizonQuery = Annotated[HorizonMonths, BeforeValidator(int)]
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 _key_header = APIKeyHeader(name="X-API-Key", auto_error=False, description="Exigée si API_KEY est définie")
 

@@ -4,7 +4,8 @@ import json
 from fastapi.testclient import TestClient
 
 from flavortrends import outlook, segments
-from flavortrends.api import app, store
+from flavortrends.api import app
+from flavortrends.api.repositories.flavor_ids import TaxonomyIds
 
 
 def test_segments_d_un_arome():
@@ -47,7 +48,7 @@ def test_filtre_marche_et_vue_region(tmp_path, monkeypatch):
     assert [x["geo"] for x in r["aromes"][0]["surveiller"]] == ["FR", "DE"]
     client = TestClient(app)
     first = client.get("/api/v2/regions/europe/priorities", params={"segment": "sale"}).json()["flavors"][0]
-    assert first["flavor_id"] == store.id_of("curry")
+    assert first["flavor_id"] == TaxonomyIds().id_of("curry")
     assert client.get("/api/v2/regions/afrique/priorities").status_code == 422
     assert client.get("/api/v2/priorities", params={"geo": "FR", "segment": "inconnu"}).status_code == 422
     assert client.get("/api/v2/regions/ameriques/priorities").json()["flavors"] == []      # aucun pays prévu

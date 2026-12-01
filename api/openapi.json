@@ -11,7 +11,7 @@
         "tags": [
           "Système"
         ],
-        "summary": "État de l'API et date des données",
+        "summary": "État de l'API et date des données (sans clé)",
         "operationId": "health_api_v2_health_get",
         "responses": {
           "200": {
@@ -212,7 +212,7 @@
               "minimum": 1,
               "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
               "examples": [
-                57
+                26
               ],
               "title": "Flavor Id"
             },
@@ -334,7 +334,7 @@
               "minimum": 1,
               "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
               "examples": [
-                57
+                26
               ],
               "title": "Flavor Id"
             },
@@ -848,7 +848,7 @@
           "IA"
         ],
         "summary": "Explication métier d'un arôme rédigée par le LLM local",
-        "description": "Chiffres calculés en Python, texte rédigé par le LLM. Première génération : 20 à 80 s sur processeur,\npuis cache (invalidé quand les données changent). Ollama indisponible : texte modèle (`generated_by: fallback`).",
+        "description": "Chiffres calculés en Python, texte rédigé par le LLM : 20 à 80 s la première fois sur processeur, puis cache.\nOllama indisponible : texte modèle (`generated_by: fallback`).",
         "operationId": "flavor_insight_api_v2_flavors__flavor_id__insight_get",
         "security": [
           {
@@ -865,7 +865,7 @@
               "minimum": 1,
               "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
               "examples": [
-                57
+                26
               ],
               "title": "Flavor Id"
             },
@@ -1117,7 +1117,7 @@
               "minimum": 1,
               "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
               "examples": [
-                57
+                26
               ],
               "title": "Flavor Id"
             },
@@ -1444,7 +1444,7 @@
               "minimum": 1,
               "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
               "examples": [
-                57
+                26
               ],
               "title": "Flavor Id"
             },
@@ -2163,7 +2163,7 @@
               "minimum": 1,
               "description": "Identifiant entier de l'arôme (`id` dans GET /api/v2/flavors)",
               "examples": [
-                57
+                26
               ],
               "title": "Flavor Id"
             },

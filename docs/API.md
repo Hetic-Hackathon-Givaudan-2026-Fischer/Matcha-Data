@@ -160,6 +160,23 @@ Ne sont **pas** des erreurs : Ollama absent ou lent (`/ask` et `/insight` répon
 | 1.5.0 | prévisions, niveaux d'action, radar, fiabilité, assistant `POST /ask` |
 | **2.0.0** | **Rupture, v1 retirée.** Préfixe `/api/v2`, ressource `flavors` à identifiant entier (colonne `id` de `taxonomy/flavors.csv`), clés et codes anglais, une échelle de confiance, un vocabulaire de verdict, ratios partout, erreurs `{detail, code}` (un arôme inconnu n'est plus un « pas de prévision »), `response_model` sur chaque route, filtres en égalité stricte, `/ai/health` sans effet de bord (`POST /ai/warmup`), `insight` sans `refresh`, `/simulate` réduit aux 4 variables du modèle, champs morts retirés, clé d'API et CORS configurables, `/regions/{region}/priorities` 100 fois plus rapide. |
 
+## 7. Code de l'API
+
+Package `src/flavortrends/api/`, en couches (même architecture que l'API de hackathon-app) :
+
+| Couche | Rôle |
+|---|---|
+| `core/` | réglages (`API_KEY`, `CORS_ORIGINS`), erreurs métier `{detail, code}`, vocabulaire du contrat (codes anglais) |
+| `schemas/` | contrat v2 en Pydantic, un fichier par domaine (`flavors`, `ai`, `forecasts`, `errors`) |
+| `repositories/` | fichiers publiés (`data/sample`), identifiants (`taxonomy/flavors.csv`), moteur `outlook`, LLM local |
+| `services/` | logique et traduction format interne → contrat (`mappers/`) ; ne dépend que des `Protocol` de `services/ports.py` |
+| `v2/` | `router.py` (préfixe `/api/v2`, clé d'API), `deps.py` (**seul** endroit qui choisit les implémentations), `endpoints/` minces |
+
+- Les modules de calcul (`outlook`, `analyst`, `assistant`, `spike2`) restent hors du package : l'API les lit, ne les
+  modifie pas. Leurs clés internes (françaises) ne sortent jamais telles quelles : `services/mappers/` traduit.
+- Tests : `app.dependency_overrides` remplace un dépôt par un faux (`tests/test_api_v2_layers.py`).
+- Une v3 se crée à côté (`api/v3/`), sans casser la v2.
+
 Régénérer le contrat après une modification de l'API :
 
 ```bash

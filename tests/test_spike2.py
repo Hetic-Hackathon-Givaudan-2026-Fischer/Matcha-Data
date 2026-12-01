@@ -5,7 +5,10 @@ import numpy as np
 import pandas as pd
 from fastapi.testclient import TestClient
 
-from flavortrends.api import app, store
+from flavortrends.api import app
+from flavortrends.api.repositories.flavor_ids import TaxonomyIds
+from flavortrends.api.repositories.published import PublishedFiles
+from flavortrends.api.v2.deps import get_published_data
 from flavortrends.spike2 import build_cases, check_packet, features_at, predict_proba
 
 
@@ -44,7 +47,7 @@ def test_packet_quality_gates():
     assert any("@" in i for i in check_packet(good + " contact @someone"))
 
 
-def test_api_routes(tmp_path, monkeypatch):
+def test_api_routes(tmp_path):
     trend = {"trend_id": "yuzu", "aroma_name": "Yuzu", "aroma_name_en": "Yuzu", "family": "agrumes",
              "main_product_type": "boissons",
              "product_types": [{"id": "boissons", "label": "Boissons", "products": 3, "share": 1.0, "basis": "produits"}],
@@ -59,10 +62,9 @@ def test_api_routes(tmp_path, monkeypatch):
         encoding="utf-8")
     (tmp_path / "mirofish_packets").mkdir()
     (tmp_path / "mirofish_packets" / "yuzu.md").write_text("# Fiche yuzu", encoding="utf-8")
-    monkeypatch.setattr(store, "SAMPLE", tmp_path)
-    store.trends_data.cache_clear(); store.model_v2.cache_clear()
+    app.dependency_overrides[get_published_data] = lambda: PublishedFiles(tmp_path)
     c = TestClient(app)
-    yuzu = store.id_of("yuzu")
+    yuzu = TaxonomyIds().id_of("yuzu")
     assert c.get("/api/v2/flavors?product_type=boissons").json()["count"] == 1
     assert c.get("/api/v2/flavors?product_type=s").json()["count"] == 0          # égalité stricte, plus de sous-chaîne
     listed = c.get("/api/v2/flavors").json()["flavors"][0]
@@ -73,4 +75,4 @@ def test_api_routes(tmp_path, monkeypatch):
     assert c.get("/api/v2/flavors/9999").json()["code"] == "flavor_not_found"
     assert c.get(f"/api/v2/flavors/{yuzu}/packet").text == "# Fiche yuzu"
     assert c.post("/api/v2/simulate", json={"growth_13w": 0.4}).json()["durable_probability"] == 0.5
-    store.trends_data.cache_clear(); store.model_v2.cache_clear()
+    app.dependency_overrides.clear()

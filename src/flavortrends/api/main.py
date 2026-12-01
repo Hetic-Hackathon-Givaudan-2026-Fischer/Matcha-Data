@@ -1,16 +1,12 @@
-"""Application FastAPI v2 : CORS, clé d'API, erreurs typées, routeurs (ADR 0017 de hackathon-app)."""
+"""Application FastAPI : CORS, erreurs typées, routeur v2 (ADR 0017 de hackathon-app)."""
 from __future__ import annotations
 
-import os
-
-from fastapi import Depends, FastAPI
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import errors
-from .deps import require_key
-from .routes import ai, flavors, forecasts, system
-
-PREFIX = "/api/v2"
+from .core.errors import register_error_handlers
+from .core.settings import get_settings
+from .v2.router import api_router
 
 DESCRIPTION = """
 Tendances d'arômes calculées sur **données réelles** (Google Trends, Open Food Facts, presse, réseaux, Wikipédia).
@@ -33,12 +29,6 @@ Les données sont celles de `data/sample` au moment du build de l'image ; `gener
 """
 
 
-def _cors_origins() -> list[str]:
-    """CORS_ORIGINS=https://a.fr,https://b.fr ; vide : tout le monde (poste local)."""
-    raw = os.getenv("CORS_ORIGINS", "")
-    return [o.strip() for o in raw.split(",") if o.strip()] or ["*"]
-
-
 app = FastAPI(
     title="FlavorTrends · API Data",
     description=DESCRIPTION,
@@ -54,9 +44,7 @@ app = FastAPI(
         {"name": "Système", "description": "État de l'API (sans clé)"},
     ],
 )
-app.add_middleware(CORSMiddleware, allow_origins=_cors_origins(), allow_methods=["GET", "POST"],
+app.add_middleware(CORSMiddleware, allow_origins=list(get_settings().cors_origins), allow_methods=["GET", "POST"],
                    allow_headers=["Content-Type", "X-API-Key"])
-errors.register(app)
-app.include_router(system.router, prefix=PREFIX)
-for module in (flavors, ai, forecasts):
-    app.include_router(module.router, prefix=PREFIX, dependencies=[Depends(require_key)])
+register_error_handlers(app)
+app.include_router(api_router)

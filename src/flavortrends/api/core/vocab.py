@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from .. import outlook
+from ... import outlook
 
 Confidence = Literal["high", "medium", "low"]
 Direction = Literal["up", "down"]

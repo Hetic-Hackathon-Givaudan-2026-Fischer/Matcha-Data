@@ -5,9 +5,10 @@ import pytest
 from fastapi.testclient import TestClient
 
 from flavortrends import outlook
-from flavortrends.api import app, store
+from flavortrends.api import app
+from flavortrends.api.repositories.flavor_ids import TaxonomyIds
 
-MATCHA = store.id_of("matcha")
+MATCHA = TaxonomyIds().id_of("matcha")
 
 
 def _write(root, name, obj):
@@ -84,7 +85,7 @@ def test_routes_api(sample):
     assert r.json()["current_rise_durability"]["months_after_alert"] == 3
     unknown = c.get("/api/v2/flavors/9999/forecast", params={"geo": "FR"}).json()
     assert unknown["code"] == "flavor_not_found"                                    # inconnu ≠ « pas de prévision »
-    yuzu = c.get(f"/api/v2/flavors/{store.id_of('yuzu')}/forecast", params={"geo": "JP"}).json()
+    yuzu = c.get(f"/api/v2/flavors/{TaxonomyIds().id_of('yuzu')}/forecast", params={"geo": "JP"}).json()
     assert yuzu["code"] == "no_forecast"
     assert c.get("/api/v2/forecasts", params={"geo": "XX"}).status_code == 422
     assert len(c.get("/api/v2/forecasts", params={"geo": "FR", "confidence": "high"}).json()) == 1

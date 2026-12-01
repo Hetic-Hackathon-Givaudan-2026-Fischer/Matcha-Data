@@ -862,15 +862,25 @@ async function askHealth() {             // l'API interroge Ollama : laisser le 
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 10000);
   if (!ask.live) $("#ask-status").textContent = "Recherche de l'assistant en direct sur cet ordinateur…";
   try {
-    const r = await fetch(`${ask.api}/api/v1/ai/health`, { signal: ctl.signal });
+    const r = await fetch(`${ask.api}/api/v2/ai/health`, { signal: ctl.signal });
     const h = await r.json();
     ask.live = !!(r.ok && h.reachable && h.model_installed); ask.model = h.model;
+    if (ask.live) fetch(`${ask.api}/api/v2/ai/warmup`, { method: "POST" }).catch(() => {});   // modèle chargé avant la 1re question
   } catch (e) { ask.live = false; }
   clearTimeout(t);
   $("#ask-status").textContent = ask.live
     ? `Assistant en direct : IA locale ${ask.model}. Réponse immédiate, puis version rédigée par l'IA en 10 à 25 secondes.`
     : "Assistant en direct indisponible ici (il demande l'API locale « flavortrends serve » et Ollama). Les "
       + "questions d'exemple montrent des réponses déjà rédigées par l'IA locale, avec les mêmes contrôles.";
+}
+// Réponse de l'API v2 (clés anglaises, ID entiers) → forme des exemples statiques (slugs), que askRender affiche
+function askFromV2(r) {
+  const it = r.interpretation || {};
+  return { question: r.question, reponse: r.answer, sources: r.sources, model: r.model, probleme: r.problem,
+    generated_by: r.generated_by === "computed" ? "calcul" : r.generated_by,
+    interpretation: { aromes: (it.flavors || []).map((f) => f.flavor_slug), pays: it.geos || [], region: it.region,
+      segment: it.segment, intention: it.intent === "risk" ? "risque" : "opportunite" },
+    faits: (r.facts || []).map((f) => ({ id: f.id, texte: f.text, flavor_id: f.flavor_slug, geo: f.geo })) };
 }
 function askText(txt, cited) {           // [F2] -> renvoi cliquable vers le fait
   const out = [];
@@ -927,8 +937,9 @@ async function askSubmit(q) {
   }
   ask.busy = true; $("#ask-go").disabled = true;
   const t0 = Date.now();
-  const post = (llm) => fetch(`${ask.api}/api/v1/ask`, { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ question: q, use_llm: llm }) }).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+  const post = (llm) => fetch(`${ask.api}/api/v2/ask`, { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question: q, use_llm: llm }) }).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+    .then(askFromV2);
   const pending = el("p", { class: "ask-pending" }, "L'IA locale rédige une version plus naturelle… 0 s");
   const tick = setInterval(() => {
     pending.textContent = `L'IA locale rédige une version plus naturelle… ${Math.round((Date.now() - t0) / 1000)} s`;

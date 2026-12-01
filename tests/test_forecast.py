@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from flavortrends import forecast as fc
 
@@ -74,6 +75,7 @@ def test_niveaux_de_confiance_de_la_direction():
 
 def test_courbes_coherentes_avec_les_fenetres_publiees():
     """La courbe mois par mois redonne, en moyenne sur chaque fenêtre, l'évolution publiée par current()."""
+    pytest.importorskip("torch")          # extra optionnel « foundation »
     s = series_dict({("FR", f"a{k}"): seasonal(150, seed=k, trend=0.2 * k) for k in range(3)})
     w = {"3 mois": [0.1, 0.3, 0.5, 0.1], "6 mois": [0.1, 0.2, 0.5, 0.2], "12 mois": [0.0, 0.3, 0.3, 0.4]}
 

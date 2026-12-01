@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 from .config import ROOT
+from .outlook import GEO_LABELS
 
 log = logging.getLogger(__name__)
 
@@ -53,6 +54,16 @@ def _share(x) -> str:
     return "n.d." if x is None else f"{x * 100:.0f} %"
 
 
+MONTHS_FR = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",
+             "décembre")
+
+
+def month_label(ym: str | None) -> str:
+    """« 2026-03 » -> « mars 2026 » : une date qu'un commercial peut répéter telle quelle."""
+    y, _, m = str(ym or "").partition("-")
+    return f"{MONTHS_FR[int(m[:2]) - 1]} {y}" if m[:2].isdigit() and 1 <= int(m[:2]) <= 12 else str(ym)
+
+
 def level(card: dict) -> dict:
     """Niveau d'action d'une fiche (forecast_card) : niveau, libellé, phrase-clé calculée, fiabilité mesurée."""
     hz = {h["horizon"]: h for h in card.get("horizons", [])}
@@ -69,31 +80,32 @@ def level(card: dict) -> dict:
                 "horizon_fiabilite": horizon, "preuve": preuve, "score": None if score is None else round(score, 4)}
 
     if v == "durable" and not (d3 == "baisse" and sure3):
-        return out("agir", f"{name} ({where}) : hausse en cours depuis {du.get('hausse_depuis')}, jugée durable "
-                           f"(probabilité {_share(p)}).", du.get("justesse_mesuree"), "6 mois après l'alerte",
+        return out("agir", f"{name} ({where}) : en hausse depuis {month_label(du.get('hausse_depuis'))}, une hausse "
+                           f"qui devrait durer.", du.get("justesse_mesuree"), "6 mois après l'alerte",
                    p, "verdicts « durable » justes sur 2019-2025")
     if v == "durable":
-        return out("surveiller", f"{name} ({where}) : signaux contradictoires, hausse jugée durable mais baisse "
-                                 f"{c3} annoncée à 3 mois ({_pct(e3)}).", None, None, p, None)
+        return out("surveiller", f"{name} ({where}) : signaux contradictoires, hausse qui devrait durer mais baisse "
+                                 f"nette annoncée à 3 mois ({_pct(e3)}).", None, None, p, None)
     if v == "buzz" and not (d3 == "hausse" and sure3):
         if d3 == "baisse" and sure3:
-            return out("recul", f"{name} ({where}) : hausse récente probablement passagère, baisse {c3} annoncée "
+            return out("recul", f"{name} ({where}) : hausse récente probablement passagère, baisse nette annoncée "
                                 f"à 3 mois ({_pct(e3)}).", h3.get("justesse_mesuree"), "3 mois",
                        -(e3 or 0), "directions de ce niveau justes sur 2019-2025")
-        return out("prudence", f"{name} ({where}) : hausse en cours depuis {du.get('hausse_depuis')}, probablement "
-                               f"passagère (probabilité d'être durable {_share(p)}).", du.get("justesse_mesuree"),
+        return out("prudence", f"{name} ({where}) : en hausse depuis {month_label(du.get('hausse_depuis'))}, mais "
+                               f"probablement passagère.", du.get("justesse_mesuree"),
                    "6 mois après l'alerte", None if p is None else 1 - p, "verdicts « buzz » justes sur 2019-2025")
     if d3 == "baisse" and sure3:
-        return out("recul", f"{name} ({where}) : baisse {c3} des recherches à 3 mois ({_pct(e3)}).",
+        return out("recul", f"{name} ({where}) : baisse nette des recherches annoncée à 3 mois ({_pct(e3)}).",
                    h3.get("justesse_mesuree"), "3 mois", -(e3 or 0), "directions de ce niveau justes sur 2019-2025")
     if d3 == "hausse" and sure3:
-        extra = " ; hausse jugée buzz probable, à confirmer" if v == "buzz" else " ; pas encore de verdict de durée"
-        return out("surveiller", f"{name} ({where}) : hausse {c3} à 3 mois ({_pct(e3)}){extra}.",
+        extra = ", probablement passagère" if v == "buzz" else ", pas encore installée dans la durée"
+        return out("surveiller", f"{name} ({where}) : hausse nette annoncée à 3 mois ({_pct(e3)}){extra}.",
                    h3.get("justesse_mesuree"), "3 mois", e3, "directions de ce niveau justes sur 2019-2025 "
                                                              "(signal court terme)")
     if radar:
         r = max(radar, key=lambda x: x.get("gain") or 0)
-        return out("surveiller", f"{name} ({where}) : a décollé en {r['decollage_pays']} ({r['decollage_mois']}), "
+        return out("surveiller", f"{name} ({where}) : a décollé en {GEO_LABELS.get(r['decollage_pays'], r['decollage_pays'])} "
+                                 f"({month_label(r['decollage_mois'])}), "
                                  f"un pays souvent en avance d'environ {r['avance_typique_mois']} mois.",
                    r.get("suivi_12_mois_mesure"), "12 mois", r.get("gain"),
                    f"décollages suivis sur 2019-2025 (au hasard : {_share(r.get('taux_de_base'))})")

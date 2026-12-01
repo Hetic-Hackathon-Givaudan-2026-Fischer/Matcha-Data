@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from flavortrends import foundation, v3, v4
 
@@ -45,6 +46,7 @@ class FakeChronos:
 
 
 def test_variables_chronos_sans_futur():
+    pytest.importorskip("torch")          # extra optionnel « foundation »
     months = pd.date_range("2010-01-01", periods=96, freq="MS")
     v = np.array([10.0] * 60 + list(np.linspace(10, 40, 6)) + [40.0] * 30)
     panel = pd.DataFrame({"geo": "FR", "flavor_id": "matcha", "month": months, "search_monthly": v,

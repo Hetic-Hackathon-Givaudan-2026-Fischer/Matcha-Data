@@ -178,6 +178,13 @@ def curve(b: dict, geo: str, flavor_id: str) -> dict | None:
             **{k: c[k] for k in ("debut_historique", "historique", "debut_prevision", "prevision", "bas", "haut")}}
 
 
+def observed_growth(b: dict, geo: str, flavor_id: str) -> float | None:
+    """Recherches des 6 derniers mois réels par rapport aux mêmes 6 mois un an avant (déjà observé, pas prévu)."""
+    h = (b.get("curves", {}).get((geo, flavor_id)) or {}).get("historique") or []
+    before = sum(h[-18:-12]) if len(h) >= 18 else 0
+    return sum(h[-6:]) / before - 1 if before else None
+
+
 def products(b: dict, geo: str, flavor_id: str) -> dict | None:
     """Contexte « produits déjà lancés » (descriptif, jamais une prédiction) : None si le pays est trop peu couvert."""
     pl = (b.get("actions") or {}).get("produits_lances") or {}

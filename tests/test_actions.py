@@ -26,7 +26,7 @@ def test_regles_des_niveaux():
     radar = [{"decollage_pays": "JP", "decollage_mois": "2026-06", "avance_typique_mois": 2,
               "suivi_12_mois_mesure": 0.19, "taux_de_base": 0.06, "gain": 3.2}]
     r = actions.level(card(radar=radar))
-    assert r["niveau"] == "surveiller" and "JP" in r["raison"] and r["fiabilite_mesuree"] == 0.19
+    assert r["niveau"] == "surveiller" and "Japon (juin 2026)" in r["raison"] and r["fiabilite_mesuree"] == 0.19
     assert actions.level(card())["niveau"] == "neutre"
 
 

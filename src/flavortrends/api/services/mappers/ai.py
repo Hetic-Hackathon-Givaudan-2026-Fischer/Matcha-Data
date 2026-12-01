@@ -53,7 +53,8 @@ class AiMapper:
 
     def _interpretation(self, it: D) -> D:
         return {"flavors": [self._ref(s) for s in it.get("aromes") or []], "geos": it.get("pays") or [],
-                "region": it.get("region"), "segment": it.get("segment"), "intent": INTENT[it["intention"]]}
+                "region": it.get("region"), "segment": it.get("segment"), "intent": INTENT[it["intention"]],
+                "horizon": it.get("horizon")}
 
     def answer(self, r: D) -> D:
         return {"question": r["question"], "answer": r["reponse"] or "", "sources": r.get("sources") or [],

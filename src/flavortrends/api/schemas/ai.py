@@ -73,6 +73,8 @@ class AskInterpretation(BaseModel):
     region: RegionCode | None = None
     segment: SegmentCode | None = None
     intent: Literal["opportunity", "risk"]
+    horizon: Literal["3 mois", "6 mois", "12 mois"] | None = Field(
+        None, description="Prévision retenue d'après la date de la question (« début 2027 » -> « 3 mois »)")
 
 
 class AskFact(BaseModel):

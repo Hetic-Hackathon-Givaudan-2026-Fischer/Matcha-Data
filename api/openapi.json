@@ -2606,6 +2606,23 @@
               "risk"
             ],
             "title": "Intent"
+          },
+          "horizon": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "3 mois",
+                  "6 mois",
+                  "12 mois"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Horizon",
+            "description": "Prévision retenue d'après la date de la question (« début 2027 » -> « 3 mois »)"
           }
         },
         "type": "object",

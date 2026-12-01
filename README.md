@@ -1,6 +1,6 @@
 # FlavorTrends · l'observatoire des tendances d'arômes
 
-Projet Data HETIC × Givaudan.
+Projet détecteur de tendances HETIC × Givaudan.
 
 FlavorTrends suit 102 arômes dans 16 zones (15 pays et le monde), mois par mois depuis 2004. Pour chacun, il répond à
 quatre questions :

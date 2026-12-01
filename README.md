@@ -82,12 +82,15 @@ réelles et la conduite à tenir côté application :
 
 | Route | Ce qu'elle donne |
 |---|---|
-| `GET /api/v1/priorities?geo=FR&segment=boissons` | les niveaux d'action d'un pays |
-| `GET /api/v1/regions/{region}/priorities` | une région d'un coup (Europe, Amériques, Asie-Pacifique) |
-| `GET /api/v1/trends/{id}/forecast?geo=FR` | la fiche prévision d'un arôme |
-| `GET /api/v1/trends/{id}/scenarios?geo=FR` | trois scénarios à 12 mois |
-| `GET /api/v1/reliability` | toute la fiabilité mesurée, vérification 2026 comprise |
-| `POST /api/v1/ask` | l'assistant : une question en français, une réponse appuyée sur des faits |
+| `GET /api/v2/flavors` | les 102 arômes, chacun avec son `id` entier (à utiliser dans les autres routes) |
+| `GET /api/v2/priorities?geo=FR&segment=boissons` | les niveaux d'action d'un pays |
+| `GET /api/v2/regions/{region}/priorities` | une région d'un coup (Europe, Amériques, Asie-Pacifique) |
+| `GET /api/v2/flavors/{flavor_id}/forecast?geo=FR` | la fiche prévision d'un arôme |
+| `GET /api/v2/flavors/{flavor_id}/scenarios?geo=FR` | trois scénarios à 12 mois |
+| `GET /api/v2/reliability` | toute la fiabilité mesurée, vérification 2026 comprise |
+| `POST /api/v2/ask` | l'assistant : une question en français, une réponse appuyée sur des faits |
+
+Contrat **v2** (ID entiers, clés anglaises, erreurs `{detail, code}`) : la v1 est retirée, voir `docs/API.md` §6.
 
 ### L'IA locale (Ollama, modèle open source)
 
@@ -170,11 +173,11 @@ Chaque push sur `main` publie l'API Data sur GHCR (workflow `.github/workflows/d
 | --- | --- |
 | `ghcr.io/hetic-hackathon-givaudan-2026-fischer/matcha-data:latest` | Dernier commit de `main` |
 | `…:sha-<commit>` | Chaque commit de `main` (pour revenir en arrière) |
-| `…:1.2.0` | Tag git `v1.2.0` |
+| `…:2.0.0` | Tag git `v2.0.0` (contrat v2 ; version figée par hackathon-app) |
 
 hackathon-app la tire dans son `compose.yml` (service `data`) : `docker compose up` côté app lance aussi cette API, sans cloner ce dépôt.
 Les données servies sont celles de `data/sample` au moment du build : pour mettre à jour l'app, commitez `data/sample` sur `main`.
-Dans l'image, Ollama n'est pas installé : l'assistant (`POST /api/v1/ask`) y donne sa réponse calculée.
+Dans l'image, Ollama n'est pas installé : l'assistant (`POST /api/v2/ask`) y donne sa réponse calculée (hackathon-app fournit un service `ollama`).
 
 ## Méthode
 

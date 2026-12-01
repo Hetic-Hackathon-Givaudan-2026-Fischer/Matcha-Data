@@ -4,7 +4,10 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from flavortrends import api, outlook
+from flavortrends import outlook
+from flavortrends.api import app, store
+
+MATCHA = store.id_of("matcha")
 
 
 def _write(root, name, obj):
@@ -74,22 +77,37 @@ def test_scenarios_sans_llm_et_cache_controle(sample):
 
 
 def test_routes_api(sample):
-    c = TestClient(api.app)
-    r = c.get("/api/v1/trends/matcha/forecast", params={"geo": "FR"})
-    assert r.status_code == 200 and r.json()["horizons"][0]["confiance"] == "très sûre"
-    assert c.get("/api/v1/trends/inconnu/forecast", params={"geo": "FR"}).status_code == 404
-    assert c.get("/api/v1/forecasts", params={"geo": "XX"}).status_code == 422
-    assert len(c.get("/api/v1/forecasts", params={"geo": "FR", "confidence": "très sûre"}).json()) == 1
-    assert c.get("/api/v1/trends/matcha/scenarios", params={"geo": "FR"}).json()["horizon"] == "12 mois"
-    assert c.get("/api/v1/diffusion/radar", params={"geo": "FR"}).json()[0]["a_surveiller_pays"] == "FR"
-    assert c.get("/api/v1/reliability").json()["prevision"]["gain_vs_comme_l_an_dernier"]["3 mois"] == 0.38
+    c = TestClient(app)
+    r = c.get(f"/api/v2/flavors/{MATCHA}/forecast", params={"geo": "FR"})
+    h3 = r.json()["horizons"][0]
+    assert r.status_code == 200 and h3["confidence"] == "high" and h3["direction"] == "up" and h3["horizon_months"] == 3
+    assert r.json()["current_rise_durability"]["months_after_alert"] == 3
+    unknown = c.get("/api/v2/flavors/9999/forecast", params={"geo": "FR"}).json()
+    assert unknown["code"] == "flavor_not_found"                                    # inconnu ≠ « pas de prévision »
+    yuzu = c.get(f"/api/v2/flavors/{store.id_of('yuzu')}/forecast", params={"geo": "JP"}).json()
+    assert yuzu["code"] == "no_forecast"
+    assert c.get("/api/v2/forecasts", params={"geo": "XX"}).status_code == 422
+    assert len(c.get("/api/v2/forecasts", params={"geo": "FR", "confidence": "high"}).json()) == 1
+    assert c.get("/api/v2/forecasts", params={"geo": "JP"}).json()["code"] == "no_forecast"   # même règle partout
+    assert c.get(f"/api/v2/flavors/{MATCHA}/scenarios", params={"geo": "FR"}).json()["horizon_months"] == 12
+    assert c.get("/api/v2/diffusion/radar", params={"geo": "FR"}).json()[0]["follower_geo"] == "FR"
+    rel = c.get("/api/v2/reliability").json()
+    assert rel["forecast"]["horizons"][0] == {"horizon_months": 3, "gain_vs_last_year": 0.38, "direction_accuracy": 0.89,
+                                              "range_80_coverage": 0.84}
+
+
+def test_keyerror_interne_est_une_500(sample, monkeypatch):
+    """Un bug (clé manquante) n'est jamais déguisé en 404 « pas de prévision »."""
+    monkeypatch.setattr(outlook, "forecast_card", lambda geo, fid: {}["bug"])
+    r = TestClient(app, raise_server_exceptions=False).get(f"/api/v2/flavors/{MATCHA}/forecast")
+    assert r.status_code == 500 and r.json()["code"] == "internal_error"
 
 
 def test_resultats_absents_503(tmp_path, monkeypatch):
     raw = outlook.bundle.__wrapped__
     monkeypatch.setattr(outlook, "bundle", lambda: raw(tmp_path))
-    r = TestClient(api.app).get("/api/v1/reliability")
-    assert r.status_code == 503 and "previsions.json" in r.json()["detail"]
+    r = TestClient(app).get("/api/v2/reliability")
+    assert r.status_code == 503 and "previsions.json" in r.json()["detail"] and r.json()["code"] == "data_missing"
 
 
 def test_ce_mois_ci_et_comparaison_entre_pays(sample):
@@ -99,11 +117,12 @@ def test_ce_mois_ci_et_comparaison_entre_pays(sample):
     assert s["hausses_durables"][0]["flavor_id"] == "matcha" and s["buzz_probables"] == []
     c = outlook.countries("matcha")
     assert [x["geo"] for x in c] == ["FR"] and c[0]["horizons"][0]["direction"] == "hausse"
-    client = TestClient(api.app)
-    assert client.get("/api/v1/signals", params={"geo": "FR"}).status_code == 200
-    assert client.get("/api/v1/trends/matcha/countries").json()[0]["geo"] == "FR"
-    assert client.get("/api/v1/trends/inconnu/countries").status_code == 404
-    assert client.get("/api/v1/signals", params={"geo": "JP"}).status_code == 404     # pas de prévision pour ce pays
+    client = TestClient(app)
+    sig = client.get("/api/v2/signals", params={"geo": "FR"}).json()
+    assert sig["sure_rises_3m"][0]["flavor_id"] == MATCHA and sig["durable_rises"][0]["verdict"] == "durable"
+    assert client.get(f"/api/v2/flavors/{MATCHA}/countries").json()[0]["geo"] == "FR"
+    assert client.get("/api/v2/flavors/9999/countries").json()["code"] == "flavor_not_found"
+    assert client.get("/api/v2/signals", params={"geo": "JP"}).json()["code"] == "no_forecast"
 
 
 def test_niveaux_d_action_et_route_priorities(sample):
@@ -120,8 +139,10 @@ def test_niveaux_d_action_et_route_priorities(sample):
     lv = {x["niveau"]: [a["flavor_id"] for a in x["aromes"]] for x in p["niveaux"]}
     assert lv["agir"] == ["matcha"] and lv["recul"] == ["yuzu"] and lv["neutre"] == []
     assert [x["niveau"] for x in p["niveaux"]] == ["agir", "surveiller", "prudence", "recul", "neutre"]
-    client = TestClient(api.app)
-    r = client.get("/api/v1/priorities", params={"geo": "FR"})
-    assert r.status_code == 200 and r.json()["niveaux"][0]["aromes"][0]["raison"].lower().startswith("matcha (france)")
-    assert client.get("/api/v1/priorities", params={"geo": "JP"}).status_code == 404
-    assert client.get("/api/v1/trends/matcha/countries").json()[0]["niveau_action"]["niveau"] == "agir"
+    client = TestClient(app)
+    r = client.get("/api/v2/priorities", params={"geo": "FR"}).json()
+    assert [lv["level"] for lv in r["levels"]] == ["act", "watch", "caution", "decline", "neutral"]
+    act = r["levels"][0]["flavors"][0]
+    assert act["reason"].lower().startswith("matcha (france)") and act["product_launches"]["new_products_12m"] == 42
+    assert client.get("/api/v2/priorities", params={"geo": "JP"}).json()["code"] == "no_forecast"
+    assert client.get(f"/api/v2/flavors/{MATCHA}/countries").json()[0]["action"]["level"] == "act"

@@ -60,7 +60,7 @@ Le projet tient trois principes :
               ┌──────────┴───────────┐                                     assistant (contrôlés)
               ▼                      ▼                                              │
      API Data (FastAPI)      Site statique observatoire/  ◄──────────────────────────┘
-     /api/v1/… , /docs       (observatoire/data/*.json)
+     /api/v2/… , /docs       (observatoire/data/*.json)
 ```
 
 Deux rythmes :

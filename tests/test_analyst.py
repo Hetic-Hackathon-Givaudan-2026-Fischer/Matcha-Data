@@ -113,17 +113,19 @@ def test_repli_si_ollama_injoignable(monkeypatch, tmp_path):
 def test_routes_api_sans_llm(monkeypatch):
     from fastapi.testclient import TestClient
 
-    from flavortrends import api
+    from flavortrends.api import app, store
     t = trend("curry", status="En hausse : probablement passager (buzz)", spike=3.8, v2=13)
-    t.update({"category_3d_aisle": "Boissons", "main_product_type": "boissons"})
-    monkeypatch.setattr(api, "_data", lambda: {"generated_at": "2026-11-12", "count": 1, "trends": [t]})
-    c = TestClient(api.app)
-    ind = c.get("/api/v1/ai/indicators").json()
-    assert ind[0]["trend_status"] == "exploding"
-    r = c.get("/api/v1/trends/curry/insight?use_llm=false").json()
-    assert r["generated_by"] == "fallback" and r["trend_status"] == "exploding"
-    assert c.get("/api/v1/trends/inconnu/insight").status_code == 404
-    assert c.get("/api/v1/trends/curry/insight?focus=nimporte").status_code == 422
+    t.update({"main_product_type": "boissons"})
+    monkeypatch.setattr(store, "trends_data", lambda: {"generated_at": "2026-11-12", "count": 1, "trends": [t]})
+    c, curry = TestClient(app), store.id_of("curry")
+    ind = c.get("/api/v2/ai/indicators").json()
+    assert ind[0]["momentum"] == "exploding" and ind[0]["flavor_id"] == curry
+    assert ind[0]["v2_durable_probability"] == 0.13                               # 0-100 → 0-1
+    r = c.get(f"/api/v2/flavors/{curry}/insight?use_llm=false").json()
+    assert r["generated_by"] == "fallback" and r["momentum"] == "exploding"
+    assert "growth_13w" in r["indicator_definitions"] and "trend_status" not in r["indicator_definitions"]
+    assert c.get("/api/v2/flavors/9999/insight").json()["code"] == "flavor_not_found"
+    assert c.get(f"/api/v2/flavors/{curry}/insight?focus=nimporte").status_code == 422
 
 
 def test_refresh_repete_ne_relance_pas_l_ia(monkeypatch, tmp_path):
@@ -152,10 +154,10 @@ def test_ia_occupee_repli_immediat(monkeypatch):
 def test_erreur_interne_sans_detail(monkeypatch):
     from fastapi.testclient import TestClient
 
-    from flavortrends import api
+    from flavortrends.api import app, store
 
     def boom():
         raise RuntimeError("postgresql://utilisateur@hote-secret:5432")
-    monkeypatch.setattr(api, "_data", boom)
-    r = TestClient(api.app, raise_server_exceptions=False).get("/api/v1/trends")
-    assert r.status_code == 500 and "hote-secret" not in r.text
+    monkeypatch.setattr(store, "trends_data", boom)
+    r = TestClient(app, raise_server_exceptions=False).get("/api/v2/flavors")
+    assert r.status_code == 500 and "hote-secret" not in r.text and r.json()["code"] == "internal_error"

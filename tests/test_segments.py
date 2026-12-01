@@ -3,7 +3,8 @@ import json
 
 from fastapi.testclient import TestClient
 
-from flavortrends import api, outlook, segments
+from flavortrends import outlook, segments
+from flavortrends.api import app, store
 
 
 def test_segments_d_un_arome():
@@ -44,8 +45,9 @@ def test_filtre_marche_et_vue_region(tmp_path, monkeypatch):
     r = outlook.region_priorities("europe")
     assert r["pays"] == ["FR", "DE"] and {a["flavor_id"] for a in r["aromes"]} == {"matcha", "curry"}   # yuzu : rien
     assert [x["geo"] for x in r["aromes"][0]["surveiller"]] == ["FR", "DE"]
-    client = TestClient(api.app)
-    assert client.get("/api/v1/regions/europe/priorities", params={"segment": "sale"}).json()["aromes"][0]["flavor_id"] == "curry"
-    assert client.get("/api/v1/regions/afrique/priorities").status_code == 422
-    assert client.get("/api/v1/priorities", params={"geo": "FR", "segment": "inconnu"}).status_code == 422
-    assert client.get("/api/v1/regions/ameriques/priorities").json()["aromes"] == []        # aucun pays prévu
+    client = TestClient(app)
+    first = client.get("/api/v2/regions/europe/priorities", params={"segment": "sale"}).json()["flavors"][0]
+    assert first["flavor_id"] == store.id_of("curry")
+    assert client.get("/api/v2/regions/afrique/priorities").status_code == 422
+    assert client.get("/api/v2/priorities", params={"geo": "FR", "segment": "inconnu"}).status_code == 422
+    assert client.get("/api/v2/regions/ameriques/priorities").json()["flavors"] == []      # aucun pays prévu

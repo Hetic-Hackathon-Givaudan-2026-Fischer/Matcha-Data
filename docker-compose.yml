@@ -26,6 +26,8 @@ services:
       OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
       LLM_MODEL: ${LLM_MODEL:-qwen2.5:1.5b}
       LLM_TIMEOUT: ${LLM_TIMEOUT:-150}
+      API_KEY: ${API_KEY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
     restart: unless-stopped
 
   pipeline:

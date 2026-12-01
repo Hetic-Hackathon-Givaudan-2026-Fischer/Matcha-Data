@@ -31,6 +31,10 @@ class Missing(Exception):
     """Fichier de résultats absent (calcul pas encore lancé)."""
 
 
+class NoForecast(KeyError):
+    """Pas de prévision pour cet arôme ou ce pays (volume trop faible). Une KeyError ordinaire reste un bug."""
+
+
 def _clean(v):
     """Valeur JSON propre : NaN -> None, flottants arrondis, dates en texte."""
     if v is None or (isinstance(v, float) and math.isnan(v)):
@@ -67,16 +71,29 @@ def bundle(root: Path = SAMPLE) -> dict:
     segs = ({t["trend_id"]: aroma_segments(t) for t in _json(ts).get("trends", [])} if ts.exists() else {})
     cp = root / "forecast" / "courbes.json"
     curves = {(c["geo"], c["flavor_id"]): c for c in _json(cp)} if cp.exists() else {}
-    return {"fc": fc, "fc_metrics": _json(root / "forecast" / "forecast_metrics.json"), "curves": curves,
-            "v4": pd.read_csv(v4p) if v4p.exists() else pd.DataFrame(),
+    v4 = pd.read_csv(v4p) if v4p.exists() else pd.DataFrame()
+    radar = pd.read_json(rp) if rp.exists() else pd.DataFrame()
+    return {"fc": fc, "fc_idx": _index(fc), "v4_idx": _index(v4),
+            "radar_idx": _index(radar, ("flavor_id", "a_surveiller"), first=False), "fc_metrics": _json(root / "forecast" / "forecast_metrics.json"), "curves": curves,
+            "v4": v4,
             "v4_metrics": _json(root / "v4" / "v4_metrics.json") if (root / "v4" / "v4_metrics.json").exists() else {},
-            "radar": pd.read_json(rp) if rp.exists() else pd.DataFrame(),
+            "radar": radar,
             "diffusion": _json(root / "diffusion" / "diffusion.json")
             if (root / "diffusion" / "diffusion.json").exists() else {},
             "actions": _json(root / "actions" / "actions.json") if (root / "actions" / "actions.json").exists() else {},
             "verification": _json(root / "forecast" / "verification.json")
             if (root / "forecast" / "verification.json").exists() else None,
             "segments": segs, "names": names, "root": root}
+
+
+def _index(df: pd.DataFrame, keys: tuple[str, str] = ("geo", "flavor_id"), first: bool = True) -> dict:
+    """Lignes par clé, calculé une fois : évite un filtre pandas par arôme et par pays (/priorities, /regions)."""
+    if not len(df):
+        return {}
+    out: dict = {}
+    for _, r in df.iterrows():
+        out.setdefault((r[keys[0]], r[keys[1]]), []).append(r)
+    return {k: v[0] for k, v in out.items()} if first else out
 
 
 def name_of(b: dict, flavor_id: str) -> str:
@@ -97,11 +114,10 @@ def v4_reliability(metrics: dict, avis: str, verdict: str) -> float | None:
 
 
 def _row(b: dict, geo: str, flavor_id: str) -> pd.Series:
-    fc = b["fc"]
-    sub = fc[(fc["geo"] == geo) & (fc["flavor_id"] == flavor_id)]
-    if not len(sub):
-        raise KeyError(f"{flavor_id} / {geo}")
-    return sub.iloc[0]
+    row = b["fc_idx"].get((geo, flavor_id))
+    if row is None:
+        raise NoForecast(f"{flavor_id} / {geo}")
+    return row
 
 
 def horizons(b: dict, row: pd.Series) -> list[dict]:
@@ -119,13 +135,9 @@ def horizons(b: dict, row: pd.Series) -> list[dict]:
 
 
 def durability(b: dict, geo: str, flavor_id: str) -> dict | None:
-    v4 = b["v4"]
-    if not len(v4):
+    r = b["v4_idx"].get((geo, flavor_id))
+    if r is None:
         return None
-    sub = v4[(v4["geo"] == geo) & (v4["flavor_id"] == flavor_id)]
-    if not len(sub):
-        return None
-    r = sub.iloc[0]
     return {"hausse_depuis": str(r["alert_month"])[:7], "avis": r["avis"], "verdict": r["verdict"],
             "probabilite_durable": _clean(float(r["p_durable"])),
             "justesse_mesuree": v4_reliability(b["v4_metrics"], r["avis"], r["verdict"])}
@@ -133,6 +145,10 @@ def durability(b: dict, geo: str, flavor_id: str) -> dict | None:
 
 def radar_rows(b: dict, flavor_id: str | None = None, geo: str | None = None, useful_only: bool = False) -> list[dict]:
     """Radar de diffusion ; useful_only : seulement les paires qui ont fait mieux que le hasard sur 2019-2025."""
+    if flavor_id and geo:                    # fiche d'un arôme dans un pays : index, sans filtre pandas
+        rows = [r for r in b["radar_idx"].get((flavor_id, geo), [])
+                if not useful_only or r["suivi_12_mois_mesure"] > r["taux_de_base"]]
+        return [_radar_row(b, r) for r in rows]
     rd = b["radar"]
     if not len(rd):
         return []
@@ -142,11 +158,15 @@ def radar_rows(b: dict, flavor_id: str | None = None, geo: str | None = None, us
         rd = rd[rd["flavor_id"] == flavor_id]
     if geo:
         rd = rd[rd["a_surveiller"] == geo]
-    return [{"flavor_id": r["flavor_id"], "aroma_name": name_of(b, r["flavor_id"]),
-             "decollage_pays": r["decollage"], "decollage_mois": str(r["date_decollage"])[:7],
-             "a_surveiller_pays": r["a_surveiller"], "avance_typique_mois": int(r["avance_typique_mois"]),
-             "suivi_12_mois_mesure": _clean(r["suivi_12_mois_mesure"]), "taux_de_base": _clean(r["taux_de_base"]),
-             "gain": _clean(r.get("gain"))} for _, r in rd.iterrows()]
+    return [_radar_row(b, r) for _, r in rd.iterrows()]
+
+
+def _radar_row(b: dict, r: pd.Series) -> dict:
+    return {"flavor_id": r["flavor_id"], "aroma_name": name_of(b, r["flavor_id"]),
+            "decollage_pays": r["decollage"], "decollage_mois": str(r["date_decollage"])[:7],
+            "a_surveiller_pays": r["a_surveiller"], "avance_typique_mois": int(r["avance_typique_mois"]),
+            "suivi_12_mois_mesure": _clean(r["suivi_12_mois_mesure"]), "taux_de_base": _clean(r["taux_de_base"]),
+            "gain": _clean(r.get("gain"))}
 
 
 def curve(b: dict, geo: str, flavor_id: str) -> dict | None:
@@ -188,7 +208,7 @@ def priorities(geo: str = "WORLD", segment: str | None = None, b: dict | None = 
     from . import actions, segments
     b = b or bundle()
     if geo not in set(b["fc"]["geo"]):
-        raise KeyError(geo)
+        raise NoForecast(geo)
     if segment and segment not in segments.SEGMENTS:
         raise ValueError(segment)
     items = []
@@ -219,7 +239,7 @@ def region_priorities(region: str, segment: str | None = None, b: dict | None = 
     from . import actions, segments
     b = b or bundle()
     if region not in segments.REGIONS:
-        raise KeyError(region)
+        raise NoForecast(region)
     if segment and segment not in segments.SEGMENTS:
         raise ValueError(segment)
     label, geos = segments.REGIONS[region]
@@ -271,7 +291,7 @@ def signals(geo: str = "WORLD", b: dict | None = None) -> dict:
     """« Ce mois-ci » pour un pays : directions sûres à 3 mois et verdicts V4 des hausses en cours."""
     b = b or bundle()
     if geo not in set(b["fc"]["geo"]):
-        raise KeyError(geo)
+        raise NoForecast(geo)
     items = forecast_list(geo, "3 mois", None, b)
     ups = [x for x in items if x["direction"] == "hausse"]
     downs = sorted((x for x in items if x["direction"] == "baisse"), key=lambda x: x["evolution"] or 0)
@@ -291,9 +311,9 @@ def signals(geo: str = "WORLD", b: dict | None = None) -> dict:
 def countries(flavor_id: str, b: dict | None = None) -> list[dict]:
     """Un arôme dans tous les pays où il est assez recherché : prévisions 3 / 6 / 12 mois et verdict V4."""
     b = b or bundle()
-    geos = [g for g in GEO_LABELS if len(b["fc"][(b["fc"]["geo"] == g) & (b["fc"]["flavor_id"] == flavor_id)])]
+    geos = [g for g in GEO_LABELS if (g, flavor_id) in b["fc_idx"]]
     if not geos:
-        raise KeyError(flavor_id)
+        raise NoForecast(flavor_id)
     out = []
     for g in geos:
         c = forecast_card(g, flavor_id, b)

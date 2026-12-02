@@ -1,4 +1,4 @@
-"""Modèle V3 : durable ou buzz, dès la première alerte, avec plusieurs sources et une validation DANS LE TEMPS.
+"""Modèle de pérennité : durable ou buzz, dès la première alerte, avec plusieurs sources et une validation DANS LE TEMPS.
 
 Différences avec V2 (spike2.py) :
 - données : historique MENSUEL de Google Trends depuis 2004 (16 zones) au lieu de 5 ans hebdomadaires ;
@@ -6,8 +6,9 @@ Différences avec V2 (spike2.py) :
 - variables : forme de la courbe (comme V2) + tendance de fond sur 2 ans, âge de l'arôme, buzz passés,
   DIFFUSION entre pays (combien d'autres pays montent en même temps), Wikipédia, lancements de produits
   (Open Food Facts) et importations (Comtrade) quand ils existent à la date de l'alerte ;
-- validation : apprentissage sur les alertes AVANT 2019, test sur 2019-2025 (le modèle n'a jamais vu ces années),
-  intervalles de confiance par rééchantillonnage des arômes (bootstrap).
+- validation : apprentissage purgé (issues connues avant la date de coupure) sur les alertes AVANT 2019,
+  test sur 2019-2025 (le modèle n'a jamais vu ces années), intervalles de confiance par rééchantillonnage
+  des arômes (bootstrap).
 
 Règles (mêmes principes que V2, transposés au mois) :
 - alerte au mois t : moyenne des 3 derniers mois ≥ +20 % vs les 3 précédents ET ≥ +20 % vs les mêmes mois un an
@@ -85,6 +86,11 @@ HISTORY = ["g6", "peak_pos", "dist_12max", "family_yoy", "past_durable_rate", "o
            "months_since_last", "n_geos_alert_12m"]
 
 
+def known_before(lab: pd.DataFrame, cut: pd.Timestamp) -> pd.DataFrame:
+    """Purge : seulement les cas dont l'issue (12 mois après l'alerte) était connue avant `cut`."""
+    return lab[lab["alert_month"] + pd.DateOffset(months=12) < cut]
+
+
 def _ratio(a: float, b: float) -> float:
     return a / b - 1 if b and b > 0 and np.isfinite(a) and np.isfinite(b) else np.nan
 
@@ -102,7 +108,10 @@ def _yoy(s: np.ndarray, i: int, k: int = 3) -> float:
 def alert_at(v: np.ndarray, i: int) -> bool:
     if i < 14:
         return False
-    m3, prev3, ya = v[i - 2:i + 1].mean(), v[i - 5:i - 2].mean(), v[i - 14:i - 11].mean()
+    w_cur, w_prev, w_ya = v[i - 2:i + 1], v[i - 5:i - 2], v[i - 14:i - 11]
+    if not (np.isfinite(w_cur).all() and np.isfinite(w_prev).all() and np.isfinite(w_ya).all()):
+        return False
+    m3, prev3, ya = w_cur.mean(), w_prev.mean(), w_ya.mean()
     return bool(m3 >= MIN_LEVEL and prev3 > 0 and ya > 0 and m3 / prev3 - 1 >= RISE and m3 / ya - 1 >= YOY)
 
 
@@ -143,22 +152,26 @@ class Series:
 
 
 def load_series(panel: pd.DataFrame) -> dict[tuple[str, str], Series]:
+    """Réindexe chaque série sur un calendrier mensuel régulier sans jeter toute la série pour un mois manquant."""
     out = {}
     for (g, f), sub in panel.groupby(["geo", "flavor_id"]):
         # seulement les mois où Google Trends a une valeur (les autres sources débordent parfois la période)
-        sub = sub[sub["search_monthly"].notna()].sort_values("month")
+        sub = sub[sub["search_monthly"].notna()].drop_duplicates("month", keep="last").sort_values("month")
         if len(sub) < 36:
             continue
         expected = pd.date_range(sub["month"].iloc[0], sub["month"].iloc[-1], freq="MS")
         if len(expected) != len(sub):
-            log.warning("[v3] %s/%s : %s mois manquants au milieu de la série, ignorée", g, f, len(expected) - len(sub))
+            log.debug("[trend_persistence] %s/%s : %s mois manquants réindexés en NaN", g, f, len(expected) - len(sub))
+        full = sub.set_index("month").reindex(expected)
+        v = full["search_monthly"].to_numpy(dtype=float)
+        if np.nanmean(v) < 1:
             continue
-        v = sub["search_monthly"].to_numpy(dtype=float)
-        if v.mean() < 1:
-            continue
-        out[(g, f)] = Series(g, f, pd.DatetimeIndex(sub["month"]), v,
-                             sub["wiki_share"].to_numpy(dtype=float), sub["launch_share"].to_numpy(dtype=float),
-                             sub["imports_kg"].to_numpy(dtype=float))
+        out[(g, f)] = Series(
+            g, f, expected, v,
+            full["wiki_share"].to_numpy(dtype=float),
+            full["launch_share"].to_numpy(dtype=float),
+            full["imports_kg"].to_numpy(dtype=float),
+        )
     return out
 
 
@@ -170,8 +183,11 @@ def build_cases(panel: pd.DataFrame, horizon: int = 0) -> pd.DataFrame:
     # croissance sur un an de chaque (zone, arôme) à chaque mois : pour la diffusion entre pays
     yoy_map: dict[tuple[str, str], pd.Series] = {}
     for k, s in series.items():
-        yoy_map[k] = pd.Series([_yoy(s.search, i) if s.search[max(0, i - 2):i + 1].mean() >= MIN_LEVEL else np.nan
-                                for i in range(len(s.search))], index=s.months)
+        yoy_vals = []
+        for i in range(len(s.search)):
+            w = s.search[max(0, i - 2):i + 1]
+            yoy_vals.append(_yoy(s.search, i) if np.isfinite(w).all() and w.mean() >= MIN_LEVEL else np.nan)
+        yoy_map[k] = pd.Series(yoy_vals, index=s.months)
     by_flavor: dict[str, list[str]] = {}
     for g, f in series:
         by_flavor.setdefault(f, []).append(g)
@@ -184,32 +200,49 @@ def build_cases(panel: pd.DataFrame, horizon: int = 0) -> pd.DataFrame:
     for (g, f), s in series.items():
         v = s.search
         alerts = first_alerts(v)
-        active = np.where(v >= MIN_LEVEL)[0]
+        active = np.where(np.isfinite(v) & (v >= MIN_LEVEL))[0]
         for n_prev, a in enumerate(alerts):
             i = a + horizon                 # date de DÉCISION : variables calculées avec les données jusqu'à i inclus
             if i >= len(v):
                 continue
-            m3_alert = v[a - 2:a + 1].mean()
+            m3_alert = float(v[a - 2:a + 1].mean())
             t = s.months[i]
             last12, prev12 = v[max(0, i - 11):i + 1], v[max(0, i - 23):max(0, i - 11)]
             others = [yoy_map[(g2, f)].get(t, np.nan) for g2 in by_flavor[f] if g2 not in (g, "WORLD")]
             others = [x for x in others if np.isfinite(x)]
             world = yoy_map.get(("WORLD", f))
-            m3 = v[i - 2:i + 1].mean()
-            hist_max = v[:max(1, i - 2)].max()
+            m3 = float(v[i - 2:i + 1].mean()) if np.isfinite(v[i - 2:i + 1]).all() else np.nan
+            prev3 = float(v[i - 5:i - 2].mean()) if i >= 5 and np.isfinite(v[i - 5:i - 2]).all() else np.nan
+            ya3 = float(v[i - 14:i - 11].mean()) if i >= 14 and np.isfinite(v[i - 14:i - 11]).all() else np.nan
+            hist_slice = v[:max(1, i - 2)]
+            hist_max = float(np.nanmax(hist_slice)) if np.isfinite(hist_slice).any() else np.nan
+            l12_ok = np.isfinite(last12).sum() >= 9
+            l12_mean = float(np.nanmean(last12)) if l12_ok else np.nan
+            l12_max = float(np.nanmax(last12)) if l12_ok else np.nan
             x36 = v[max(0, i - 35):i + 1]
+            ok36 = np.isfinite(x36)
+            slope36 = (
+                float(np.polyfit(np.arange(len(x36))[ok36], x36[ok36], 1)[0] * 12 / x36[ok36].mean())
+                if ok36.sum() >= 24 and x36[ok36].mean() > 0 else np.nan
+            )
             seas = np.nan
-            if i >= 47 and v[i - 35:i + 1].std() > 0 and v[i - 47:i - 11].std() > 0:
-                seas = float(np.corrcoef(v[i - 35:i + 1], v[i - 47:i - 11])[0, 1])
+            if i >= 47:
+                a36, b36 = v[i - 35:i + 1], v[i - 47:i - 11]
+                ok_s = np.isfinite(a36) & np.isfinite(b36)
+                if ok_s.sum() >= 24 and a36[ok_s].std() > 0 and b36[ok_s].std() > 0:
+                    seas = float(np.corrcoef(a36[ok_s], b36[ok_s])[0, 1])
             since = v[a:i + 1]
+            since_ok = np.isfinite(since).any()
             rows.append({
                 "geo": g, "flavor_id": f, "month": t, "alert_month": s.months[a], "horizon": horizon,
                 "label": label_at(v, a),       # issue toujours mesurée 10 à 12 mois après l'ALERTE
-                "g3": _ratio(m3, v[i - 5:i - 2].mean()), "yoy": _ratio(m3, v[i - 14:i - 11].mean()),
-                "vol12": last12.std() / last12.mean() if last12.mean() > 0 else np.nan,
-                "peak": v[i - 2:i + 1].max() / last12.mean() if last12.mean() > 0 else np.nan,
-                "accel": v[i] / m3 if m3 > 0 else np.nan,
-                "g24": _ratio(last12.mean(), prev12.mean()) if len(prev12) >= 6 else np.nan,
+                "g3": _ratio(m3, prev3), "yoy": _ratio(m3, ya3),
+                "vol12": float(np.nanstd(last12)) / l12_mean if l12_ok and l12_mean > 0 else np.nan,
+                "peak": float(np.nanmax(v[i - 2:i + 1])) / l12_mean
+                if l12_ok and l12_mean > 0 and np.isfinite(v[i - 2:i + 1]).any() else np.nan,
+                "accel": v[i] / m3 if np.isfinite(v[i]) and np.isfinite(m3) and m3 > 0 else np.nan,
+                "g24": _ratio(l12_mean, float(np.nanmean(prev12)))
+                if l12_ok and np.isfinite(prev12).sum() >= 6 else np.nan,
                 "level": m3,
                 "age_months": int(i - active[0]) if len(active) and active[0] <= i else 0,
                 "past_episodes": n_prev,
@@ -220,34 +253,34 @@ def build_cases(panel: pd.DataFrame, horizon: int = 0) -> pd.DataFrame:
                 "imports_yoy": _ratio(np.nansum(s.imports[max(0, i - 11):i + 1]),
                                       np.nansum(s.imports[max(0, i - 23):max(0, i - 11)]))
                 if np.isfinite(s.imports[max(0, i - 23):i + 1]).sum() >= 20 else np.nan,
-                "record": m3 / hist_max if hist_max > 0 else np.nan,
-                "slope36": float(np.polyfit(np.arange(len(x36)), x36, 1)[0] * 12 / x36.mean())
-                if len(x36) >= 24 and x36.mean() > 0 else np.nan,
+                "record": m3 / hist_max if np.isfinite(m3) and np.isfinite(hist_max) and hist_max > 0 else np.nan,
+                "slope36": slope36,
                 "seasonality": seas,
-                "rise_size": (m3 - v[i - 5:i - 2].mean()) / 100.0,
-                "g6": _ratio(v[i - 5:i + 1].mean(), v[i - 11:i - 5].mean()) if i >= 11 else np.nan,
-                "peak_pos": 11 - int(np.argmax(last12)) if len(last12) == 12 else np.nan,
-                "dist_12max": m3 / last12.max() if last12.max() > 0 else np.nan,
+                "rise_size": (m3 - prev3) / 100.0 if np.isfinite(m3) and np.isfinite(prev3) else np.nan,
+                "g6": _ratio(float(np.nanmean(v[i - 5:i + 1])), float(np.nanmean(v[i - 11:i - 5])))
+                if i >= 11 and np.isfinite(v[i - 11:i + 1]).all() else np.nan,
+                "peak_pos": 11 - int(np.nanargmax(last12)) if len(last12) == 12 and l12_ok else np.nan,
+                "dist_12max": m3 / l12_max if np.isfinite(m3) and l12_ok and l12_max > 0 else np.nan,
                 "family_yoy": float(np.nanmean(fam)) if (fam := [yoy_map[(g, f2)].get(t, np.nan)
                                                                  for f2 in family_of.get(f, ())
                                                                  if (g, f2) in yoy_map]) and np.isfinite(fam).any()
                 else np.nan,
                 # ce qui s'est passé DEPUIS l'alerte (nul à la date de l'alerte)
                 "since_change": _ratio(m3, m3_alert),
-                "since_max": since.max() / m3_alert if m3_alert > 0 else np.nan,
-                "since_min": since.min() / m3_alert if m3_alert > 0 else np.nan,
-                "since_last": v[i] / m3_alert if m3_alert > 0 else np.nan,
+                "since_max": float(np.nanmax(since)) / m3_alert if since_ok and m3_alert > 0 else np.nan,
+                "since_min": float(np.nanmin(since)) / m3_alert if since_ok and m3_alert > 0 else np.nan,
+                "since_last": v[i] / m3_alert if np.isfinite(v[i]) and m3_alert > 0 else np.nan,
             })
     df = pd.DataFrame(rows)
     if len(df):
         df = add_history_features(df)
-    for c in ("g3", "yoy", "g24", "wiki_yoy", "launch_yoy", "imports_yoy", "world_yoy"):
-        df[c] = df[c].clip(-0.95, 20)          # quelques séries partent de presque 0 : on borne les ratios
+        for c in ("g3", "yoy", "g24", "wiki_yoy", "launch_yoy", "imports_yoy", "world_yoy"):
+            df[c] = df[c].clip(-0.95, 20)          # quelques séries partent de presque 0 : on borne les ratios
     return df
 
 
 def add_history_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Ce que l'on sait des hausses PASSÉES à la date de l'alerte (issue connue = alerte au moins 12 mois avant) :
+    """Ce que l'on sait des hausses PASSÉES à la date de décision `month` (issues basées sur `alert_month`) :
     - past_durable_rate : part des hausses passées de cet arôme, dans ce pays, qui ont duré ;
     - other_geos_durable_rate : idem dans les autres pays ;
     - months_since_last : mois depuis la hausse précédente dans ce pays ;
@@ -255,7 +288,7 @@ def add_history_features(df: pd.DataFrame) -> pd.DataFrame:
     df = df.sort_values("month").reset_index(drop=True)
     known = df["label"].notna().to_numpy()
     durable = (df["label"] == "durable").to_numpy()
-    months = df["month"].to_numpy()
+    alert_months = df["alert_month"].to_numpy()
     geo, fl = df["geo"].to_numpy(), df["flavor_id"].to_numpy()
     out = {k: np.full(len(df), np.nan) for k in ("past_durable_rate", "other_geos_durable_rate",
                                                   "months_since_last", "n_geos_alert_12m")}
@@ -266,19 +299,25 @@ def add_history_features(df: pd.DataFrame) -> pd.DataFrame:
         idxs = np.array(idxs)
         for j in idxs:
             t = df.at[j, "month"]
-            known_by_t = idxs[(months[idxs] <= np.datetime64(t - pd.DateOffset(months=12))) & known[idxs]]
+            a_t = df.at[j, "alert_month"]
+            cut_known = np.datetime64(t - pd.DateOffset(months=12))
+            known_by_t = idxs[(alert_months[idxs] <= cut_known) & known[idxs]]
             same = known_by_t[geo[known_by_t] == geo[j]]
             other = known_by_t[geo[known_by_t] != geo[j]]
             if len(same):
                 out["past_durable_rate"][j] = durable[same].mean()
             if len(other) >= 2:
                 out["other_geos_durable_rate"][j] = durable[other].mean()
-            prev_same = idxs[(geo[idxs] == geo[j]) & (months[idxs] < np.datetime64(t))]
+            prev_same = idxs[(geo[idxs] == geo[j]) & (alert_months[idxs] < np.datetime64(a_t))]
             if len(prev_same):
-                last = pd.Timestamp(months[prev_same].max())
-                out["months_since_last"][j] = (t.year - last.year) * 12 + t.month - last.month
-            recent = idxs[(months[idxs] > np.datetime64(t - pd.DateOffset(months=12))) & (months[idxs] <= np.datetime64(t))
-                          & (geo[idxs] != geo[j]) & (geo[idxs] != "WORLD")]
+                last = pd.Timestamp(alert_months[prev_same].max())
+                out["months_since_last"][j] = (a_t.year - last.year) * 12 + a_t.month - last.month
+            recent = idxs[
+                (alert_months[idxs] > cut_known)
+                & (alert_months[idxs] <= np.datetime64(t))
+                & (geo[idxs] != geo[j])
+                & (geo[idxs] != "WORLD")
+            ]
             out["n_geos_alert_12m"][j] = len(set(geo[recent]))
     for k, v in out.items():
         df[k] = v
@@ -288,18 +327,18 @@ def add_history_features(df: pd.DataFrame) -> pd.DataFrame:
 # --------------------------------------------------------------------------- modèles
 def _xy(df: pd.DataFrame, cols: list[str]) -> tuple[np.ndarray, np.ndarray]:
     X = df[cols].astype(float).copy()
-    for c in ("g3", "yoy", "g24", "wiki_yoy", "launch_yoy", "imports_yoy", "world_yoy"):
+    for c in ("g3", "yoy", "g24", "wiki_yoy", "launch_yoy", "imports_yoy", "world_yoy", "yt_yoy", "yt_g3"):
         if c in X:
-            X[c] = np.log1p(X[c])
+            X[c] = np.log1p(X[c].clip(-0.95, 20))
     for c in ("peak", "accel", "level"):
         if c in X:
             X[c] = np.log(X[c].clip(lower=0.01))
     return X.to_numpy(), (df["label"] == "durable").astype(int).to_numpy()
 
 
-V3_NAME = "V3 final (extra-trees, gagnant du benchmark)"
+V3_NAME = "Pérennité mensuelle (extra-trees, gagnant du benchmark)"
 MODELS = (("V2 (forme de la courbe)", V2_LIKE, "logistic"),
-          ("V3 régression logistique (version du 18/11 matin)", FINAL, "logistic"),
+          ("Pérennité régression logistique", FINAL, "logistic"),
           (V3_NAME, FINAL, FINAL_KIND))
 THRESHOLDS = {V3_NAME: THRESHOLD}        # seuil choisi en validation interne ; 0,5 pour les autres
 
@@ -357,9 +396,9 @@ def bootstrap(test: pd.DataFrame, proba: np.ndarray, n: int = 500, seed: int = 0
 
 
 def evaluate(cases: pd.DataFrame, split: pd.Timestamp = SPLIT) -> dict:
-    """Apprend avant `split`, teste après. Compare hasard, V1, V2 (mêmes variables que V2) et V3."""
+    """Apprend avant `split` (avec purge), teste après. Compare hasard, V1, V2 (mêmes variables que V2) et V3."""
     lab = cases[cases["label"].notna()].copy()
-    train, test = lab[lab["month"] < split], lab[lab["month"] >= split]
+    train, test = known_before(lab, split), lab[lab["month"] >= split]
     y_tr = (train["label"] == "durable").astype(int).to_numpy()
     y_te = (test["label"] == "durable").astype(int).to_numpy()
     res = {"split": split.date().isoformat(), "train": {"cas": len(train), "durables": int(y_tr.sum()),
@@ -410,18 +449,19 @@ def to_json(res: dict) -> str:
 
 
 def evaluate_strict(cases: pd.DataFrame, split: pd.Timestamp = SPLIT, folds: int = 5) -> dict:
-    """Validation la plus sévère : chaque cas de test (2019+) est prédit par un modèle qui n'a vu NI ces années,
-    NI cet arôme (les arômes sont répartis en 5 groupes ; on apprend sur les 4 autres groupes, avant 2019).
+    """Validation la plus sévère : chaque cas de test (2019+) est prédit par un modèle qui n'a vu NI ces années
+    (apprentissage purgé), NI cet arôme (les arômes sont répartis en 5 groupes ; on apprend sur les 4 autres).
     C'est la situation réelle d'un arôme qui émerge et qu'on n'a jamais suivi."""
     from sklearn.model_selection import GroupKFold
     lab = cases[cases["label"].notna()].reset_index(drop=True)
     test_mask = (lab["month"] >= split).to_numpy()
+    train_purged_mask = ((lab["alert_month"] + pd.DateOffset(months=12)) < split).to_numpy()
     flavors = lab["flavor_id"].to_numpy()
     y = (lab["label"] == "durable").astype(int).to_numpy()
     out = {name: np.full(len(lab), np.nan) for name, _, _ in MODELS}
     for _, test_idx in GroupKFold(n_splits=folds).split(lab, y, groups=flavors):
         held = set(flavors[test_idx])
-        tr = (~test_mask) & ~np.isin(flavors, list(held))
+        tr = train_purged_mask & ~np.isin(flavors, list(held))
         te = test_mask & np.isin(flavors, list(held))
         if te.sum() == 0:
             continue
@@ -431,8 +471,8 @@ def evaluate_strict(cases: pd.DataFrame, split: pd.Timestamp = SPLIT, folds: int
             X_te, _ = _xy(lab[te], cols_ok)
             out[name][te] = make_model(kind).fit(X_tr, y[tr]).predict_proba(X_te)[:, 1]
     test = lab[test_mask]
-    res = {"principe": "arômes jamais vus ET années jamais vues (5 groupes d'arômes)", "cas": int(test_mask.sum()),
-           "modeles": {}}
+    res = {"principe": "arômes jamais vus ET années jamais vues (5 groupes d'arômes, apprentissage purgé)",
+           "cas": int(test_mask.sum()), "modeles": {}}
     res["modeles"]["V1 (gros pic = buzz)"] = {
         k: round(v, 3) for k, v in scores(y[test_mask], (test["peak"].fillna(1) < 1.5).astype(float).to_numpy()).items()}
     for name, p in out.items():
@@ -444,7 +484,7 @@ def evaluate_strict(cases: pd.DataFrame, split: pd.Timestamp = SPLIT, folds: int
 
 
 def fit_final(cases: pd.DataFrame):
-    """Modèle V3 de production : mêmes variables, appris sur TOUS les cas étiquetés (2005-2025)."""
+    """Modèle de pérennité de production : mêmes variables, appris sur TOUS les cas étiquetés (2005-2025)."""
     lab = cases[cases["label"].notna()]
     cols = usable(lab, FINAL)
     X, y = _xy(lab, cols)
@@ -541,7 +581,7 @@ class _Balanced:
 
 def benchmark(cases: pd.DataFrame, feature_sets: dict | None = None, top_k_ensemble: int = 3,
               on_progress=None) -> pd.DataFrame:
-    """Compare chaque (modèle, ensemble de variables) sur les validations INTERNES uniquement (jamais le test).
+    """Compare chaque (modèle, ensemble de variables) sur les validations INTERNES purgées (jamais le test).
     Ajoute un « ensemble » = moyenne des probabilités des k meilleurs modèles (choisis eux aussi en interne)."""
     feature_sets = feature_sets or FEATURE_SETS
     lab = cases[cases["label"].notna() & (cases["month"] < SPLIT)]
@@ -551,7 +591,8 @@ def benchmark(cases: pd.DataFrame, feature_sets: dict | None = None, top_k_ensem
         for m_name, factory in models.items():
             fold_scores, fold_p = [], []
             for cut, end in INNER_FOLDS:
-                tr, va = lab[lab["month"] < cut], lab[(lab["month"] >= cut) & (lab["month"] < end)]
+                tr = known_before(lab, cut)
+                va = lab[(lab["month"] >= cut) & (lab["month"] < end)]
                 cols = usable(tr, cols_all)
                 X_tr, y_tr = _xy(tr, cols)
                 X_va, y_va = _xy(va, cols)
@@ -586,15 +627,15 @@ def benchmark(cases: pd.DataFrame, feature_sets: dict | None = None, top_k_ensem
 
 def evaluate_walk_forward(cases: pd.DataFrame, years: range = range(2019, 2026), models=None) -> dict:
     """Validation GLISSANTE, comme en production (modèle réentraîné chaque année) : pour prédire les alertes de
-    l'année Y, on n'apprend que sur les épisodes dont l'issue était CONNUE au 1er janvier de Y (alerte ≤ Y-1 moins
-    12 mois). Aucune donnée future n'est utilisée."""
+    l'année Y, on n'apprend que sur les épisodes dont l'issue était CONNUE au 1er janvier de Y (alerte + 12 mois < Y).
+    Aucune donnée future n'est utilisée."""
     lab = cases[cases["label"].notna()].reset_index(drop=True)
     models = models or [(n, c, k) for n, c, k in MODELS]
     y_all = (lab["label"] == "durable").astype(int).to_numpy()
     preds = {n: np.full(len(lab), np.nan) for n, _, _ in models}
     for year in years:
         start = pd.Timestamp(f"{year}-01-01")
-        tr = (lab["month"] <= start - pd.DateOffset(months=13)).to_numpy()
+        tr = ((lab["alert_month"] + pd.DateOffset(months=12)) < start).to_numpy()
         te = ((lab["month"] >= start) & (lab["month"] < start + pd.DateOffset(years=1))).to_numpy()
         if te.sum() == 0 or len(set(y_all[tr])) < 2:
             continue

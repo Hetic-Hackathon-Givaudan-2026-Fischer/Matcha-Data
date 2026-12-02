@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from flavortrends import v3
+from flavortrends import trend_persistence
 
 
 def panel_from(series: dict[tuple[str, str], np.ndarray], start="2010-01-01") -> pd.DataFrame:
@@ -24,17 +24,17 @@ def buzz(n=96, at=60):
 def test_etiquettes_durable_et_buzz():
     for maker, expected in ((durable, "durable"), (buzz, "buzz")):
         v = maker()
-        alerts = v3.first_alerts(v)
+        alerts = trend_persistence.first_alerts(v)
         assert len(alerts) == 1 and 60 <= alerts[0] <= 66
-        assert v3.label_at(v, alerts[0]) == expected
+        assert trend_persistence.label_at(v, alerts[0]) == expected
 
 
 def test_pas_d_etiquette_si_donnees_manquantes():
     v = durable()
-    i = v3.first_alerts(v)[0]
+    i = trend_persistence.first_alerts(v)[0]
     v[i + 11] = np.nan                       # un mois manquant dans la fenêtre « un an après »
-    assert v3.label_at(v, i) is None         # et surtout pas « buzz » par défaut
-    assert v3.label_at(durable()[: i + 5], i) is None    # pas assez de recul
+    assert trend_persistence.label_at(v, i) is None         # et surtout pas « buzz » par défaut
+    assert trend_persistence.label_at(durable()[: i + 5], i) is None    # pas assez de recul
 
 
 def test_aucune_fuite_du_futur():
@@ -42,12 +42,12 @@ def test_aucune_fuite_du_futur():
     rng = np.random.default_rng(0)
     series = {("FR", f"a{k}"): durable() + rng.normal(0, 0.3, 96) for k in range(3)}
     series.update({("DE", f"a{k}"): buzz() + rng.normal(0, 0.3, 96) for k in range(3)})
-    full = v3.build_cases(panel_from(series))
+    full = trend_persistence.build_cases(panel_from(series))
     cut_month = full["month"].max()
-    cut = v3.build_cases(panel_from({k: v[: pd.date_range("2010-01-01", cut_month, freq="MS").size]
+    cut = trend_persistence.build_cases(panel_from({k: v[: pd.date_range("2010-01-01", cut_month, freq="MS").size]
                                      for k, v in series.items()}))
-    a = full[full["month"] <= cut_month].set_index(["geo", "flavor_id", "month"])[v3.FINAL].sort_index()
-    b = cut.set_index(["geo", "flavor_id", "month"])[v3.FINAL].sort_index()
+    a = full[full["month"] <= cut_month].set_index(["geo", "flavor_id", "month"])[trend_persistence.FINAL].sort_index()
+    b = cut.set_index(["geo", "flavor_id", "month"])[trend_persistence.FINAL].sort_index()
     pd.testing.assert_frame_equal(a, b)
 
 
@@ -64,12 +64,12 @@ def test_evaluation_bout_en_bout():
         at = 30 + (k % 10) * 12
         maker = durable if k % 2 == 0 else spike
         series[("FR", f"x{k}")] = maker(n=at + 30, at=at) + rng.normal(0, 0.3, at + 30)
-    cases = v3.build_cases(panel_from(series, start="2008-01-01"))
-    res = v3.evaluate(cases, split=pd.Timestamp("2014-01-01"))
-    assert {"hasard", v3.V3_NAME} <= set(res["modeles"])
-    assert res["modeles"][v3.V3_NAME]["roc_auc"] > 0.8     # séries très nettes : le modèle doit les séparer
-    model, cols = v3.fit_final(cases)
-    assert set(cols) <= set(v3.FINAL)
+    cases = trend_persistence.build_cases(panel_from(series, start="2008-01-01"))
+    res = trend_persistence.evaluate(cases, split=pd.Timestamp("2014-01-01"))
+    assert {"hasard", trend_persistence.V3_NAME} <= set(res["modeles"])
+    assert res["modeles"][trend_persistence.V3_NAME]["roc_auc"] > 0.8     # séries très nettes : le modèle doit les séparer
+    model, cols = trend_persistence.fit_final(cases)
+    assert set(cols) <= set(trend_persistence.FINAL)
 
 
 def test_aucune_fuite_du_futur_a_3_et_6_mois():
@@ -78,11 +78,11 @@ def test_aucune_fuite_du_futur_a_3_et_6_mois():
     series = {("FR", f"a{k}"): durable() + rng.normal(0, 0.3, 96) for k in range(2)}
     series.update({("DE", f"b{k}"): spike() + rng.normal(0, 0.3, 96) for k in range(2)})
     for h in (3, 6):
-        full = v3.build_cases(panel_from(series), horizon=h)
+        full = trend_persistence.build_cases(panel_from(series), horizon=h)
         cut_month = full["month"].max()
         n = pd.date_range("2010-01-01", cut_month, freq="MS").size
-        cut = v3.build_cases(panel_from({k: v[:n] for k, v in series.items()}), horizon=h)
-        cols = v3.FINAL + v3.SINCE
+        cut = trend_persistence.build_cases(panel_from({k: v[:n] for k, v in series.items()}), horizon=h)
+        cols = trend_persistence.FINAL + trend_persistence.SINCE
         a = full[full["month"] <= cut_month].set_index(["geo", "flavor_id", "month"])[cols].sort_index()
         b = cut.set_index(["geo", "flavor_id", "month"])[cols].sort_index()
         pd.testing.assert_frame_equal(a, b)

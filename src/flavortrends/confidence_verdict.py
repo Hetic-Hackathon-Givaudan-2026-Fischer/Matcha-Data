@@ -1,6 +1,6 @@
-"""V4 : verdict calibré AVEC NIVEAU DE CONFIANCE, qui s'affine dans le temps.
+"""Verdict calibré AVEC NIVEAU DE CONFIANCE, qui s'affine dans le temps.
 
-Pourquoi : prédire dès le premier mois d'une hausse si elle tiendra un an est difficile (V3 : 61 % de bonnes
+Pourquoi : prédire dès le premier mois d'une hausse si elle tiendra un an est difficile (modèle à l'alerte : 61 % de bonnes
 réponses sur tous les cas). Un outil utile en entreprise ne doit pas trancher quand il ne sait pas : il dit
 - « durable (confiance élevée) » quand le modèle est sûr ;
 - « buzz probable » quand il penche nettement vers le buzz ;
@@ -22,7 +22,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from . import v3
+from . import trend_persistence
 
 HORIZONS = (0, 3, 6)
 TARGET_DURABLE = 0.90           # précision visée pour « durable (confiance élevée) »
@@ -48,12 +48,12 @@ def available_candidates() -> tuple[str, ...]:
 
 
 def features(horizon: int, extra: list[str] | None = None) -> list[str]:
-    return v3.FINAL + (v3.SINCE if horizon else []) + list(extra or [])
+    return trend_persistence.FINAL + (trend_persistence.SINCE if horizon else []) + list(extra or [])
 
 
 def known_before(lab: pd.DataFrame, cut: pd.Timestamp) -> pd.DataFrame:
     """Purge : seulement les cas dont l'issue (12 mois après l'alerte) était connue avant `cut`."""
-    return v3.known_before(lab, cut)
+    return trend_persistence.known_before(lab, cut)
 
 
 def make(kind: str):
@@ -66,7 +66,7 @@ def make(kind: str):
         from catboost import CatBoostClassifier
         return CatBoostClassifier(iterations=600, learning_rate=0.03, depth=4, auto_class_weights="Balanced",
                                   random_seed=0, verbose=False, thread_count=-1)
-    return v3.make_model(kind)
+    return trend_persistence.make_model(kind)
 
 
 # --------------------------------------------------------------------------- calibration
@@ -122,12 +122,12 @@ def inner_predictions(cases: pd.DataFrame, cols_all: list[str], kind: str,
     """Probabilités brutes sur les deux validations internes purgées, mises bout à bout."""
     lab = cases[cases["label"].notna()]
     P, Y, G = [], [], []
-    for cut, end in v3.INNER_FOLDS:
+    for cut, end in trend_persistence.INNER_FOLDS:
         tr = known_before(lab, cut)
         va = lab[(lab["month"] >= cut) & (lab["month"] < end)]
-        cols = v3.usable(tr, cols_all)
-        X_tr, y_tr = v3._xy(tr, cols)
-        X_va, y_va = v3._xy(va, cols)
+        cols = trend_persistence.usable(tr, cols_all)
+        X_tr, y_tr = trend_persistence._xy(tr, cols)
+        X_va, y_va = trend_persistence._xy(va, cols)
         P.append(make(kind).fit(X_tr, y_tr).predict_proba(X_va)[:, 1])
         Y.append(y_va)
         G.append(va["flavor_id"].to_numpy())
@@ -229,7 +229,7 @@ def select(cases: pd.DataFrame, horizon: int, extra: list[str] | None = None) ->
     for kind in available_candidates():
         p_raw, y, g = inner_predictions(cases, cols, kind, return_groups=True)
         p_cal, cal = oof_calibrate(p_raw, y, g)
-        s = v3.scores(y, p_cal)
+        s = trend_persistence.scores(y, p_cal)
         th = choose_thresholds(p_cal, y, groups=g)
         rep = confidence_report(y, verdicts(p_cal, th))
         brier_raw, brier_cal = _brier(y, p_raw), _brier(y, p_cal)
@@ -253,14 +253,14 @@ def test(cases: pd.DataFrame, horizon: int, choice: dict, cols: list[str]) -> di
     th = choice["thresholds"]
     cal = choice.get("calibrator")
     # 1. test fixe
-    tr = known_before(lab, v3.SPLIT)
-    te_mask = (lab["month"] >= v3.SPLIT).to_numpy()
-    c = v3.usable(tr, cols)
-    model = make(choice["kind"]).fit(*v3._xy(tr, c))
-    p_raw_fixed = model.predict_proba(v3._xy(lab[te_mask], c)[0])[:, 1]
+    tr = known_before(lab, trend_persistence.SPLIT)
+    te_mask = (lab["month"] >= trend_persistence.SPLIT).to_numpy()
+    c = trend_persistence.usable(tr, cols)
+    model = make(choice["kind"]).fit(*trend_persistence._xy(tr, c))
+    p_raw_fixed = model.predict_proba(trend_persistence._xy(lab[te_mask], c)[0])[:, 1]
     p_fixed = apply_calibrator(cal, p_raw_fixed)
     y_te = y_all[te_mask]
-    s = v3.scores(y_te, p_fixed)
+    s = trend_persistence.scores(y_te, p_fixed)
     fixed = {
         "precision_equilibree": round(s["balanced_accuracy"], 3), "auc": round(s["roc_auc"], 3),
         "brier_brut": _brier(y_te, p_raw_fixed), "brier_calibre": _brier(y_te, p_fixed),
@@ -274,11 +274,11 @@ def test(cases: pd.DataFrame, horizon: int, choice: dict, cols: list[str]) -> di
         if te.sum() == 0:
             continue
         tr_y = known_before(lab, start)
-        cy = v3.usable(tr_y, cols)
-        p_raw_y = make(choice["kind"]).fit(*v3._xy(tr_y, cy)).predict_proba(v3._xy(lab[te], cy)[0])[:, 1]
+        cy = trend_persistence.usable(tr_y, cols)
+        p_raw_y = make(choice["kind"]).fit(*trend_persistence._xy(tr_y, cy)).predict_proba(trend_persistence._xy(lab[te], cy)[0])[:, 1]
         p_wf[te] = apply_calibrator(cal, p_raw_y)
     m = ~np.isnan(p_wf)
-    s2 = v3.scores(y_all[m], p_wf[m])
+    s2 = trend_persistence.scores(y_all[m], p_wf[m])
     walk = {
         "precision_equilibree": round(s2["balanced_accuracy"], 3), "auc": round(s2["roc_auc"], 3),
         "brier_calibre": _brier(y_all[m], p_wf[m]),
@@ -320,8 +320,8 @@ def current(cases_by_h: dict[int, pd.DataFrame], report: dict, latest: pd.Timest
         info = report["horizons"][hz]
         lab = cases[cases["label"].notna()]
         tr = known_before(lab, latest + pd.DateOffset(months=1))
-        cols = v3.usable(tr, info["_cols"])
-        model = make(info["modele"]).fit(*v3._xy(tr, cols))
+        cols = trend_persistence.usable(tr, info["_cols"])
+        model = make(info["modele"]).fit(*trend_persistence._xy(tr, cols))
         due = (
             (cases["alert_month"] + pd.DateOffset(months=hz) <= latest)
             & (latest < cases["alert_month"] + pd.DateOffset(months=NEXT[hz]))
@@ -330,7 +330,7 @@ def current(cases_by_h: dict[int, pd.DataFrame], report: dict, latest: pd.Timest
         cur = cases[due].copy()
         if cur.empty:
             continue
-        p_raw = model.predict_proba(v3._xy(cur.assign(label="durable"), cols)[0])[:, 1]
+        p_raw = model.predict_proba(trend_persistence._xy(cur.assign(label="durable"), cols)[0])[:, 1]
         cur["p_durable"] = apply_calibrator(info.get("calibrateur"), p_raw)
         cur["verdict"] = verdicts(cur["p_durable"].to_numpy(), info["seuils"])
         cur["avis"] = {0: "à l'alerte", 3: "à +3 mois", 6: "à +6 mois"}[hz]

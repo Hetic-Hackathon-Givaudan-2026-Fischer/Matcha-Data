@@ -1,4 +1,4 @@
-"""Modèle V3 : durable ou buzz, dès la première alerte, avec plusieurs sources et une validation DANS LE TEMPS.
+"""Modèle de pérennité : durable ou buzz, dès la première alerte, avec plusieurs sources et une validation DANS LE TEMPS.
 
 Différences avec V2 (spike2.py) :
 - données : historique MENSUEL de Google Trends depuis 2004 (16 zones) au lieu de 5 ans hebdomadaires ;
@@ -161,7 +161,7 @@ def load_series(panel: pd.DataFrame) -> dict[tuple[str, str], Series]:
             continue
         expected = pd.date_range(sub["month"].iloc[0], sub["month"].iloc[-1], freq="MS")
         if len(expected) != len(sub):
-            log.debug("[v3] %s/%s : %s mois manquants réindexés en NaN", g, f, len(expected) - len(sub))
+            log.debug("[trend_persistence] %s/%s : %s mois manquants réindexés en NaN", g, f, len(expected) - len(sub))
         full = sub.set_index("month").reindex(expected)
         v = full["search_monthly"].to_numpy(dtype=float)
         if np.nanmean(v) < 1:
@@ -336,9 +336,9 @@ def _xy(df: pd.DataFrame, cols: list[str]) -> tuple[np.ndarray, np.ndarray]:
     return X.to_numpy(), (df["label"] == "durable").astype(int).to_numpy()
 
 
-V3_NAME = "V3 final (extra-trees, gagnant du benchmark)"
+V3_NAME = "Pérennité mensuelle (extra-trees, gagnant du benchmark)"
 MODELS = (("V2 (forme de la courbe)", V2_LIKE, "logistic"),
-          ("V3 régression logistique (version du 18/11 matin)", FINAL, "logistic"),
+          ("Pérennité régression logistique", FINAL, "logistic"),
           (V3_NAME, FINAL, FINAL_KIND))
 THRESHOLDS = {V3_NAME: THRESHOLD}        # seuil choisi en validation interne ; 0,5 pour les autres
 
@@ -484,7 +484,7 @@ def evaluate_strict(cases: pd.DataFrame, split: pd.Timestamp = SPLIT, folds: int
 
 
 def fit_final(cases: pd.DataFrame):
-    """Modèle V3 de production : mêmes variables, appris sur TOUS les cas étiquetés (2005-2025)."""
+    """Modèle de pérennité de production : mêmes variables, appris sur TOUS les cas étiquetés (2005-2025)."""
     lab = cases[cases["label"].notna()]
     cols = usable(lab, FINAL)
     X, y = _xy(lab, cols)

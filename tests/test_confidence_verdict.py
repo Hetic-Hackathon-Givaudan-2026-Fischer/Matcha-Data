@@ -2,19 +2,19 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from flavortrends import foundation, v3, v4
+from flavortrends import foundation, trend_persistence, confidence_verdict
 
 
 def test_seuils_de_confiance():
     rng = np.random.default_rng(0)
     p = rng.uniform(0, 1, 5000)
     y = (rng.uniform(0, 1, 5000) < p).astype(int)        # probabilité bien calibrée
-    th = v4.choose_thresholds(p, y, target_d=0.90, target_b=0.80)
+    th = confidence_verdict.choose_thresholds(p, y, target_d=0.90, target_b=0.80)
     # probabilités calibrées : justesse au-dessus de t = (1 + t) / 2, en dessous de t = 1 - t / 2
     assert 0.77 <= th["durable"] <= 0.83                 # (1 + 0,8) / 2 = 0,90
     assert 0.36 <= th["buzz"] <= 0.42                    # 1 - 0,4 / 2 = 0,80
-    v = v4.verdicts(p, th)
-    rep = v4.confidence_report(y, v)
+    v = confidence_verdict.verdicts(p, th)
+    rep = confidence_verdict.confidence_report(y, v)
     assert rep["durable"]["justes"] >= 0.88 and rep["buzz"]["justes"] >= 0.78
     assert abs(rep["durable"]["couverture"] + rep["buzz"]["couverture"] + rep["incertain"]["couverture"] - 1) < 1e-9
 
@@ -22,14 +22,14 @@ def test_seuils_de_confiance():
 def test_objectif_inatteignable_pas_de_verdict():
     p = np.linspace(0, 1, 1000)
     y = np.ones(1000, dtype=int)                          # aucun buzz : « buzz probable » impossible
-    th = v4.choose_thresholds(p, y)
+    th = confidence_verdict.choose_thresholds(p, y)
     assert th["buzz"] is None and th["durable"] is not None
-    assert "buzz" not in set(v4.verdicts(p, th))
+    assert "buzz" not in set(confidence_verdict.verdicts(p, th))
 
 
 def test_purge_issue_connue_avant_la_coupure():
     lab = pd.DataFrame({"alert_month": pd.to_datetime(["2017-06-01", "2018-02-01", "2018-06-01"])})
-    kept = v4.known_before(lab, pd.Timestamp("2019-01-01"))
+    kept = confidence_verdict.known_before(lab, pd.Timestamp("2019-01-01"))
     assert list(kept["alert_month"].dt.strftime("%Y-%m")) == ["2017-06"]   # 2018-02 + 12 mois = 2019-02 : exclu
 
 

@@ -557,21 +557,21 @@ def cmd_v3(args, settings):
     import pandas as pd
 
     from . import history as h
-    from . import v3
+    from . import trend_persistence
     panel_path = h.HISTORY_DIR / "panel_monthly.parquet"
     if not panel_path.exists():
         print("Table unique absente : lancez d'abord « flavortrends history report ».")
         return 1
     panel = pd.read_parquet(panel_path)
-    cases = v3.build_cases(panel)
+    cases = trend_persistence.build_cases(panel)
     cases.to_parquet(h.HISTORY_DIR / "v3_cases.parquet", index=False)
     lab = cases[cases["label"].notna()]
     print(f"Épisodes de hausse : {len(cases)} ({len(lab)} avec un an de recul : "
           f"{(lab['label'] == 'durable').sum()} durables, {(lab['label'] == 'buzz').sum()} buzz), "
           f"{cases['flavor_id'].nunique()} arômes, {cases['geo'].nunique()} zones")
-    res = v3.evaluate(cases)
-    st = v3.evaluate_strict(cases)
-    wf = v3.evaluate_walk_forward(cases)
+    res = trend_persistence.evaluate(cases)
+    st = trend_persistence.evaluate_strict(cases)
+    wf = trend_persistence.evaluate_walk_forward(cases)
     print(f"Validation dans le temps : apprend {res['train']['periode'][0]} -> {res['train']['periode'][1]} "
           f"({res['train']['cas']} cas), teste {res['test']['periode'][0]} -> {res['test']['periode'][1]} ({res['test']['cas']} cas)")
     print(f"  {'':<44}{'précision équilibrée':>22}{'buzz détectés':>15}{'AUC':>7}")
@@ -593,32 +593,32 @@ def cmd_v3(args, settings):
         te = (lab["month"] >= start) & (lab["month"] < start + pd.DateOffset(years=1)) & lab["flavor_id"].isin(star)
         if te.sum() == 0:
             continue
-        cols = v3.usable(lab[tr], v3.FINAL)
-        m = v3.make_model(v3.FINAL_KIND).fit(*v3._xy(lab[tr], cols))
+        cols = trend_persistence.usable(lab[tr], trend_persistence.FINAL)
+        m = trend_persistence.make_model(trend_persistence.FINAL_KIND).fit(*trend_persistence._xy(lab[tr], cols))
         sub = lab[te].copy()
-        sub["p"] = m.predict_proba(v3._xy(sub, cols)[0])[:, 1]
+        sub["p"] = m.predict_proba(trend_persistence._xy(sub, cols)[0])[:, 1]
         case_rows.append(sub)
     if case_rows:
         cs = pd.concat(case_rows)
-        cs["ok"] = (cs["p"] >= v3.THRESHOLD) == (cs["label"] == "durable")
+        cs["ok"] = (cs["p"] >= trend_persistence.THRESHOLD) == (cs["label"] == "durable")
         print("Cas d'étude 2019-2025 (verdicts justes / alertes) : " + ", ".join(
             f"{f} {int(g['ok'].sum())}/{len(g)}" for f, g in cs.groupby("flavor_id")))
     Path(args.out).mkdir(parents=True, exist_ok=True)
-    model, cols = res["_fitted"][v3.V3_NAME]
-    imp = v3.importance(model, res["_test"], cols)
-    bench = v3.benchmark(cases)
+    model, cols = res["_fitted"][trend_persistence.V3_NAME]
+    imp = trend_persistence.importance(model, res["_test"], cols)
+    bench = trend_persistence.benchmark(cases)
     bench.to_csv(out_dir_bench := Path(args.out) / "v3_benchmark_interne.csv", index=False)
     print(f"Benchmark interne : {len(bench)} combinaisons, gagnant « {bench.iloc[0]['modele']} » "
           f"({bench.iloc[0]['variables']}) | {out_dir_bench}")
-    final, fcols = v3.fit_final(cases)
-    cur = v3.score_current(panel, final, fcols)
+    final, fcols = trend_persistence.fit_final(cases)
+    cur = trend_persistence.score_current(panel, final, fcols)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    report = json.loads(v3.to_json(res))
+    report = json.loads(trend_persistence.to_json(res))
     report.update({"validation_stricte": st, "validation_glissante": wf,
                    "benchmark": "36 combinaisons (9 familles de modèles x 4 ensembles de variables) comparées en "
                                 "validation interne ; gagnant : extra-trees (voir v3_benchmark_interne.csv)",
-                   "variables": {c: v3.FEATURE_HELP[c] for c in fcols},
+                   "variables": {c: trend_persistence.FEATURE_HELP[c] for c in fcols},
                    "importance_test": imp, "choix": "variables et modèle figés sur la validation interne "
                    "(2005-2014 -> 2015-2018) avant de regarder le test 2019-2025"})
     (out / "v3_metrics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
@@ -637,17 +637,17 @@ def cmd_v4(args, settings):
     import pandas as pd
 
     from . import history as h
-    from . import v3, v4
+    from . import trend_persistence, confidence_verdict
     panel = pd.read_parquet(h.HISTORY_DIR / "panel_monthly.parquet")
     use_chronos = not args.no_chronos
     pipe, cases_by_h = None, {}
-    for hz in v4.HORIZONS:
+    for hz in confidence_verdict.HORIZONS:
         cache = h.HISTORY_DIR / f"v3_cases_h{hz}{'_chronos' if use_chronos else ''}.parquet"
         if cache.exists() and not args.rebuild:
             cases = pd.read_parquet(cache)
         else:
             print(f"  cas à +{hz} mois : construction…", flush=True)
-            cases = v3.build_cases(panel, horizon=hz)
+            cases = trend_persistence.build_cases(panel, horizon=hz)
             if use_chronos:
                 from . import foundation
                 pipe = pipe or foundation.load_pipeline()
@@ -658,8 +658,8 @@ def cmd_v4(args, settings):
     if use_chronos:
         from . import foundation
         extra = foundation.CHRONOS
-    rep = v4.run(cases_by_h, extra=extra)
-    print(f"Objectif : verdicts « durable » justes à {v4.TARGET_DURABLE:.0%}, « buzz » à {v4.TARGET_BUZZ:.0%} "
+    rep = confidence_verdict.run(cases_by_h, extra=extra)
+    print(f"Objectif : verdicts « durable » justes à {confidence_verdict.TARGET_DURABLE:.0%}, « buzz » à {confidence_verdict.TARGET_BUZZ:.0%} "
           "(seuils choisis en validation interne, jamais sur le test)")
     for hz, r in rep["horizons"].items():
         for title, key in (("test 2019-2025", "test_2019_2025"), ("glissante", "validation_glissante")):
@@ -672,7 +672,7 @@ def cmd_v4(args, settings):
                   f"« buzz » {b['couverture']:.0%}, justes {bj} | incertain {t['incertain']['couverture']:.0%} | "
                   f"durables en tout : {t['taux_durables']:.0%}")
     latest = panel.loc[panel["search_monthly"].notna(), "month"].max()
-    cur = v4.current(cases_by_h, rep, latest)
+    cur = confidence_verdict.current(cases_by_h, rep, latest)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     clean = {"objectif": rep["objectif"], "horizons": {

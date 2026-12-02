@@ -16,7 +16,7 @@ import logging
 
 import pandas as pd
 
-from . import v3
+from . import trend_persistence
 
 log = logging.getLogger(__name__)
 
@@ -34,10 +34,10 @@ def load_pipeline(model_id: str = MODEL_ID):
 
 def chronos_features(cases: pd.DataFrame, panel: pd.DataFrame, pipeline=None, batch_size: int = 256,
                      on_progress=None) -> pd.DataFrame:
-    """Ajoute les variables Chronos à chaque cas (cases doit venir de v3.build_cases, avec alert_month/month)."""
+    """Ajoute les variables Chronos à chaque cas (cases doit venir de trend_persistence.build_cases, avec alert_month/month)."""
     import torch
     pipeline = pipeline or load_pipeline()
-    series = v3.load_series(panel)
+    series = trend_persistence.load_series(panel)
     jobs = []          # (index du cas, contexte, horizon de prévision, niveau à l'alerte, niveau avant la hausse)
     for idx, r in cases.iterrows():
         s = series.get((r["geo"], r["flavor_id"]))

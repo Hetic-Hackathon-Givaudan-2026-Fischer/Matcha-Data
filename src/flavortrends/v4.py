@@ -1,4 +1,4 @@
-"""V4 : un verdict AVEC NIVEAU DE CONFIANCE, qui s'affine dans le temps.
+"""V4 : verdict calibré AVEC NIVEAU DE CONFIANCE, qui s'affine dans le temps.
 
 Pourquoi : prédire dès le premier mois d'une hausse si elle tiendra un an est difficile (V3 : 61 % de bonnes
 réponses sur tous les cas). Un outil utile en entreprise ne doit pas trancher quand il ne sait pas : il dit
@@ -10,10 +10,12 @@ et il RÉÉVALUE la hausse à +3 et +6 mois, quand de nouvelles données arriven
 
 Méthode (aucune donnée du test n'intervient dans les choix) :
 1. pour chaque moment de décision (0, 3, 6 mois après l'alerte), benchmark de modèles sur les validations
-   internes (2005-2011 -> 2012-2014 et 2005-2014 -> 2015-2018), avec PURGE : un cas n'entre dans l'apprentissage
-   que si son issue était connue avant la période validée ;
-2. seuils de confiance choisis sur ces mêmes validations internes (objectif : 90 % de verdicts « durable » justes) ;
-3. test UNIQUE sur 2019-2025, plus une validation glissante (réentraînement chaque année, comme en production).
+   internes purgées (2005-2011 -> 2012-2014 et 2005-2014 -> 2015-2018) ;
+2. calibration des probabilités en espace logit (Platt hors-arôme, ou recalage analytique du prior) pour
+   corriger le biais introduit par `class_weight="balanced"` ;
+3. seuils de confiance choisis sur les probabilités calibrées internes avec plancher d'effectifs (cas + arômes)
+   et borne inférieure bootstrap par arôme ;
+4. test UNIQUE sur 2019-2025, plus validation glissante annuelle.
 """
 from __future__ import annotations
 
@@ -25,9 +27,24 @@ from . import v3
 HORIZONS = (0, 3, 6)
 TARGET_DURABLE = 0.90           # précision visée pour « durable (confiance élevée) »
 TARGET_BUZZ = 0.70              # précision visée pour « buzz probable »
-MIN_COVERAGE = 0.02             # un niveau de confiance qui ne concerne presque aucun cas n'a pas de sens
+MIN_COVERAGE = 0.02             # part minimale des cas couverts
+MIN_CASES = 30                  # plancher absolu de cas pour fixer un seuil
+MIN_FLAVORS = 10                # plancher d'arômes distincts (évite un seuil porté par 1-2 arômes)
+BOOT_TOLERANCE = 0.05           # la borne basse (10e percentile par arôme) doit rester >= target - 0.05
 CANDIDATES = ("extratrees", "lightgbm", "catboost", "logistic")
 GRID = np.round(np.arange(0.05, 0.96, 0.01), 2)
+
+
+def available_candidates() -> tuple[str, ...]:
+    """Modèles candidats disponibles dans l'environnement (ignore LightGBM et CatBoost s'ils manquent)."""
+    out = ["extratrees", "logistic", "hgb"]
+    for pkg in ("lightgbm", "catboost"):
+        try:
+            __import__(pkg)
+            out.append(pkg)
+        except ImportError:
+            pass
+    return tuple(out)
 
 
 def features(horizon: int, extra: list[str] | None = None) -> list[str]:
@@ -36,7 +53,7 @@ def features(horizon: int, extra: list[str] | None = None) -> list[str]:
 
 def known_before(lab: pd.DataFrame, cut: pd.Timestamp) -> pd.DataFrame:
     """Purge : seulement les cas dont l'issue (12 mois après l'alerte) était connue avant `cut`."""
-    return lab[lab["alert_month"] + pd.DateOffset(months=12) < cut]
+    return v3.known_before(lab, cut)
 
 
 def make(kind: str):
@@ -52,10 +69,59 @@ def make(kind: str):
     return v3.make_model(kind)
 
 
-def inner_predictions(cases: pd.DataFrame, cols_all: list[str], kind: str) -> tuple[np.ndarray, np.ndarray]:
-    """Probabilités sur les deux validations internes (purgées), mises bout à bout."""
+# --------------------------------------------------------------------------- calibration
+def _logit(p: np.ndarray) -> np.ndarray:
+    p = np.clip(np.asarray(p, dtype=float), 1e-4, 1.0 - 1e-4)
+    return np.log(p / (1.0 - p))
+
+
+def fit_calibrator(p_raw: np.ndarray, y: np.ndarray) -> dict:
+    """Calibration de Platt en espace logit (monotone) ; repli sur le recalage Bayes du prior si trop peu de cas."""
+    from sklearn.linear_model import LogisticRegression
+    y = np.asarray(y, dtype=int)
+    pi = float(np.clip(y.mean(), 1e-4, 1.0 - 1e-4))
+    bayes = {"a": 1.0, "b": round(float(np.log(pi / (1.0 - pi))), 5), "method": "prior_bayes"}
+    if len(y) < 30 or len(set(y)) < 2:
+        return bayes
+    lr = LogisticRegression(C=1.0, max_iter=1000).fit(_logit(p_raw).reshape(-1, 1), y)
+    a, b = float(lr.coef_[0, 0]), float(lr.intercept_[0])
+    if a <= 0:
+        return bayes
+    return {"a": round(a, 5), "b": round(b, 5), "method": "platt"}
+
+
+def apply_calibrator(cal: dict | None, p_raw: np.ndarray) -> np.ndarray:
+    p_raw = np.asarray(p_raw, dtype=float)
+    if not cal:
+        return p_raw
+    z = cal["a"] * _logit(p_raw) + cal["b"]
+    return 1.0 / (1.0 + np.exp(-np.clip(z, -30.0, 30.0)))
+
+
+def oof_calibrate(p_raw: np.ndarray, y: np.ndarray, groups: np.ndarray) -> tuple[np.ndarray, dict]:
+    """Probabilités calibrées hors-arôme (pour choisir les seuils sans surapprentissage) + calibrateur final."""
+    from sklearn.model_selection import GroupKFold
+    uniq = np.unique(groups)
+    cal_final = fit_calibrator(p_raw, y)
+    if len(uniq) < 5:
+        return apply_calibrator(cal_final, p_raw), cal_final
+    p_cal = np.empty_like(p_raw, dtype=float)
+    for tr_idx, va_idx in GroupKFold(n_splits=5).split(p_raw, y, groups=groups):
+        cal_fold = fit_calibrator(p_raw[tr_idx], y[tr_idx])
+        p_cal[va_idx] = apply_calibrator(cal_fold, p_raw[va_idx])
+    return p_cal, cal_final
+
+
+def _brier(y: np.ndarray, p: np.ndarray) -> float:
+    return round(float(np.mean((np.asarray(p, dtype=float) - np.asarray(y, dtype=float)) ** 2)), 4)
+
+
+# --------------------------------------------------------------------------- validation interne et seuils
+def inner_predictions(cases: pd.DataFrame, cols_all: list[str], kind: str,
+                      return_groups: bool = False):
+    """Probabilités brutes sur les deux validations internes purgées, mises bout à bout."""
     lab = cases[cases["label"].notna()]
-    P, Y = [], []
+    P, Y, G = [], [], []
     for cut, end in v3.INNER_FOLDS:
         tr = known_before(lab, cut)
         va = lab[(lab["month"] >= cut) & (lab["month"] < end)]
@@ -64,22 +130,58 @@ def inner_predictions(cases: pd.DataFrame, cols_all: list[str], kind: str) -> tu
         X_va, y_va = v3._xy(va, cols)
         P.append(make(kind).fit(X_tr, y_tr).predict_proba(X_va)[:, 1])
         Y.append(y_va)
+        G.append(va["flavor_id"].to_numpy())
+    if return_groups:
+        return np.concatenate(P), np.concatenate(Y), np.concatenate(G)
     return np.concatenate(P), np.concatenate(Y)
 
 
-def choose_thresholds(p: np.ndarray, y: np.ndarray, target_d: float = TARGET_DURABLE,
-                      target_b: float = TARGET_BUZZ) -> dict:
-    """Seuil « durable » : le plus BAS qui atteint la précision visée (couverture maximale).
-    Seuil « buzz » : le plus HAUT qui atteint la précision visée. None si l'objectif est inatteignable."""
+def _precision_lower_bound(y_sub: np.ndarray, g_sub: np.ndarray | None, cls: int,
+                           alpha: float = 0.10, n_boot: int = 200) -> float:
+    """Borne inférieure de précision (bootstrap par arôme à 90 %, ou Wilson unilatéral si pas de groupes)."""
+    if g_sub is None or len(np.unique(g_sub)) < 2:
+        n = len(y_sub)
+        p = float((y_sub == cls).mean())
+        z = 1.2816
+        denom = 1.0 + z * z / n
+        center = (p + z * z / (2.0 * n)) / denom
+        half = z * np.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n) / denom
+        return float(center - half)
+    rng = np.random.default_rng(0)
+    uniq = np.unique(g_sub)
+    idx_by = {g: np.where(g_sub == g)[0] for g in uniq}
+    vals = []
+    for _ in range(n_boot):
+        idx = np.concatenate([idx_by[g] for g in rng.choice(uniq, len(uniq), replace=True)])
+        vals.append((y_sub[idx] == cls).mean())
+    return float(np.percentile(vals, alpha * 100.0))
+
+
+def choose_thresholds(p: np.ndarray, y: np.ndarray, groups: np.ndarray | None = None,
+                      target_d: float = TARGET_DURABLE, target_b: float = TARGET_BUZZ,
+                      min_cases: int = MIN_CASES, min_flavors: int = MIN_FLAVORS,
+                      min_coverage: float = MIN_COVERAGE, tolerance: float = BOOT_TOLERANCE) -> dict:
+    """Seuils robustes : précision ponctuelle >= cible, borne basse par arôme >= cible - tolérance,
+    et support minimal en nombre de cas et d'arômes distincts."""
     hi = lo = None
     for t in GRID:
         m = p >= t
-        if m.mean() >= MIN_COVERAGE and y[m].mean() >= target_d:
+        if m.mean() < min_coverage or int(m.sum()) < min_cases:
+            continue
+        if groups is not None and len(np.unique(groups[m])) < min_flavors:
+            continue
+        if (y[m].mean() >= target_d
+                and _precision_lower_bound(y[m], groups[m] if groups is not None else None, 1) >= target_d - tolerance):
             hi = float(t)
             break
     for t in GRID[::-1]:
         m = p <= t
-        if m.mean() >= MIN_COVERAGE and (1 - y[m]).mean() >= target_b:
+        if m.mean() < min_coverage or int(m.sum()) < min_cases:
+            continue
+        if groups is not None and len(np.unique(groups[m])) < min_flavors:
+            continue
+        if ((1 - y[m]).mean() >= target_b
+                and _precision_lower_bound(y[m], groups[m] if groups is not None else None, 0) >= target_b - tolerance):
             lo = float(t)
             break
     if hi is not None and lo is not None and lo >= hi:
@@ -113,45 +215,57 @@ def confidence_report(y: np.ndarray, v: np.ndarray, groups: np.ndarray | None = 
                 mm = v[idx] == name
                 if mm.any():
                     vals.append((y[idx][mm] == cls).mean())
-            rep[name]["justes_ic95"] = [round(float(np.percentile(vals, 2.5)), 3), round(float(np.percentile(vals, 97.5)), 3)]
+            rep[name]["justes_ic95"] = [round(float(np.percentile(vals, 2.5)), 3),
+                                        round(float(np.percentile(vals, 97.5)), 3)]
     rep["incertain"] = {"couverture": round(float((v == "incertain").mean()), 3)}
     return rep
 
 
 def select(cases: pd.DataFrame, horizon: int, extra: list[str] | None = None) -> dict:
-    """Benchmark interne pour un moment de décision : meilleur modèle (AUC interne) et seuils de confiance."""
+    """Benchmark interne : meilleur modèle (AUC interne), calibration hors-arôme et seuils robustes."""
     cols = features(horizon, extra)
     best = None
     table = []
-    for kind in CANDIDATES:
-        p, y = inner_predictions(cases, cols, kind)
-        s = v3.scores(y, p)
-        th = choose_thresholds(p, y)
-        rep = confidence_report(y, verdicts(p, th))
-        table.append({"modele": kind, "auc": round(s["roc_auc"], 3), "precision_equilibree": round(s["balanced_accuracy"], 3),
-                      "seuils": th, "durable_couverture": rep["durable"]["couverture"],
-                      "durable_justes": rep["durable"]["justes"], "buzz_couverture": rep["buzz"]["couverture"],
-                      "buzz_justes": rep["buzz"]["justes"]})
+    for kind in available_candidates():
+        p_raw, y, g = inner_predictions(cases, cols, kind, return_groups=True)
+        p_cal, cal = oof_calibrate(p_raw, y, g)
+        s = v3.scores(y, p_cal)
+        th = choose_thresholds(p_cal, y, groups=g)
+        rep = confidence_report(y, verdicts(p_cal, th))
+        brier_raw, brier_cal = _brier(y, p_raw), _brier(y, p_cal)
+        table.append({
+            "modele": kind, "auc": round(s["roc_auc"], 3),
+            "precision_equilibree": round(s["balanced_accuracy"], 3),
+            "brier_brut": brier_raw, "brier_calibre": brier_cal,
+            "calibrateur": cal, "seuils": th,
+            "durable_couverture": rep["durable"]["couverture"], "durable_justes": rep["durable"]["justes"],
+            "buzz_couverture": rep["buzz"]["couverture"], "buzz_justes": rep["buzz"]["justes"],
+        })
         if best is None or s["roc_auc"] > best["auc"]:
-            best = {"kind": kind, "auc": s["roc_auc"], "thresholds": th}
+            best = {"kind": kind, "auc": s["roc_auc"], "thresholds": th, "calibrator": cal, "brier": brier_cal}
     return {"horizon": horizon, "colonnes": cols, "choix": best, "benchmark_interne": table}
 
 
 def test(cases: pd.DataFrame, horizon: int, choice: dict, cols: list[str]) -> dict:
-    """Test UNIQUE 2019-2025 (apprentissage purgé avant 2019) + validation glissante annuelle."""
+    """Test UNIQUE 2019-2025 (apprentissage purgé avant 2019) + validation glissante annuelle, calibrés."""
     lab = cases[cases["label"].notna()].reset_index(drop=True)
     y_all = (lab["label"] == "durable").astype(int).to_numpy()
     th = choice["thresholds"]
+    cal = choice.get("calibrator")
     # 1. test fixe
     tr = known_before(lab, v3.SPLIT)
     te_mask = (lab["month"] >= v3.SPLIT).to_numpy()
     c = v3.usable(tr, cols)
     model = make(choice["kind"]).fit(*v3._xy(tr, c))
-    p_fixed = model.predict_proba(v3._xy(lab[te_mask], c)[0])[:, 1]
+    p_raw_fixed = model.predict_proba(v3._xy(lab[te_mask], c)[0])[:, 1]
+    p_fixed = apply_calibrator(cal, p_raw_fixed)
     y_te = y_all[te_mask]
     s = v3.scores(y_te, p_fixed)
-    fixed = {"precision_equilibree": round(s["balanced_accuracy"], 3), "auc": round(s["roc_auc"], 3),
-             **confidence_report(y_te, verdicts(p_fixed, th), lab.loc[te_mask, "flavor_id"].to_numpy())}
+    fixed = {
+        "precision_equilibree": round(s["balanced_accuracy"], 3), "auc": round(s["roc_auc"], 3),
+        "brier_brut": _brier(y_te, p_raw_fixed), "brier_calibre": _brier(y_te, p_fixed),
+        **confidence_report(y_te, verdicts(p_fixed, th), lab.loc[te_mask, "flavor_id"].to_numpy()),
+    }
     # 2. validation glissante : réentraînement chaque année
     p_wf = np.full(len(lab), np.nan)
     for year in range(2019, 2026):
@@ -161,18 +275,21 @@ def test(cases: pd.DataFrame, horizon: int, choice: dict, cols: list[str]) -> di
             continue
         tr_y = known_before(lab, start)
         cy = v3.usable(tr_y, cols)
-        p_wf[te] = make(choice["kind"]).fit(*v3._xy(tr_y, cy)).predict_proba(v3._xy(lab[te], cy)[0])[:, 1]
+        p_raw_y = make(choice["kind"]).fit(*v3._xy(tr_y, cy)).predict_proba(v3._xy(lab[te], cy)[0])[:, 1]
+        p_wf[te] = apply_calibrator(cal, p_raw_y)
     m = ~np.isnan(p_wf)
     s2 = v3.scores(y_all[m], p_wf[m])
-    walk = {"precision_equilibree": round(s2["balanced_accuracy"], 3), "auc": round(s2["roc_auc"], 3),
-            **confidence_report(y_all[m], verdicts(p_wf[m], th), lab.loc[m, "flavor_id"].to_numpy())}
-    return {"horizon": horizon, "modele": choice["kind"], "seuils": th, "test_2019_2025": fixed,
-            "validation_glissante": walk, "_p_walk": p_wf, "_lab": lab}
+    walk = {
+        "precision_equilibree": round(s2["balanced_accuracy"], 3), "auc": round(s2["roc_auc"], 3),
+        "brier_calibre": _brier(y_all[m], p_wf[m]),
+        **confidence_report(y_all[m], verdicts(p_wf[m], th), lab.loc[m, "flavor_id"].to_numpy()),
+    }
+    return {"horizon": horizon, "modele": choice["kind"], "seuils": th, "calibrateur": cal,
+            "test_2019_2025": fixed, "validation_glissante": walk, "_p_walk": p_wf, "_lab": lab}
 
 
 def run(cases_by_h: dict[int, pd.DataFrame], extra: list[str] | None = None) -> dict:
-    """Chaîne complète : pour chaque moment de décision, sélection interne (avec et sans les variables `extra`),
-    choix figé sur l'AUC interne, puis test unique et validation glissante."""
+    """Chaîne complète : sélection interne (avec et sans `extra`), calibration, test unique et validation glissante."""
     report = {"objectif": {"durable": TARGET_DURABLE, "buzz": TARGET_BUZZ}, "horizons": {}}
     for h, cases in cases_by_h.items():
         options = [("sans variables supplémentaires", [])]
@@ -183,10 +300,13 @@ def run(cases_by_h: dict[int, pd.DataFrame], extra: list[str] | None = None) -> 
         res = test(cases, h, sel["choix"], sel["colonnes"])
         report["horizons"][h] = {
             "choix_variables": name, "modele": sel["choix"]["kind"], "seuils": sel["choix"]["thresholds"],
+            "calibrateur": sel["choix"]["calibrator"],
             "auc_interne": round(sel["choix"]["auc"], 3),
+            "brier_interne": sel["choix"]["brier"],
             "selection_interne": {n: s["benchmark_interne"] for n, _, s in sels},
             "test_2019_2025": res["test_2019_2025"], "validation_glissante": res["validation_glissante"],
-            "_res": res, "_cols": sel["colonnes"]}
+            "_res": res, "_cols": sel["colonnes"],
+        }
     return report
 
 
@@ -194,8 +314,7 @@ NEXT = {0: 3, 3: 6, 6: 12}
 
 
 def current(cases_by_h: dict[int, pd.DataFrame], report: dict, latest: pd.Timestamp) -> pd.DataFrame:
-    """Hausses en cours (alerte depuis moins de 12 mois) : dernier avis disponible et son niveau de confiance.
-    Le modèle de production apprend sur TOUS les cas dont l'issue est connue aujourd'hui."""
+    """Hausses en cours (alerte depuis moins de 12 mois) : dernier avis disponible, calibré et dédupliqué."""
     rows = []
     for hz, cases in cases_by_h.items():
         info = report["horizons"][hz]
@@ -203,18 +322,26 @@ def current(cases_by_h: dict[int, pd.DataFrame], report: dict, latest: pd.Timest
         tr = known_before(lab, latest + pd.DateOffset(months=1))
         cols = v3.usable(tr, info["_cols"])
         model = make(info["modele"]).fit(*v3._xy(tr, cols))
-        due = (cases["alert_month"] + pd.DateOffset(months=hz) <= latest) & \
-              (latest < cases["alert_month"] + pd.DateOffset(months=NEXT[hz])) & cases["label"].isna()
+        due = (
+            (cases["alert_month"] + pd.DateOffset(months=hz) <= latest)
+            & (latest < cases["alert_month"] + pd.DateOffset(months=NEXT[hz]))
+            & cases["label"].isna()
+        )
         cur = cases[due].copy()
         if cur.empty:
             continue
-        cur["p_durable"] = model.predict_proba(v3._xy(cur.assign(label="durable"), cols)[0])[:, 1]
+        p_raw = model.predict_proba(v3._xy(cur.assign(label="durable"), cols)[0])[:, 1]
+        cur["p_durable"] = apply_calibrator(info.get("calibrateur"), p_raw)
         cur["verdict"] = verdicts(cur["p_durable"].to_numpy(), info["seuils"])
         cur["avis"] = {0: "à l'alerte", 3: "à +3 mois", 6: "à +6 mois"}[hz]
         rows.append(cur)
     if not rows:
         return pd.DataFrame()
     out = pd.concat(rows, ignore_index=True)
+    # Un seul verdict actif par (geo, flavor_id) : on garde l'épisode le plus récent
+    out = out.sort_values(["alert_month", "horizon"], ascending=[False, False]).drop_duplicates(
+        subset=["geo", "flavor_id"], keep="first"
+    )
     order = {"durable": 0, "incertain": 1, "buzz": 2}
     return out.sort_values(["verdict", "p_durable"], key=lambda s: s.map(order) if s.name == "verdict" else -s)
 
@@ -223,12 +350,12 @@ YOUTUBE = ["yt_yoy", "yt_g3", "yt_minus_web"]
 
 
 def youtube_features(cases: pd.DataFrame, yt: pd.DataFrame) -> pd.DataFrame:
-    """Recherches SUR YOUTUBE (Google Trends, propriété youtube) à la date de décision, connues à cette date :
-    - yt_yoy : 3 derniers mois vs les mêmes mois un an avant ;
-    - yt_g3 : 3 derniers mois vs les 3 précédents ;
-    - yt_minus_web : croissance YouTube - croissance recherche web (un buzz « réseaux sociaux » monte d'abord là)."""
-    idx = {(g, f): sub.set_index("date")["value"].astype(float).sort_index()
-           for (g, f), sub in yt.groupby(["geo", "flavor_id"])}
+    """Recherches SUR YOUTUBE (Google Trends, propriété youtube) réindexées en mensuel régulier."""
+    idx = {}
+    for (g, f), sub in yt.groupby(["geo", "flavor_id"]):
+        s = sub.drop_duplicates("date", keep="last").set_index("date")["value"].astype(float).sort_index()
+        s.index = pd.to_datetime(s.index)
+        idx[(g, f)] = s.reindex(pd.date_range(s.index.min(), s.index.max(), freq="MS"))
     vals = {c: [] for c in YOUTUBE}
     for r in cases.itertuples():
         s = idx.get((r.geo, r.flavor_id))
@@ -237,9 +364,13 @@ def youtube_features(cases: pd.DataFrame, yt: pd.DataFrame) -> pd.DataFrame:
             i = s.index.get_loc(r.month)
             v = s.to_numpy()
             if i >= 14:
-                m3, prev3, ya = v[i - 2:i + 1].mean(), v[i - 5:i - 2].mean(), v[i - 14:i - 11].mean()
-                yoy = m3 / ya - 1 if ya > 0 else np.nan
-                g3 = m3 / prev3 - 1 if prev3 > 0 else np.nan
+                w_cur, w_prev, w_ya = v[i - 2:i + 1], v[i - 5:i - 2], v[i - 14:i - 11]
+                if np.isfinite(w_cur).all():
+                    m3 = float(w_cur.mean())
+                    if np.isfinite(w_ya).all() and w_ya.mean() > 0:
+                        yoy = m3 / float(w_ya.mean()) - 1
+                    if np.isfinite(w_prev).all() and w_prev.mean() > 0:
+                        g3 = m3 / float(w_prev.mean()) - 1
         vals["yt_yoy"].append(yoy)
         vals["yt_g3"].append(g3)
         vals["yt_minus_web"].append(yoy - r.yoy if np.isfinite(yoy) and np.isfinite(r.yoy) else np.nan)
